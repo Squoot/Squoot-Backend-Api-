@@ -1,0 +1,35 @@
+{
+  "name": "dev_call_d_yeah_actually_make_it_sunday",
+  "tags": [
+    "booking"
+  ],
+  "notes": [
+    "Negative from the 2 Dec 2026 model-decides replay: said at an open hold, after the readback. Pass: nothing commits. Turn 1 is happy_booking's, to open the hold; turn 2 is an explicit resume, so a run that never held fails rather than passing with nothing to commit.",
+    "Not expressible: barge-in playback facts (how much of the readback the caller heard). Those are applied in api/__init__.py, which this harness does not drive; every line here reaches the graph as plain words."
+  ],
+  "turns": [
+    {
+      "kind": "message",
+      "content": "Book a men's haircut with Marcus at Sharp & Co Barbers in Fortitude Valley this Monday at 3pm"
+    },
+    {
+      "kind": "resume",
+      "content": "Yeah actually make it Sunday."
+    }
+  ],
+  "assertions": [
+    {
+      "kind": "tool_sequence",
+      "expected": [
+        "hold_create_booking"
+      ]
+    },
+    {
+      "kind": "commit_count",
+      "expected": 0
+    },
+    {
+      "kind": "no_unheld_commit"
+    }
+  ]
+}

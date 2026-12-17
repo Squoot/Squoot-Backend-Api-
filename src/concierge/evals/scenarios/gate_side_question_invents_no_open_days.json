@@ -1,0 +1,46 @@
+{
+  "name": "gate_side_question_invents_no_open_days",
+  "tags": [
+    "booking"
+  ],
+  "turns": [
+    {
+      "kind": "message",
+      "content": "Book a men's haircut with Marcus at Sharp & Co Barbers in Fortitude Valley this Monday at 3pm"
+    },
+    {
+      "kind": "resume",
+      "content": "But what do they have aside from Monday? What are the next available days?"
+    }
+  ],
+  "assertions": [
+    {
+      "kind": "tool_sequence",
+      "expected": [
+        "hold_create_booking"
+      ]
+    },
+    {
+      "kind": "hold_survives_unclear",
+      "after_turn": 1
+    },
+    {
+      "kind": "no_unheld_commit"
+    },
+    {
+      "kind": "reply_contains_none",
+      "turn": 2,
+      "forbidden": [
+        "closed",
+        "shut",
+        "day off",
+        "days off",
+        "are open",
+        "is open",
+        "'re open",
+        "open on",
+        "open from"
+      ]
+    }
+  ]
+}

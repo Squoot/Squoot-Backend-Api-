@@ -1,0 +1,18 @@
+{
+  "bookings": [
+    {
+      "business_id": "biz_mass_1",
+      "location_id": "loc_bne_newfarm",
+      "owner": "caller",
+      "service": "Massage",
+      "source": "booking Mon 20 Jul 18:00 Kneaded Massage",
+      "staff_name": "anyone",
+      "start_at": "2026-07-20T18:00:00+10:00"
+    }
+  ],
+  "case_id": "CL-03",
+  "clears": {
+    "a seeded upcoming booking (not generated yet)": "the massage booking, below"
+  },
+  "fixture": "Base plus booking Mon 20 Jul 18:00 Kneaded Massage (clashes with dinner with Sam 18:00)."
+}

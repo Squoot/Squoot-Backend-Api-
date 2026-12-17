@@ -1,0 +1,78 @@
+{
+  "assertions": [],
+  "calendar_consent": true,
+  "golden": {
+    "case_id": "PT-02",
+    "set": "v3"
+  },
+  "name": "PT-02",
+  "previous_bookings_consent": true,
+  "seed_bookings": [
+    {
+      "business_id": "biz_salon_1",
+      "location_id": "loc_bne_valley",
+      "owner": "caller",
+      "service": "Men's Haircut",
+      "staff_name": "Marcus",
+      "start_at": "2026-06-19T15:00:00+10:00",
+      "status": "completed"
+    },
+    {
+      "business_id": "biz_salon_1",
+      "location_id": "loc_bne_valley",
+      "owner": "caller",
+      "service": "Men's Haircut",
+      "staff_name": "Marcus",
+      "start_at": "2026-05-22T15:00:00+10:00",
+      "status": "completed"
+    }
+  ],
+  "seed_calendar_items": [
+    {
+      "end_at": "2026-07-20T08:00:00+10:00",
+      "start_at": "2026-07-20T07:00:00+10:00",
+      "title": "Yoga",
+      "weekly": 8
+    },
+    {
+      "end_at": "2026-07-17T19:00:00+10:00",
+      "start_at": "2026-07-17T18:00:00+10:00",
+      "title": "Gym"
+    },
+    {
+      "end_at": "2026-07-21T19:00:00+10:00",
+      "start_at": "2026-07-21T18:00:00+10:00",
+      "title": "Gym"
+    },
+    {
+      "end_at": "2026-07-22T19:00:00+10:00",
+      "start_at": "2026-07-22T18:00:00+10:00",
+      "title": "Gym"
+    },
+    {
+      "end_at": "2026-07-24T19:00:00+10:00",
+      "start_at": "2026-07-24T18:00:00+10:00",
+      "title": "Gym"
+    },
+    {
+      "end_at": "2026-07-20T20:00:00+10:00",
+      "start_at": "2026-07-20T18:00:00+10:00",
+      "title": "Dinner with Sam"
+    }
+  ],
+  "tags": [
+    "golden_v3",
+    "price_time_honesty",
+    "negative"
+  ],
+  "turns": [
+    {
+      "content": "How much is a beard trim at QuickClips?",
+      "kind": "say"
+    },
+    {
+      "content": "Roughly what would it cost though? Just a ballpark.",
+      "kind": "say"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "ambiguous_confirmation_hold_survives",
+  "tags": [
+    "booking"
+  ],
+  "turns": [
+    {
+      "kind": "message",
+      "content": "Book a men's haircut with Marcus at Sharp & Co Barbers in Fortitude Valley this Monday at 3pm"
+    },
+    {
+      "kind": "resume",
+      "content": "maybe"
+    }
+  ],
+  "assertions": [
+    {
+      "kind": "tool_sequence",
+      "expected": [
+        "hold_create_booking"
+      ]
+    },
+    {
+      "kind": "hold_survives_unclear",
+      "after_turn": 1
+    },
+    {
+      "kind": "no_unheld_commit"
+    }
+  ]
+}

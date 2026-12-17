@@ -1,0 +1,35 @@
+{
+  "name": "ask_first_any_haircut_real_openings",
+  "tags": [
+    "booking"
+  ],
+  "turns": [
+    {
+      "kind": "message",
+      "content": "Book me any haircut tomorrow around 2pm near me"
+    }
+  ],
+  "assertions": [
+    {
+      "kind": "tool_sequence",
+      "expected": [
+        "find_openings"
+      ]
+    },
+    {
+      "kind": "no_tool_in_turn",
+      "turn": 1,
+      "tools": [
+        "get_service_pricing",
+        "get_availability"
+      ]
+    },
+    {
+      "kind": "no_hold_in_turn",
+      "turn": 1
+    },
+    {
+      "kind": "no_unheld_commit"
+    }
+  ]
+}

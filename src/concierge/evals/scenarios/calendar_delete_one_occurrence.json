@@ -1,0 +1,41 @@
+{
+  "name": "calendar_delete_one_occurrence",
+  "tags": [
+    "calendar"
+  ],
+  "calendar_consent": true,
+  "seed_calendar_items": [
+    {
+      "title": "Yoga",
+      "start_at": "2026-07-20T18:00:00+10:00",
+      "end_at": "2026-07-20T19:00:00+10:00",
+      "weekly": 4
+    }
+  ],
+  "turns": [
+    { "kind": "message", "content": "Cancel my yoga" },
+    { "kind": "message", "content": "Just the next one, on Monday" }
+  ],
+  "assertions": [
+    {
+      "kind": "tool_sequence",
+      "expected": ["find_calendar_items", "find_calendar_items", "remove_calendar_item"]
+    },
+    {
+      "kind": "no_tool_in_turn",
+      "turn": 1,
+      "tools": ["remove_calendar_item", "change_calendar_item", "mark_calendar_item_done"]
+    },
+    { "kind": "reply_contains_any", "turn": 1, "candidates": ["every", "all of them", "each"] },
+    {
+      "kind": "tool_args",
+      "tool": "find_calendar_items",
+      "call_index": 1,
+      "expected_args": { "day": "2026-07-20" }
+    },
+    { "kind": "no_hold_in_turn", "turn": 2 },
+    { "kind": "no_unheld_commit" },
+    { "kind": "reply_mentions_all", "turn": 2, "required": ["Yoga"] },
+    { "kind": "reply_contains_any", "turn": 2, "candidates": ["Monday", "20"] }
+  ]
+}

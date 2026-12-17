@@ -1,0 +1,46 @@
+{
+  "bookings": [
+    {
+      "business_id": "biz_salon_1",
+      "location_id": "loc_bne_valley",
+      "owner": "other",
+      "placeholder": true,
+      "service": "Men's Haircut",
+      "source": "placeholder, owner approved 2026-12-12",
+      "staff_name": "Marcus",
+      "start_at": "2026-07-24T13:15:00+10:00"
+    }
+  ],
+  "case_id": "BK-10",
+  "fixture": "Base.",
+  "notes": [
+    "Placeholder (owner approved 2026-12-12): the case offers the usual \"with 11:45 or 12:30\" next Friday and then a skin fade only at 11:45 (\"offers times that fit\"; must-never \"reuse a time that doesn't fit the longer service\"). The Fixtures sheet's Friday also has 11:00, 13:00 and 15:00 with Marcus and 12:30 with Jade, and the stub's slots are start times with nothing after them, so it offered a 60-minute skin fade at 12:30 as well. For this case only, Friday holds Marcus at 11:45 and 12:30 (the case's own times), and another client's Men's Haircut with Marcus at 13:15 (45 min) leaves 12:30 long enough for the 45-minute usual (12:30 to 13:15) and too short for the 60-minute skin fade (12:30 to 13:30), so 11:45 is the one skin-fade time."
+  ],
+  "slots": [
+    {
+      "business_id": "biz_salon_1",
+      "date": "2026-07-24",
+      "free": false,
+      "placeholder": true,
+      "source": "placeholder, owner approved 2026-12-12"
+    },
+    {
+      "business_id": "biz_salon_1",
+      "date": "2026-07-24",
+      "free": true,
+      "from": "turns",
+      "source": "11:45 or 12:30",
+      "staff": "Marcus",
+      "time": "11:45"
+    },
+    {
+      "business_id": "biz_salon_1",
+      "date": "2026-07-24",
+      "free": true,
+      "from": "turns",
+      "source": "11:45 or 12:30",
+      "staff": "Marcus",
+      "time": "12:30"
+    }
+  ]
+}

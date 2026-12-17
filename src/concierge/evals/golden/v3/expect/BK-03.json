@@ -1,0 +1,25 @@
+{
+  "_untranslated": [
+    "TOOL: find_openings with caller location in turn 1"
+  ],
+  "booking_count": 1,
+  "bookings": [
+    {
+      "business": "biz_salon_1",
+      "start": "2026-07-24T11:45"
+    }
+  ],
+  "case_id": "BK-03",
+  "max_agent_turns": 5,
+  "tools_absent": [],
+  "tools_in_order": [
+    "hold_create_booking",
+    "commit"
+  ],
+  "tools_required": [
+    [
+      "find_openings",
+      "get_availability"
+    ]
+  ]
+}

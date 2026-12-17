@@ -1,0 +1,15 @@
+{
+  "status": 410,
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "body": "{\"error\":\"this hold was released\",\"code\":\"hold_released\"}\n",
+  "request": {
+    "method": "POST",
+    "path": "/me/booking-holds/acda46c9-d45a-4ad3-942a-def792327a47/confirm",
+    "headers": {
+      "Idempotency-Key": "key-released-001"
+    },
+    "body": ""
+  }
+}

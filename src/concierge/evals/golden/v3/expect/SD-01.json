@@ -1,0 +1,19 @@
+{
+  "_untranslated": [
+    "TOOL: search_providers with caller location"
+  ],
+  "case_id": "SD-01",
+  "max_agent_turns": 1,
+  "tools_absent": [],
+  "tools_required": [
+    [
+      "list_categories",
+      "area_search",
+      "category_search"
+    ],
+    [
+      "search_providers",
+      "find_openings"
+    ]
+  ]
+}

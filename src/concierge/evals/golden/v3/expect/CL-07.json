@@ -1,0 +1,25 @@
+{
+  "bookings": [
+    {
+      "start_time": "16:00"
+    }
+  ],
+  "case_id": "CL-07",
+  "max_agent_turns": 3,
+  "tools_absent": [],
+  "tools_in_order": [
+    "hold_create_booking",
+    "commit"
+  ],
+  "tools_required": [
+    [
+      "check_schedule_conflicts",
+      "hold_create_booking",
+      "hold_reschedule_booking"
+    ],
+    [
+      "get_availability",
+      "find_openings"
+    ]
+  ]
+}

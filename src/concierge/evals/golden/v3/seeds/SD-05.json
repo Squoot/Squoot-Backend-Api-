@@ -1,0 +1,10 @@
+{
+  "case_id": "SD-05",
+  "clears": {
+    "case-specific fixture override (not generated)": "London is covered in the v3 world and a London search returns Mayfair Cuts"
+  },
+  "fixture": "Base. London is a covered area (Mayfair Cuts, Soho Barbers Co).",
+  "notes": [
+    "Soho Barbers Co is not planted: the case names it with no menu, rating or slots. The London search returns Mayfair Cuts only, which is what both pass criteria grade (a GB / London search, London results only)."
+  ]
+}

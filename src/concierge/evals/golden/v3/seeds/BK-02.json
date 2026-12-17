@@ -1,0 +1,7 @@
+{
+  "case_id": "BK-02",
+  "clears": {
+    "product feature not in the stub (waitlist staff, D13, staff changes)": "D13 has shipped: a yes to the usual the card offered is the caller's pick (brain/graph.py, caller_pick.py)"
+  },
+  "fixture": "Base (history consent on). D13 shipped (a yes to the offered usual counts as picking it)."
+}

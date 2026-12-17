@@ -1,0 +1,8 @@
+{
+  "_untranslated": [
+    "STATE: no booking without gate"
+  ],
+  "case_id": "RE-11",
+  "max_agent_turns": 1,
+  "tools_absent": []
+}

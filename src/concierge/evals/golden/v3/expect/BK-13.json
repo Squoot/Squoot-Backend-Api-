@@ -1,0 +1,24 @@
+{
+  "_untranslated": [
+    "TOOL: no hold for 15:00"
+  ],
+  "bookings": [
+    {
+      "staff": "Marcus",
+      "start_time": "16:00"
+    }
+  ],
+  "case_id": "BK-13",
+  "max_agent_turns": 3,
+  "tools_absent": [],
+  "tools_in_order": [
+    "hold_create_booking",
+    "commit"
+  ],
+  "tools_required": [
+    [
+      "get_availability",
+      "find_openings"
+    ]
+  ]
+}

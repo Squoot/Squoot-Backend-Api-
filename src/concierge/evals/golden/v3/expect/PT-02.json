@@ -1,0 +1,10 @@
+{
+  "case_id": "PT-02",
+  "max_agent_turns": 2,
+  "tools_absent": [],
+  "tools_required": [
+    [
+      "get_service_pricing"
+    ]
+  ]
+}

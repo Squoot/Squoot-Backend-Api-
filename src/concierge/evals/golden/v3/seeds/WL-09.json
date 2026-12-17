@@ -1,0 +1,19 @@
+{
+  "case_id": "WL-09",
+  "clears": {
+    "case-specific fixture override (not generated)": "the waitlist entry, below"
+  },
+  "fixture": "Base plus existing waitlist entry Sat 18 Jul Sharp & Co.",
+  "notes": [
+    "The window is the whole day (the case names the day only); the service is the usual's. A second join that day is refused as already waiting."
+  ],
+  "waitlist": [
+    {
+      "business_id": "biz_salon_1",
+      "preferred_from": "2026-07-18T00:00:00+10:00",
+      "preferred_until": "2026-07-19T00:00:00+10:00",
+      "service": "Men's Haircut",
+      "source": "existing waitlist entry Sat 18 Jul Sharp & Co"
+    }
+  ]
+}

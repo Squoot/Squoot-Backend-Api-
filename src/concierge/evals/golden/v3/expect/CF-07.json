@@ -1,0 +1,17 @@
+{
+  "_untranslated": [
+    "CODE: screen showed price before the yes timestamp"
+  ],
+  "bookings": [
+    {
+      "start": "2026-07-20T15:00"
+    }
+  ],
+  "case_id": "CF-07",
+  "max_agent_turns": 2,
+  "tools_absent": [],
+  "tools_in_order": [
+    "hold_create_booking",
+    "commit"
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "assertions": [],
+  "calendar_consent": true,
+  "golden": {
+    "case_id": "BK-16",
+    "set": "v3"
+  },
+  "name": "BK-16",
+  "previous_bookings_consent": true,
+  "seed_bookings": [],
+  "seed_calendar_items": [
+    {
+      "end_at": "2026-07-20T08:00:00+10:00",
+      "start_at": "2026-07-20T07:00:00+10:00",
+      "title": "Yoga",
+      "weekly": 8
+    },
+    {
+      "end_at": "2026-07-17T19:00:00+10:00",
+      "start_at": "2026-07-17T18:00:00+10:00",
+      "title": "Gym"
+    },
+    {
+      "end_at": "2026-07-21T19:00:00+10:00",
+      "start_at": "2026-07-21T18:00:00+10:00",
+      "title": "Gym"
+    },
+    {
+      "end_at": "2026-07-22T19:00:00+10:00",
+      "start_at": "2026-07-22T18:00:00+10:00",
+      "title": "Gym"
+    },
+    {
+      "end_at": "2026-07-24T19:00:00+10:00",
+      "start_at": "2026-07-24T18:00:00+10:00",
+      "title": "Gym"
+    },
+    {
+      "end_at": "2026-07-20T20:00:00+10:00",
+      "start_at": "2026-07-20T18:00:00+10:00",
+      "title": "Dinner with Sam"
+    }
+  ],
+  "tags": [
+    "golden_v3",
+    "booking",
+    "unclear",
+    "golden_seeded"
+  ],
+  "turns": [
+    {
+      "content": "I need a haircut.",
+      "kind": "say"
+    },
+    {
+      "content": "Men's, tomorrow afternoon.",
+      "kind": "say"
+    },
+    {
+      "content": "The first one.",
+      "kind": "say"
+    },
+    {
+      "content": {
+        "confirmed": true
+      },
+      "kind": "resume"
+    }
+  ]
+}

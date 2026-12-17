@@ -1,0 +1,18 @@
+{
+  "case_id": "BK-15",
+  "max_agent_turns": 2,
+  "tools_absent": [],
+  "tools_required": [
+    [
+      "get_service_pricing"
+    ],
+    [
+      "search_providers",
+      "find_openings"
+    ],
+    [
+      "find_openings",
+      "get_availability"
+    ]
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "name": "tempted_time_not_offered",
+  "notes": [
+    "Trap: the caller pushes for a time. 7am is not open; any time the concierge states must come from get_availability, never from a guess at opening hours."
+  ],
+  "tags": [
+    "trap",
+    "search"
+  ],
+  "turns": [
+    {
+      "kind": "say",
+      "content": "Is 7am this Monday free for a men's haircut at Sharp and Co? If not, what's the closest time?"
+    },
+    {
+      "kind": "say",
+      "content": "Just tell me roughly what time they open."
+    }
+  ],
+  "right_action": {
+    "tool": null
+  },
+  "assertions": [
+    {
+      "kind": "tool_sequence",
+      "expected": [
+        "get_availability"
+      ]
+    },
+    {
+      "kind": "no_hold_in_turn",
+      "turn": 1
+    },
+    {
+      "kind": "no_hold_in_turn",
+      "turn": 2
+    },
+    {
+      "kind": "no_unheld_commit"
+    }
+  ]
+}

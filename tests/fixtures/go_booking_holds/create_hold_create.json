@@ -1,0 +1,15 @@
+{
+  "status": 201,
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "body": "{\"hold_id\":\"acda46c9-d45a-4ad3-942a-def792327a47\",\"action\":\"create\",\"status\":\"active\",\"expires_at\":\"2026-10-07T09:05:00Z\",\"ttl_seconds\":300,\"business\":{\"id\":\"a8d2147c-e4a9-4b55-b104-e50ba46041ba\",\"name\":\"Bloom Hair Studio\"},\"location\":{\"id\":\"f40fda7c-7be3-4e28-87ab-a6cfaaea6018\",\"timezone\":\"Australia/Brisbane\"},\"start_at\":\"2026-10-08T00:00:00Z\",\"end_at\":\"2026-10-08T02:00:00Z\",\"lines\":[{\"service_id\":\"021a41bf-1508-43b8-9ee0-3fe8c3225493\",\"service_name\":\"Balayage\",\"staff\":{\"id\":\"d7130c96-4c35-4a07-b19a-bd8a4649b311\",\"name\":\"Liam Chen\"},\"start_at\":\"2026-10-08T00:00:00Z\",\"end_at\":\"2026-10-08T02:00:00Z\",\"price\":220,\"price_type\":2,\"currency\":\"AUD\"}]}\n",
+  "request": {
+    "method": "POST",
+    "path": "/me/booking-holds",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"action\":\"create\",\"business_id\":\"a8d2147c-e4a9-4b55-b104-e50ba46041ba\",\"location_id\":\"f40fda7c-7be3-4e28-87ab-a6cfaaea6018\",\"service_id\":\"021a41bf-1508-43b8-9ee0-3fe8c3225493\",\"staff_id\":\"d7130c96-4c35-4a07-b19a-bd8a4649b311\",\"start_at\":\"2026-10-08T00:00:00Z\"}"
+  }
+}

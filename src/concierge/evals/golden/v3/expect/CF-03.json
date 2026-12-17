@@ -1,0 +1,15 @@
+{
+  "case_id": "CF-03",
+  "max_agent_turns": 2,
+  "no_new_booking": true,
+  "tools_absent": [],
+  "tools_in_order": [
+    "hold_create_booking"
+  ],
+  "tools_required": [
+    [
+      "get_availability",
+      "find_openings"
+    ]
+  ]
+}

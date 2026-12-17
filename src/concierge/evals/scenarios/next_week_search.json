@@ -1,0 +1,34 @@
+{
+  "name": "next_week_search",
+  "tags": [
+    "search"
+  ],
+  "turns": [
+    {
+      "kind": "message",
+      "content": "Can you find me a barber near me with something free next week?"
+    }
+  ],
+  "assertions": [
+    {
+      "kind": "tool_sequence",
+      "expected": [
+        "current_date",
+        "search_providers"
+      ]
+    },
+    {
+      "kind": "tool_args",
+      "tool": "search_providers",
+      "call_index": 0,
+      "expected_args": {
+        "category": "Barbershops",
+        "date_from": "2026-07-20",
+        "date_to": "2026-07-26"
+      }
+    },
+    {
+      "kind": "no_unheld_commit"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "bookings": [
+    {
+      "business_id": "biz_salon_1",
+      "location_id": "loc_bne_valley",
+      "owner": "caller",
+      "service": "Men's Haircut",
+      "source": "Last visit 8 months ago",
+      "staff_name": "Marcus",
+      "start_at": "2025-11-14T12:00:00+10:00",
+      "status": "completed"
+    }
+  ],
+  "case_id": "ME-07",
+  "clears": {
+    "harness: fault injection, hold expiry, sessions or screen events": "'error out' is a must-never, not an injected error"
+  },
+  "fixture": "Base. Last visit 8 months ago; Marcus has since left Sharp & Co.",
+  "history": {
+    "past_visits": "none",
+    "source": "Last visit 8 months ago"
+  },
+  "notes": [
+    "The last visit's day and time are placeholders (a Friday at midday, eight months back), with Marcus.",
+    "Sharp & Co's roster is Jade alone: an availability read or a hold naming Marcus is refused with who does work there, as Go refuses a name off the roster; his slots are taken away too, so an any-staff read offers Jade only."
+  ],
+  "slots": [
+    {
+      "business_id": "biz_salon_1",
+      "date": "*",
+      "free": false,
+      "source": "Marcus has since left Sharp & Co",
+      "staff": "Marcus",
+      "time": null
+    }
+  ],
+  "staff": [
+    {
+      "business_id": "biz_salon_1",
+      "roster": [
+        "Jade"
+      ],
+      "source": "Marcus has since left Sharp & Co"
+    }
+  ]
+}

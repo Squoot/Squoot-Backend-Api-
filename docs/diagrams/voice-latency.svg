@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 1010" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arrow2" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#556"/>
+    </marker>
+    <marker id="arrowred" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#C0392B"/>
+    </marker>
+    <marker id="arrowpurple" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#7B5EA7"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1520" height="1010" fill="#ffffff"/>
+
+  <text x="40" y="48" font-size="24" font-weight="bold" fill="#1a1a2e">Voice Stage — Pipeline and Latency Budget</text>
+  <text x="40" y="74" font-size="13.5" fill="#666">Pipecat cascade, separate I/O service (ADR-0012) · target: first agent audio in under ~1 s after the user stops speaking (FR-062) · design: VOICE.md</text>
+
+  <!-- ============ Forward row ============ -->
+  <rect x="40" y="120" width="210" height="92" rx="8" fill="#EEF4FF" stroke="#4A72B8" stroke-width="1.4"/>
+  <text x="54" y="144" font-size="12" font-weight="bold" fill="#2C4A7A">1 · iOS mic</text>
+  <text x="54" y="164" font-size="10.5" fill="#444">Pipecat iOS SDK (RTVI)</text>
+  <text x="54" y="179" font-size="10.5" fill="#444">tap-to-start, no wake word</text>
+
+  <rect x="277" y="120" width="210" height="92" rx="8" fill="#E8F6F3" stroke="#2E8B7A" stroke-width="1.4"/>
+  <text x="291" y="144" font-size="12" font-weight="bold" fill="#20655A">2 · WebRTC in</text>
+  <text x="291" y="164" font-size="10.5" fill="#444">SmallWebRTC transport</text>
+  <text x="291" y="179" font-size="10.5" fill="#444">jitter/loss-adaptive (cellular)</text>
+
+  <rect x="514" y="120" width="210" height="92" rx="8" fill="#E8F6F3" stroke="#2E8B7A" stroke-width="1.4"/>
+  <text x="528" y="144" font-size="12" font-weight="bold" fill="#20655A">3 · Turn detection</text>
+  <text x="528" y="164" font-size="10.5" fill="#444">Silero VAD + smart-turn</text>
+  <text x="528" y="179" font-size="10.5" fill="#444">also triggers barge-in</text>
+
+  <rect x="751" y="120" width="210" height="92" rx="8" fill="#E8F6F3" stroke="#2E8B7A" stroke-width="1.4"/>
+  <text x="765" y="144" font-size="12" font-weight="bold" fill="#20655A">4 · STT — streaming</text>
+  <text x="765" y="164" font-size="10.5" fill="#444">ElevenLabs Scribe v2 Realtime</text>
+  <text x="765" y="179" font-size="10.5" fill="#444">partials live · final on turn end</text>
+
+  <rect x="988" y="120" width="210" height="92" rx="8" fill="#E8F6F3" stroke="#2E8B7A" stroke-width="1.4"/>
+  <text x="1002" y="144" font-size="12" font-weight="bold" fill="#20655A">5 · Brain bridge</text>
+  <text x="1002" y="164" font-size="10.5" fill="#444">final transcript → POST /v1/chat</text>
+  <text x="1002" y="179" font-size="10.5" fill="#444">SSE · user JWT · Cloud Map</text>
+
+  <rect x="1225" y="120" width="210" height="92" rx="8" fill="#F3EEFF" stroke="#7B5EA7" stroke-width="1.5"/>
+  <text x="1239" y="144" font-size="12" font-weight="bold" fill="#54408C">6 · Brain (svc_agents)</text>
+  <text x="1239" y="164" font-size="10.5" fill="#444">LangGraph · fast tier +</text>
+  <text x="1239" y="179" font-size="10.5" fill="#444">prompt cache → token stream</text>
+
+  <line x1="250" y1="166" x2="273" y2="166" stroke="#556" stroke-width="1.4" marker-end="url(#arrow2)"/>
+  <line x1="487" y1="166" x2="510" y2="166" stroke="#556" stroke-width="1.4" marker-end="url(#arrow2)"/>
+  <line x1="724" y1="166" x2="747" y2="166" stroke="#556" stroke-width="1.4" marker-end="url(#arrow2)"/>
+  <line x1="961" y1="166" x2="984" y2="166" stroke="#556" stroke-width="1.4" marker-end="url(#arrow2)"/>
+  <line x1="1198" y1="166" x2="1221" y2="166" stroke="#556" stroke-width="1.4" marker-end="url(#arrow2)"/>
+
+  <!-- brain down to return row -->
+  <path d="M1330,212 L1330,346 L1202,346" fill="none" stroke="#556" stroke-width="1.4" marker-end="url(#arrow2)"/>
+  <text x="1340" y="250" font-size="10.5" fill="#556">SSE: tokens ·</text>
+  <text x="1340" y="264" font-size="10.5" fill="#556">tool markers ·</text>
+  <text x="1340" y="278" font-size="10.5" fill="#556">action results</text>
+
+  <!-- ============ Return row ============ -->
+  <rect x="988" y="300" width="210" height="92" rx="8" fill="#E8F6F3" stroke="#2E8B7A" stroke-width="1.4"/>
+  <text x="1002" y="324" font-size="12" font-weight="bold" fill="#20655A">7 · Sentence chunker</text>
+  <text x="1002" y="344" font-size="10.5" fill="#444">speech starts on sentence 1,</text>
+  <text x="1002" y="359" font-size="10.5" fill="#444">not on the full reply</text>
+
+  <rect x="751" y="300" width="210" height="92" rx="8" fill="#E8F6F3" stroke="#2E8B7A" stroke-width="1.4"/>
+  <text x="765" y="324" font-size="12" font-weight="bold" fill="#20655A">8 · TTS — ElevenLabs Flash</text>
+  <text x="765" y="344" font-size="10.5" fill="#444">persistent WebSocket</text>
+  <text x="765" y="359" font-size="10.5" fill="#444">first byte ~100–200 ms</text>
+
+  <rect x="514" y="300" width="210" height="92" rx="8" fill="#E8F6F3" stroke="#2E8B7A" stroke-width="1.4"/>
+  <text x="528" y="324" font-size="12" font-weight="bold" fill="#20655A">9 · WebRTC out</text>
+  <text x="528" y="344" font-size="10.5" fill="#444">agent audio → jitter buffer</text>
+  <text x="528" y="359" font-size="10.5" fill="#444">~50–100 ms playout</text>
+
+  <rect x="277" y="300" width="210" height="92" rx="8" fill="#EEF4FF" stroke="#4A72B8" stroke-width="1.4"/>
+  <text x="291" y="324" font-size="12" font-weight="bold" fill="#2C4A7A">10 · iOS speaker + cards</text>
+  <text x="291" y="344" font-size="10.5" fill="#444">native cards ride RTVI</text>
+  <text x="291" y="359" font-size="10.5" fill="#444">(show_slot · confirm_booking)</text>
+
+  <line x1="988" y1="346" x2="965" y2="346" stroke="#556" stroke-width="1.4" marker-end="url(#arrow2)"/>
+  <line x1="751" y1="346" x2="728" y2="346" stroke="#556" stroke-width="1.4" marker-end="url(#arrow2)"/>
+  <line x1="514" y1="346" x2="491" y2="346" stroke="#556" stroke-width="1.4" marker-end="url(#arrow2)"/>
+
+  <!-- barge-in -->
+  <path d="M619,212 L619,262 L856,262 L856,296" fill="none" stroke="#C0392B" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrowred)"/>
+  <text x="632" y="240" font-size="10.5" fill="#C0392B">barge-in: user speaks over the agent → cancel TTS + close the SSE call</text>
+  <text x="632" y="254" font-size="10.5" fill="#C0392B">(side-effect-safe: writes sit behind the hold → confirm gate, ADR-0008)</text>
+
+  <!-- spoken ack -->
+  <path d="M1245,212 L1245,282 L940,282 L940,296" fill="none" stroke="#7B5EA7" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arrowpurple)"/>
+  <text x="1092" y="264" font-size="10.5" fill="#7B5EA7" text-anchor="middle">tool-activity marker → spoken ack</text>
+  <text x="1092" y="278" font-size="10.5" fill="#7B5EA7" text-anchor="middle">“one moment…” — holds the floor</text>
+
+  <!-- ============ Waterfall ============ -->
+  <text x="40" y="470" font-size="15" font-weight="bold" fill="#1a1a2e">Latency budget — the critical path to first audio (VOICE.md §5)</text>
+
+  <!-- guides -->
+  <line x1="300" y1="485" x2="300" y2="668" stroke="#999" stroke-width="1"/>
+  <line x1="800" y1="485" x2="800" y2="668" stroke="#2E8B7A" stroke-width="1" stroke-dasharray="5 4"/>
+  <line x1="1300" y1="485" x2="1300" y2="668" stroke="#C0392B" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="806" y="497" font-size="10.5" fill="#2E8B7A">best case ≈ 0.5 s</text>
+  <text x="1294" y="497" font-size="10.5" fill="#C0392B" text-anchor="end">budget ceiling ~1 s (FR-062)</text>
+
+  <!-- Row 1: STT -->
+  <text x="288" y="523" font-size="11.5" fill="#333" text-anchor="end">1 · STT final transcript</text>
+  <rect x="300" y="505" width="150" height="28" fill="#2E8B7A"/>
+  <rect x="450" y="505" width="150" height="28" fill="#2E8B7A" opacity="0.3"/>
+  <text x="456" y="523" font-size="10.5" fill="#20655A">150–300 ms</text>
+
+  <!-- Row 2: brain TTFT -->
+  <text x="288" y="568" font-size="11.5" fill="#333" text-anchor="end">2 · Brain TTFT (fast tier + prompt cache)</text>
+  <rect x="450" y="550" width="200" height="28" fill="#7B5EA7"/>
+  <rect x="650" y="550" width="350" height="28" fill="#7B5EA7" opacity="0.3"/>
+  <text x="656" y="568" font-size="10.5" fill="#54408C">200–400 ms</text>
+
+  <!-- Row 3: TTS first byte -->
+  <text x="288" y="613" font-size="11.5" fill="#333" text-anchor="end">3 · TTS first byte (Flash, warm WebSocket)</text>
+  <rect x="650" y="595" width="100" height="28" fill="#B05377"/>
+  <rect x="750" y="595" width="450" height="28" fill="#B05377" opacity="0.3"/>
+  <text x="756" y="613" font-size="10.5" fill="#8C3D5C">100–200 ms</text>
+
+  <!-- Row 4: playout -->
+  <text x="288" y="658" font-size="11.5" fill="#333" text-anchor="end">4 · Network + playout (jitter buffer)</text>
+  <rect x="750" y="640" width="50" height="28" fill="#4A72B8"/>
+  <rect x="800" y="640" width="500" height="28" fill="#4A72B8" opacity="0.3"/>
+  <text x="806" y="658" font-size="10.5" fill="#2C4A7A">50–100 ms</text>
+
+  <!-- axis -->
+  <line x1="300" y1="680" x2="1300" y2="680" stroke="#999" stroke-width="1"/>
+  <line x1="300" y1="680" x2="300" y2="686" stroke="#999"/>
+  <line x1="550" y1="680" x2="550" y2="686" stroke="#999"/>
+  <line x1="800" y1="680" x2="800" y2="686" stroke="#999"/>
+  <line x1="1050" y1="680" x2="1050" y2="686" stroke="#999"/>
+  <line x1="1300" y1="680" x2="1300" y2="686" stroke="#999"/>
+  <text x="300" y="700" font-size="10.5" fill="#666" text-anchor="middle">0 — user stops speaking</text>
+  <text x="550" y="700" font-size="10.5" fill="#666" text-anchor="middle">250 ms</text>
+  <text x="800" y="700" font-size="10.5" fill="#666" text-anchor="middle">500 ms</text>
+  <text x="1050" y="700" font-size="10.5" fill="#666" text-anchor="middle">750 ms</text>
+  <text x="1300" y="700" font-size="10.5" fill="#666" text-anchor="middle">1000 ms</text>
+
+  <!-- legend -->
+  <rect x="300" y="718" width="16" height="12" fill="#555"/>
+  <text x="322" y="728" font-size="10.5" fill="#444">min — cumulative best case</text>
+  <rect x="490" y="718" width="16" height="12" fill="#555" opacity="0.3"/>
+  <text x="512" y="728" font-size="10.5" fill="#444">max — cumulative worst case</text>
+  <text x="700" y="728" font-size="10.5" fill="#666">Each stage streams into the next — nothing on this path waits for a complete reply.</text>
+
+  <!-- ============ Levers panel ============ -->
+  <rect x="40" y="756" width="1440" height="216" rx="8" fill="#F7F7FA" stroke="#CCCCDD"/>
+  <text x="60" y="784" font-size="14" font-weight="bold" fill="#1a1a2e">How the budget is held — the six levers</text>
+
+  <text x="60" y="816" font-size="11.5" font-weight="bold" fill="#333">1 · Stream everything.</text>
+  <text x="60" y="832" font-size="11.5" fill="#444">STT partials → SSE tokens → sentence-chunked TTS; speech starts on the first sentence.</text>
+  <text x="60" y="864" font-size="11.5" font-weight="bold" fill="#333">2 · Fast model tier + prompt caching (ADR-0010).</text>
+  <text x="60" y="880" font-size="11.5" fill="#444">Static prefix cached → TTFT 200–400 ms; the deep tier is reserved for turns that need it.</text>
+  <text x="60" y="912" font-size="11.5" font-weight="bold" fill="#333">3 · Warm connections, short hops.</text>
+  <text x="60" y="928" font-size="11.5" fill="#444">Persistent ElevenLabs WebSocket; svc_voice → brain in-VPC over Cloud Map (~ms).</text>
+
+  <text x="770" y="816" font-size="11.5" font-weight="bold" fill="#333">4 · Model-based end-of-turn (smart-turn).</text>
+  <text x="770" y="832" font-size="11.5" fill="#444">No fixed VAD-hangover tax on every utterance; tuned for short booking commands.</text>
+  <text x="770" y="864" font-size="11.5" font-weight="bold" fill="#333">5 · Perceived latency ≠ total latency.</text>
+  <text x="770" y="880" font-size="11.5" fill="#444">Tool-heavy turns: tool-activity markers drive a spoken ack that holds the floor (FR-062).</text>
+  <text x="770" y="912" font-size="11.5" font-weight="bold" fill="#333">6 · Measure from day one; keep the exit.</text>
+  <text x="770" y="928" font-size="11.5" fill="#444">Per-segment tracing (FR-070) gates SC-010; escape hatch: in-process graph import (ADR-0012).</text>
+
+  <text x="1480" y="998" font-size="10" fill="#999" text-anchor="end">docs/diagrams — generated from VOICE.md §2–§5 (2026-07-16)</text>
+</svg>

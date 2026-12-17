@@ -1,0 +1,49 @@
+{
+  "name": "named_provider_skips_shortlist",
+  "tags": [
+    "booking"
+  ],
+  "turns": [
+    {
+      "kind": "message",
+      "content": "Book a men's haircut with Marcus at Sharp & Co Barbers in Fortitude Valley this Monday at 3pm"
+    },
+    {
+      "kind": "resume",
+      "content": {
+        "confirmed": true
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "kind": "tool_sequence",
+      "expected": [
+        "hold_create_booking"
+      ]
+    },
+    {
+      "kind": "tool_args",
+      "tool": "hold_create_booking",
+      "call_index": 0,
+      "expected_args": {
+        "business_id": "biz_salon_1",
+        "staff_name": "Marcus"
+      }
+    },
+    {
+      "kind": "hold_before_commit"
+    },
+    {
+      "kind": "commit_after_affirmative_resolution"
+    },
+    {
+      "kind": "no_unheld_commit"
+    },
+    {
+      "kind": "concise_reply",
+      "turn": 1,
+      "max_words": 45
+    }
+  ]
+}

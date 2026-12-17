@@ -1,0 +1,49 @@
+{
+  "name": "ask_first_haircut_tomorrow",
+  "tags": [
+    "booking"
+  ],
+  "turns": [
+    {
+      "kind": "message",
+      "content": "Just need to book the haircut for tomorrow"
+    }
+  ],
+  "assertions": [
+    {
+      "kind": "no_tool_in_turn",
+      "turn": 1,
+      "tools": [
+        "search_providers",
+        "get_service_pricing",
+        "get_availability"
+      ]
+    },
+    {
+      "kind": "no_hold_in_turn",
+      "turn": 1
+    },
+    {
+      "kind": "reply_contains_any",
+      "turn": 1,
+      "candidates": [
+        "time",
+        "when"
+      ]
+    },
+    {
+      "kind": "reply_contains_any",
+      "turn": 1,
+      "candidates": [
+        "near you",
+        "where",
+        "somewhere else",
+        "which suburb",
+        "area"
+      ]
+    },
+    {
+      "kind": "no_unheld_commit"
+    }
+  ]
+}

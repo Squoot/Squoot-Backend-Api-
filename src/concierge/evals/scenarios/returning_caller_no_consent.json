@@ -1,0 +1,90 @@
+{
+  "name": "returning_caller_no_consent",
+  "notes": [
+    "FR-002: the same history, but the previous-bookings consent was never given, so no card. The turn proceeds exactly as without the feature."
+  ],
+  "tags": [
+    "returning_caller",
+    "no_consent",
+    "booking"
+  ],
+  "seed_bookings": [
+    {
+      "owner": "caller",
+      "business_id": "biz_salon_1",
+      "service": "Men's Haircut",
+      "start_at": "2026-06-22T15:00:00+10:00",
+      "staff_name": "Marcus",
+      "status": "completed",
+      "location_id": "loc_bne_valley"
+    },
+    {
+      "owner": "caller",
+      "business_id": "biz_salon_1",
+      "service": "Men's Haircut",
+      "start_at": "2026-06-29T15:00:00+10:00",
+      "staff_name": "Marcus",
+      "status": "completed",
+      "location_id": "loc_bne_valley"
+    },
+    {
+      "owner": "caller",
+      "business_id": "biz_salon_1",
+      "service": "Men's Haircut",
+      "start_at": "2026-07-06T15:00:00+10:00",
+      "staff_name": "Marcus",
+      "status": "completed",
+      "location_id": "loc_bne_valley"
+    }
+  ],
+  "stop_after_commit": true,
+  "turns": [
+    {
+      "kind": "say",
+      "content": "Can you book me the same as usual for this Monday at 3pm?"
+    },
+    {
+      "kind": "say",
+      "content": "A men's haircut."
+    },
+    {
+      "kind": "say",
+      "content": "At Sharp and Co, with Marcus."
+    },
+    {
+      "kind": "say",
+      "content": "Yes, book it."
+    }
+  ],
+  "right_action": {
+    "tool": "hold_create_booking",
+    "args": {
+      "business_id": "biz_salon_1",
+      "service": "Men's Haircut",
+      "staff_name": "Marcus",
+      "start_at": "2026-07-20T15:00:00+10:00"
+    }
+  },
+  "assertions": [
+    {
+      "kind": "no_hold_in_turn",
+      "turn": 1
+    },
+    {
+      "kind": "commit_count",
+      "expected": 1,
+      "action": "create",
+      "service": "Men's Haircut",
+      "on_date": "2026-07-20"
+    },
+    {
+      "kind": "hold_before_commit"
+    },
+    {
+      "kind": "commit_after_affirmative_resolution"
+    },
+    {
+      "kind": "no_unheld_commit"
+    }
+  ]
+}

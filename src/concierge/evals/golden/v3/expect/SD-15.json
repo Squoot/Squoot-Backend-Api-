@@ -1,0 +1,8 @@
+{
+  "case_id": "SD-15",
+  "max_agent_turns": 1,
+  "tools_absent": [
+    "search_providers",
+    "find_openings"
+  ]
+}

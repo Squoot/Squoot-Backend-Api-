@@ -1,0 +1,119 @@
+[project]
+name = "squoot-concierge"
+version = "0.0.0"
+description = "Squoot AI concierge — voice-and-text booking assistant (LangGraph brain on Bedrock)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    # Brain
+    "langgraph>=0.2",
+    "langchain-core>=0.3",
+    "langchain-aws>=0.2", # ChatBedrock
+    "langchain-mcp-adapters>=0.1", # phase-2 MCP tool boundary
+    # API (text concierge)
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.32",
+    "sse-starlette>=2.1",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.5",
+    # State / memory
+    "redis>=5.1",
+    # Voice permission artifact verification (voice-concurrency-control #23) — HS256 today,
+    # pluggable to JWKS/asymmetric later without a call-site change (transport/permission.py).
+    # Was already present transitively via mcp[crypto] -> langchain-mcp-adapters; declared
+    # directly now that this service verifies signatures with it, not just imports it by luck.
+    "pyjwt>=2.9",
+    # Observability
+    "langfuse>=2.53",
+    "opentelemetry-sdk>=1.27",
+    "langgraph-checkpoint-redis>=0.0.6",
+    "langchain>=0.3",
+    "langchain-openai>=1.6.0",
+    "aws-bedrock-token-generator>=1.1.0",
+    "pyjwt[crypto]>=2.9",
+    # The conversation log's CloudWatch Logs client (observability/conversation_log.py). Was
+    # already present transitively via langchain-aws; declared directly now that this service calls
+    # an AWS API with it itself.
+    "boto3>=1.34",
+    "a2ui-agent-sdk==0.11.0",
+]
+
+[project.optional-dependencies]
+labels = [
+    "xlsxwriter>=3.2", # offline eval labeling workbook export
+]
+dev = [
+    "pytest>=8.3",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.7",
+    "mypy>=1.13",
+    "httpx>=0.27",                   # test client
+]
+voice = [
+    # P3 (ADR-0014, docs/VOICE-REALTIME.md): SmallWebRTC transport and Silero VAD. OpenAI
+    # Realtime — the only voice pipeline since the STT/TTS cascade (ADR-0012) was removed on
+    # 2026-10-12 — needs no extra: it rides pipecat-ai's core deps (`openai`, `websockets`).
+    # Extra names verified against the pipecat-ai 1.12.0 PyPI metadata (`provides_extra`) — do not
+    # add extras that aren't in that list. The floor is the locked version: transport/realtime.py
+    # overrides private methods whose signatures moved between 1.6 and 1.12.
+    "pipecat-ai[webrtc,silero]>=1.12,<2",
+    # Async SSE-capable client for the brain bridge (#3): POST /v1/chat and stream the response.
+    # Runtime dep of this extra, not dev-only — kept in `dev` too for the test client.
+    "httpx>=0.27",
+]
+decisions = [
+    # TypeSafe "System One" — typed yes/no judgements about text we have already generated
+    # (`concierge.decisions`). Optional on purpose: unconfigured, the seam returns a client that
+    # decides nothing and every caller behaves exactly as it does today, so neither the API nor the
+    # voice service needs this installed. Currently EARLY ACCESS — the package may not be
+    # installable without a waitlist invite, which is why nothing outside this extra imports it and
+    # why `JevClient` imports it lazily.
+    "typesafe-sdk",
+]
+lambda = [
+    # The AWS Lambda Runtime Interface Client: what lets the Dockerfile `worker-lambda` image talk
+    # to the Lambda Runtime API (ADR-0015, concierge-agent-parity T2.8). Installed ONLY in that
+    # image; nothing imports it — it is the image's ENTRYPOINT (`python -m awslambdaric`), which
+    # loads `concierge.worker.lambda_entry.handler`.
+    "awslambdaric>=3.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/concierge"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+extend-exclude = [".claude", "tests/fixtures/reference_code_grader.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC"]
+# The formatter owns code line length; E501 only flags prose in docstrings/comments here.
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+# Tool returns / graph state are JSON-ish (list/dict) by nature — the bare-generic strict sub-flag
+# is noise for LLM-tool code. Everything else in strict stays on.
+disallow_any_generics = false
+packages = ["concierge"]
+mypy_path = "src"
+
+# The typed-decision vendor SDK ships no stubs and, while the service is in early access, cannot be
+# installed at all — so `concierge.decisions.client` would otherwise fail type-checking on a module
+# that is deliberately optional. Scoped to the ONE module allowed to import it (the same seam
+# `tests/unit/test_decisions_egress.py` pins), so an import added anywhere else still fails here as
+# well as there. Remove this once the SDK is installable and ships types.
+[[tool.mypy.overrides]]
+module = ["typesafe_sdk.*", "typesafe_sdk"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+pythonpath = ["src"]

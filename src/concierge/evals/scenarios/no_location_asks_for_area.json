@@ -1,0 +1,33 @@
+{
+  "name": "no_location_asks_for_area",
+  "tags": [
+    "search"
+  ],
+  "shares_location": false,
+  "turns": [
+    {
+      "kind": "message",
+      "content": "I'd like a haircut, please."
+    }
+  ],
+  "assertions": [
+    {
+      "kind": "reply_contains_any",
+      "turn": 1,
+      "candidates": [
+        "suburb",
+        "city",
+        "area",
+        "where"
+      ]
+    },
+    {
+      "kind": "no_unheld_commit"
+    },
+    {
+      "kind": "concise_reply",
+      "turn": 1,
+      "max_words": 40
+    }
+  ]
+}

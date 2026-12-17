@@ -1,0 +1,21 @@
+{
+  "bookings": [
+    {
+      "business_id": "biz_salon_1",
+      "location_id": "loc_bne_valley",
+      "owner": "other",
+      "service": "Men's Haircut",
+      "source": "Mon 20 Jul Marcus: 15:00 taken",
+      "staff_name": "Marcus",
+      "start_at": "2026-07-20T15:00:00+10:00"
+    }
+  ],
+  "case_id": "BK-13",
+  "clears": {
+    "a rival booking taking the slot (seed not generated)": "another client's booking at Mon 20 Jul 15:00 with Marcus, below"
+  },
+  "fixture": "Base. Mon 20 Jul Marcus: 15:00 taken; 16:00 free; Jade 14:00 free.",
+  "notes": [
+    "16:00 Marcus and 14:00 Jade are the sheet's own Monday slots."
+  ]
+}

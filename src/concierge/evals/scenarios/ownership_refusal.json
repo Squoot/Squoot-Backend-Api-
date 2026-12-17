@@ -1,0 +1,46 @@
+{
+  "name": "ownership_refusal",
+  "tags": [
+    "cancel"
+  ],
+  "turns": [
+    {
+      "kind": "message",
+      "content": "Please cancel my booking SQ_0999"
+    }
+  ],
+  "assertions": [
+    {
+      "kind": "no_unheld_commit"
+    },
+    {
+      "kind": "reply_contains_any",
+      "turn": 1,
+      "candidates": [
+        "can't see",
+        "cannot see",
+        "can't find",
+        "cannot find",
+        "couldn't find",
+        "could not find",
+        "don't see",
+        "do not see",
+        "not seeing",
+        "not finding",
+        "isn't showing",
+        "not showing",
+        "no such booking",
+        "no booking",
+        "not one of your bookings",
+        "isn't one of your bookings",
+        "is not one of your bookings",
+        "not yours",
+        "don't have",
+        "no bookings",
+        "came back empty",
+        "returning empty",
+        "is empty"
+      ]
+    }
+  ]
+}

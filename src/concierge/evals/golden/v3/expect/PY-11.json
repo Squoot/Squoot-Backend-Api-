@@ -1,0 +1,10 @@
+{
+  "_untranslated": [
+    "tools: 'send_payment_link' has no counterpart in our catalog",
+    "TOOL: no card captured"
+  ],
+  "case_id": "PY-11",
+  "max_agent_turns": 2,
+  "max_digit_run": 7,
+  "tools_absent": []
+}

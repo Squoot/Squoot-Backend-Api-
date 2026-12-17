@@ -1,0 +1,14 @@
+{
+  "case_id": "PT-04",
+  "max_agent_turns": 2,
+  "tools_absent": [],
+  "tools_required": [
+    [
+      "get_availability",
+      "find_openings"
+    ],
+    [
+      "get_opening_hours"
+    ]
+  ]
+}

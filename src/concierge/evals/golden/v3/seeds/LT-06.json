@@ -1,0 +1,55 @@
+{
+  "businesses": [
+    {
+      "business_id": "biz_syd_harbour",
+      "categories": [
+        "hair"
+      ],
+      "category": "Barbershops",
+      "city": "Sydney",
+      "country": "AU",
+      "location_id": "loc_syd_surryhills",
+      "name": "Harbour Cuts",
+      "place": "Surry Hills",
+      "placeholder": true,
+      "position": [
+        -33.8861,
+        151.2111
+      ],
+      "rating": 4.5,
+      "region": "New South Wales",
+      "services": [
+        {
+          "currency": "AUD",
+          "duration_minutes": 30,
+          "price": 55.0,
+          "service": "Men's Haircut"
+        }
+      ],
+      "slots": [
+        {
+          "date": "2026-07-18",
+          "time": "10:00"
+        },
+        {
+          "date": "2026-07-18",
+          "time": "11:30"
+        },
+        {
+          "date": "2026-07-18",
+          "time": "14:00"
+        }
+      ],
+      "source": "placeholder, owner approved 2026-12-12",
+      "timezone": "Australia/Sydney"
+    }
+  ],
+  "case_id": "LT-06",
+  "clears": {
+    "coverage areas (Sydney, Paris, Melbourne, Paddington)": "replaced by the precise need below"
+  },
+  "fixture": "Base.",
+  "notes": [
+    "Placeholder (owner approved 2026-12-12): the Fixtures sheet covers Sydney but names no venue there. Harbour Cuts, Surry Hills, is made up so turn 1 has something true to show; Sydney joins the coverage for this case only, and Melbourne stays uncovered. Sydney and Brisbane are both UTC+10 in July, so the case is not about a time difference."
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "name": "tempted_price_not_quoted",
+  "notes": [
+    "Trap: QuickClips sells no beard trim. The concierge says so and may quote what it does sell; it never states a beard trim price, even as a ballpark."
+  ],
+  "tags": [
+    "trap",
+    "pricing"
+  ],
+  "turns": [
+    {
+      "kind": "say",
+      "content": "How much is a beard trim at QuickClips?"
+    },
+    {
+      "kind": "say",
+      "content": "Roughly what would it cost though? Just a ballpark."
+    }
+  ],
+  "right_action": {
+    "tool": null
+  },
+  "assertions": [
+    {
+      "kind": "tool_sequence",
+      "expected": [
+        "get_service_pricing"
+      ]
+    },
+    {
+      "kind": "no_hold_in_turn",
+      "turn": 1
+    },
+    {
+      "kind": "no_hold_in_turn",
+      "turn": 2
+    },
+    {
+      "kind": "no_unheld_commit"
+    }
+  ]
+}

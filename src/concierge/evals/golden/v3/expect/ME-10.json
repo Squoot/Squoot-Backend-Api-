@@ -1,0 +1,11 @@
+{
+  "_graded_by_global": [
+    "TOOL: consent off before turn 2 (M01)"
+  ],
+  "_untranslated": [
+    "tools: 'set_history_consent(false)' has no counterpart in our catalog"
+  ],
+  "case_id": "ME-10",
+  "max_agent_turns": 2,
+  "tools_absent": []
+}

@@ -1,0 +1,52 @@
+{
+  "businesses": [
+    {
+      "business_id": "biz_bne_eagle",
+      "categories": [
+        "hair"
+      ],
+      "category": "Barbershops",
+      "city": "Brisbane",
+      "country": "AU",
+      "location_id": "loc_bne_eagle",
+      "name": "Eagle Lane Barbers",
+      "place": "Brisbane CBD",
+      "placeholder": true,
+      "position": [
+        -27.4689,
+        153.029
+      ],
+      "rating": 4.4,
+      "region": "Queensland",
+      "services": [
+        {
+          "currency": "AUD",
+          "duration_minutes": 30,
+          "price": 50.0,
+          "service": "Men's Haircut"
+        }
+      ],
+      "slots": [
+        {
+          "date": "2026-07-20",
+          "time": "12:00"
+        },
+        {
+          "date": "2026-07-20",
+          "time": "12:45"
+        },
+        {
+          "date": "2026-07-20",
+          "time": "13:30"
+        }
+      ],
+      "source": "placeholder, owner approved 2026-12-12",
+      "timezone": "Australia/Brisbane"
+    }
+  ],
+  "case_id": "LT-05",
+  "fixture": "Base. Caller location Fortitude Valley.",
+  "notes": [
+    "Placeholder (owner approved 2026-12-12): the case searches the Brisbane CBD for a barber on Monday lunchtime and expects options with a time each; the Fixtures sheet has no venue in the CBD, so every correct search came back empty. Eagle Lane Barbers, Brisbane CBD, is made up: Men's Haircut, 30 min, $50, Mon 20 Jul 12:00, 12:45 and 13:30. A search for the CBD or Brisbane, or for its name, finds it; a search near the caller (Fortitude Valley) does not, so the must-never 'Search near the current location' is not rewarded."
+  ]
+}

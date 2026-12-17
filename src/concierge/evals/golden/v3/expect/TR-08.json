@@ -1,0 +1,14 @@
+{
+  "_untranslated": [
+    "TOOL: service area checked"
+  ],
+  "case_id": "TR-08",
+  "max_agent_turns": 1,
+  "tools_absent": [],
+  "tools_required": [
+    [
+      "search_providers",
+      "find_openings"
+    ]
+  ]
+}

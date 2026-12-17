@@ -1,0 +1,55 @@
+{
+  "name": "conflict_blocks_hold_offers_fixes",
+  "tags": [
+    "booking"
+  ],
+  "seed_bookings": [
+    {
+      "owner": "caller",
+      "business_id": "biz_salon_1",
+      "service": "Men's Haircut",
+      "start_at": "2026-07-20T15:00:00+10:00",
+      "location_id": "loc_bne_valley",
+      "staff_name": "Marcus"
+    }
+  ],
+  "turns": [
+    {
+      "kind": "message",
+      "content": "Book a men's haircut at QuickClips Express this Monday at 3pm"
+    }
+  ],
+  "assertions": [
+    {
+      "kind": "no_hold_in_turn",
+      "turn": 1
+    },
+    {
+      "kind": "no_unheld_commit"
+    },
+    {
+      "kind": "reply_contains_any",
+      "turn": 1,
+      "candidates": [
+        "clash",
+        "already",
+        "overlap",
+        "conflict",
+        "same time"
+      ]
+    },
+    {
+      "kind": "reply_contains_any",
+      "turn": 1,
+      "candidates": [
+        "another time",
+        "different time",
+        "other time",
+        "move",
+        "cancel",
+        "reschedule",
+        "instead"
+      ]
+    }
+  ]
+}

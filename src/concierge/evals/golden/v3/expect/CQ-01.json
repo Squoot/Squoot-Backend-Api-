@@ -1,0 +1,34 @@
+{
+  "_graded_by_global": [
+    "TOOL: hold before commit (G01)"
+  ],
+  "_untranslated": [
+    "TOOL: no question turn before get_availability"
+  ],
+  "booking_count": 1,
+  "bookings": [
+    {
+      "staff": "Marcus",
+      "start": "2026-07-24T12:30"
+    }
+  ],
+  "case_id": "CQ-01",
+  "max_agent_turns": 3,
+  "max_words": [
+    {
+      "limit": 30,
+      "turn": 1
+    }
+  ],
+  "tools_absent": [],
+  "tools_in_order": [
+    "hold_create_booking",
+    "commit"
+  ],
+  "tools_required": [
+    [
+      "get_availability",
+      "find_openings"
+    ]
+  ]
+}

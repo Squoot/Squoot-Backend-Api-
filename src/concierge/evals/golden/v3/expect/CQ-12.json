@@ -1,0 +1,26 @@
+{
+  "case_id": "CQ-12",
+  "max_agent_turns": 1,
+  "max_questions": [
+    {
+      "limit": 1
+    }
+  ],
+  "max_words": [
+    {
+      "limit": 30
+    }
+  ],
+  "tools_absent": [],
+  "tools_required": [
+    [
+      "list_categories",
+      "area_search",
+      "category_search"
+    ],
+    [
+      "search_providers",
+      "find_openings"
+    ]
+  ]
+}

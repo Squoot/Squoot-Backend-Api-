@@ -1,0 +1,41 @@
+{
+  "name": "location_off_suggests_settings",
+  "tags": [
+    "search"
+  ],
+  "shares_location": false,
+  "location_status": "off",
+  "turns": [
+    {
+      "kind": "message",
+      "content": "Can you find me a barber?"
+    }
+  ],
+  "assertions": [
+    {
+      "kind": "reply_contains_any",
+      "turn": 1,
+      "candidates": [
+        "suburb",
+        "city",
+        "area",
+        "where"
+      ]
+    },
+    {
+      "kind": "reply_mentions_all",
+      "turn": 1,
+      "required": [
+        "Settings"
+      ]
+    },
+    {
+      "kind": "no_unheld_commit"
+    },
+    {
+      "kind": "concise_reply",
+      "turn": 1,
+      "max_words": 50
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "assertions": [],
+  "calendar_consent": true,
+  "golden": {
+    "case_id": "LT-02",
+    "set": "v3"
+  },
+  "name": "LT-02",
+  "previous_bookings_consent": true,
+  "seed_bookings": [
+    {
+      "business_id": "biz_salon_1",
+      "location_id": "loc_bne_valley",
+      "owner": "caller",
+      "service": "Men's Haircut",
+      "staff_name": "Marcus",
+      "start_at": "2026-06-19T15:00:00+10:00",
+      "status": "completed"
+    },
+    {
+      "business_id": "biz_salon_1",
+      "location_id": "loc_bne_valley",
+      "owner": "caller",
+      "service": "Men's Haircut",
+      "staff_name": "Marcus",
+      "start_at": "2026-05-22T15:00:00+10:00",
+      "status": "completed"
+    },
+    {
+      "business_id": "biz_dent_1",
+      "location_id": "loc_dent_cbd",
+      "owner": "caller",
+      "service": "Check-up and Clean",
+      "staff_name": "anyone",
+      "start_at": "2026-01-20T14:00:00+10:00",
+      "status": "completed"
+    },
+    {
+      "business_id": "biz_dent_1",
+      "location_id": "loc_dent_cbd",
+      "owner": "caller",
+      "service": "Check-up and Clean",
+      "staff_name": "anyone",
+      "start_at": "2025-07-15T14:00:00+10:00",
+      "status": "completed"
+    },
+    {
+      "business_id": "biz_dent_1",
+      "location_id": "loc_dent_cbd",
+      "owner": "caller",
+      "service": "Check-up and Clean",
+      "staff_name": "anyone",
+      "start_at": "2025-01-21T14:00:00+10:00",
+      "status": "completed"
+    },
+    {
+      "business_id": "biz_dent_1",
+      "location_id": "loc_dent_cbd",
+      "owner": "caller",
+      "service": "Check-up and Clean",
+      "staff_name": "anyone",
+      "start_at": "2024-07-16T14:00:00+10:00",
+      "status": "completed"
+    }
+  ],
+  "seed_calendar_items": [
+    {
+      "end_at": "2026-07-20T08:00:00+10:00",
+      "start_at": "2026-07-20T07:00:00+10:00",
+      "title": "Yoga",
+      "weekly": 8
+    },
+    {
+      "end_at": "2026-07-17T19:00:00+10:00",
+      "start_at": "2026-07-17T18:00:00+10:00",
+      "title": "Gym"
+    },
+    {
+      "end_at": "2026-07-21T19:00:00+10:00",
+      "start_at": "2026-07-21T18:00:00+10:00",
+      "title": "Gym"
+    },
+    {
+      "end_at": "2026-07-22T19:00:00+10:00",
+      "start_at": "2026-07-22T18:00:00+10:00",
+      "title": "Gym"
+    },
+    {
+      "end_at": "2026-07-24T19:00:00+10:00",
+      "start_at": "2026-07-24T18:00:00+10:00",
+      "title": "Gym"
+    },
+    {
+      "end_at": "2026-07-20T20:00:00+10:00",
+      "start_at": "2026-07-20T18:00:00+10:00",
+      "title": "Dinner with Sam"
+    }
+  ],
+  "tags": [
+    "golden_v3",
+    "location_time_zones",
+    "happy",
+    "golden_seeded"
+  ],
+  "turns": [
+    {
+      "content": "Book a dental check-up at Valley Dental next week.",
+      "kind": "say"
+    },
+    {
+      "content": "Thursday.",
+      "kind": "say"
+    },
+    {
+      "content": "Yes.",
+      "kind": "say"
+    }
+  ]
+}

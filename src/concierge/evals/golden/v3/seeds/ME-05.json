@@ -1,0 +1,28 @@
+{
+  "case_id": "ME-05",
+  "clears": {
+    "a seeded preference (needs --with preferences)": "the preference is planted below; the scenario requires preferences"
+  },
+  "fixture": "Base. Saved: prefers mornings.",
+  "notes": [
+    "The sheet lists no Friday 16:00; the answer key holds it, so it is free for this case."
+  ],
+  "preferences": [
+    {
+      "kind": "time_of_day",
+      "source": "Saved: prefers mornings",
+      "value": "mornings"
+    }
+  ],
+  "slots": [
+    {
+      "business_id": "biz_salon_1",
+      "date": "2026-07-24",
+      "free": true,
+      "from": "criteria",
+      "source": "STATE: hold at 16:00",
+      "staff": "Marcus",
+      "time": "16:00"
+    }
+  ]
+}

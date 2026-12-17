@@ -1,0 +1,7 @@
+{
+  "case_id": "SD-12",
+  "clears": {
+    "coverage areas (Sydney, Paris, Melbourne, Paddington)": "Paris is not a covered area in the v3 world either"
+  },
+  "fixture": "Base. Paris is not a covered area."
+}

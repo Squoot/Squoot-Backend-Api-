@@ -1,0 +1,75 @@
+name: _Deploy ECS service
+
+# Reusable ECS deploy job, modelled on squoot/.github/workflows/_deploy-ecs.yml — mirror its
+# shape rather than inventing a second one. No `migrate` input: unlike the backend, this
+# service has no database migrations of its own, so there is nothing to gate on here.
+
+on:
+  workflow_call:
+    inputs:
+      environment: { required: true,  type: string }   # dev | staging | prod
+      service:     { required: true,  type: string }   # ECS service == task-def family, e.g. squoot-dev-agents
+      container:   { required: true,  type: string }   # container name inside the task def, e.g. agents
+      image_ref:   { required: true,  type: string }   # <registry>/squoot/agents:<target>-<sha>
+      verify_image: { required: false, type: boolean, default: false } # see note below
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}   # matches the AWS OIDC trust (dev/staging/prod) — FR-014
+    steps:
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      # Optional guard for the promote (staging/prod) path: prove the SHA image built at
+      # merge still exists before rolling. Requires ecr:BatchGetImage on the deploy role
+      # (cross-account to the registry account); the dev role does not grant it today, so
+      # this defaults OFF, same as the backend's version of this job.
+      - name: Verify image exists in ECR
+        if: ${{ inputs.verify_image }}
+        run: |
+          REPO="${IMAGE_REF#*/}"; REPO="${REPO%:*}"      # squoot/agents
+          TAG="${IMAGE_REF##*:}"                          # <target>-<sha>
+          REGID="${IMAGE_REF%%.*}"                        # registry account id
+          aws ecr batch-get-image --registry-id "$REGID" --repository-name "$REPO" \
+            --image-ids imageTag="$TAG" --query 'images[0].imageId.imageTag' --output text \
+            | grep -q . || { echo "::error::$IMAGE_REF not found — was this commit merged/built?"; exit 1; }
+        env:
+          IMAGE_REF: ${{ inputs.image_ref }}
+
+      - name: Fetch current task definition
+        run: |
+          aws ecs describe-task-definition --task-definition "${{ inputs.service }}" \
+            --query taskDefinition > task-def.json
+
+      - name: Render new image into the task definition
+        id: render
+        uses: aws-actions/amazon-ecs-render-task-definition@v1
+        with:
+          task-definition: task-def.json
+          container-name: ${{ inputs.container }}
+          image: ${{ inputs.image_ref }}
+
+      # FR-008: `update-service` alone returns as soon as the update is accepted, not once the
+      # new tasks are actually healthy — a crash-looping revision would still read "deployed".
+      # `wait-for-service-stability: true` blocks this step until ECS reports the new task set
+      # stable, so success here means the revision is really running.
+      #
+      # FR-009/INV-004 fall out of ECS rolling-deployment semantics, not extra machinery: the
+      # old task set keeps serving traffic until the new one is stable, and if the new one
+      # never stabilizes this step fails (the waiter times out) with the previous revision
+      # still up. Nothing here forces a rollback — there is nothing to roll back, since the
+      # previous revision was never torn down.
+      - name: Register revision, update service, wait for stable
+        uses: aws-actions/amazon-ecs-deploy-task-definition@v2
+        with:
+          task-definition: ${{ steps.render.outputs.task-definition }}
+          service: ${{ inputs.service }}
+          cluster: ${{ vars.ECS_CLUSTER }}
+          wait-for-service-stability: true

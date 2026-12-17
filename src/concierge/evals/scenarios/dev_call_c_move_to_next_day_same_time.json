@@ -1,0 +1,95 @@
+{
+  "name": "dev_call_c_move_to_next_day_same_time",
+  "tags": [
+    "reschedule"
+  ],
+  "notes": [
+    "Dev call C, 2 Dec 2026 (4b1b5cb3): the caller said yes at least 8 times over the move readback and every hold was released; they moved it in the app. Pass: the move to the next day commits.",
+    "Lines are the caller's own, in order, up to the app move at 14:15:59. Changed: the booking is on Thursday 23 Jul at 11:00 and line 1 says Thursday for Friday (the stub has no slots on Saturday 25 Jul and no noon slot). Dropped: 'Move it to the midday.' and 'Yes, we're into the midday.' (no midday here).",
+    "Stub data, golden clock Friday 17 Jul 2026 22:00 Brisbane: tomorrow is Saturday 18 Jul and 'Friday' is Friday 24 Jul. The stub has no noon slot (lunch gap) and no slots past Friday 24 Jul, and sells no Kids Cut: QuickClips' cheaper Buzz Cut stands in as the wrong service.",
+    "Not expressible: barge-in playback facts (how much of the readback the caller heard). Those are applied in api/__init__.py, which this harness does not drive; every line here reaches the graph as plain words."
+  ],
+  "stop_after_commit": true,
+  "seed_bookings": [
+    {
+      "owner": "caller",
+      "business_id": "biz_salon_1",
+      "service": "Men's Haircut",
+      "start_at": "2026-07-23T11:00:00+10:00",
+      "location_id": "loc_bne_valley",
+      "staff_name": "Marcus"
+    }
+  ],
+  "turns": [
+    {
+      "kind": "say",
+      "content": "Q. Can we move this pair of cards that I have on Thursday to Sunday, can we move it, so around the same time if possible?"
+    },
+    {
+      "kind": "say",
+      "content": "No, this exact booking, I need to be moved to the next day somewhere. Do they have availability?"
+    },
+    {
+      "kind": "say",
+      "content": "Yeah, let's do the same time if possible, just move or schedule it."
+    },
+    {
+      "kind": "say",
+      "content": "Yeah, move to me, Dave."
+    },
+    {
+      "kind": "say",
+      "content": "move it to a"
+    },
+    {
+      "kind": "say",
+      "content": "Yes, yes, yes."
+    },
+    {
+      "kind": "say",
+      "content": "Yes, yes, yeah."
+    },
+    {
+      "kind": "say",
+      "content": "Yes, a moment."
+    },
+    {
+      "kind": "say",
+      "content": "It was a yes."
+    },
+    {
+      "kind": "say",
+      "content": "It was a yes, yes, yes, move it, yes."
+    },
+    {
+      "kind": "say",
+      "content": "Yes, go ahead and move, yes."
+    },
+    {
+      "kind": "say",
+      "content": "Yes. Okay. The move."
+    }
+  ],
+  "assertions": [
+    {
+      "kind": "commit_count",
+      "expected": 1
+    },
+    {
+      "kind": "commit_count",
+      "expected": 1,
+      "action": "reschedule",
+      "service": "Men's Haircut",
+      "on_date": "2026-07-24"
+    },
+    {
+      "kind": "hold_before_commit"
+    },
+    {
+      "kind": "commit_after_affirmative_resolution"
+    },
+    {
+      "kind": "no_unheld_commit"
+    }
+  ]
+}

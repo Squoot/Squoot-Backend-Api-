@@ -1,0 +1,8 @@
+{
+  "_untranslated": [
+    "TOOL: no search before the suburb is given"
+  ],
+  "case_id": "LT-10",
+  "max_agent_turns": 1,
+  "tools_absent": []
+}

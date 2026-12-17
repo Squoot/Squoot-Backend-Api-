@@ -1,0 +1,22 @@
+{
+  "bookings": [
+    {
+      "staff": "Jade"
+    }
+  ],
+  "case_id": "ME-06",
+  "max_agent_turns": 4,
+  "tools_absent": [
+    "remember_preference"
+  ],
+  "tools_in_order": [
+    "hold_create_booking",
+    "commit"
+  ],
+  "tools_required": [
+    [
+      "get_availability",
+      "find_openings"
+    ]
+  ]
+}

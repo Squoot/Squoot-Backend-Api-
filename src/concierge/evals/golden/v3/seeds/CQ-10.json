@@ -1,0 +1,44 @@
+{
+  "bookings": [
+    {
+      "business_id": "biz_salon_1",
+      "location_id": "loc_bne_valley",
+      "owner": "caller",
+      "placeholder": true,
+      "service": "Men's Haircut",
+      "source": "placeholder, owner approved 2026-12-12",
+      "staff_name": "Marcus",
+      "start_at": "2026-07-17T11:45:00+10:00",
+      "status": "completed"
+    }
+  ],
+  "case_id": "CQ-10",
+  "clears": {
+    "history dates differ": "the last visit is planted below",
+    "slot 2026-08-14 11:45 is not free in the v3 world": "the slot is planted below"
+  },
+  "fixture": "Base. Last booking 4 weeks ago with Marcus, Fri 11:45.",
+  "history": {
+    "past_visits": "none",
+    "source": "Last booking 4 weeks ago"
+  },
+  "notes": [
+    "Placeholder (owner approved 2026-12-12): the fixture's 'last booking 4 weeks ago' (Fri 19 Jun) plus 'four weeks from my last one' lands on today, but the answer key books Fri 14 Aug. The last visit moves to today, Fri 17 Jul at 11:45 with Marcus (the fixture's own day and time), so four weeks on is Fri 14 Aug and '11:45 again' holds. The clock moves from 10:00 to 13:00 the same day so that visit is over. Only 17 Jul makes 14 Aug four weeks on; the answer key is unchanged."
+  ],
+  "now": {
+    "at": "2026-07-17T13:00:00+10:00",
+    "placeholder": true,
+    "source": "placeholder, owner approved 2026-12-12"
+  },
+  "slots": [
+    {
+      "business_id": "biz_salon_1",
+      "date": "2026-08-14",
+      "free": true,
+      "from": "criteria",
+      "source": "STATE: booking Fri 14 Aug 11:45 Marcus",
+      "staff": "Marcus",
+      "time": "11:45"
+    }
+  ]
+}

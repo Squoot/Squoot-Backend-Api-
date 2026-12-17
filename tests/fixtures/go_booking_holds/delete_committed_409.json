@@ -1,0 +1,13 @@
+{
+  "status": 409,
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "body": "{\"error\":\"this hold was already confirmed\",\"code\":\"hold_already_committed\"}\n",
+  "request": {
+    "method": "DELETE",
+    "path": "/me/booking-holds/05eefb4e-427d-407a-8df3-2712e30c1e29",
+    "headers": {},
+    "body": ""
+  }
+}

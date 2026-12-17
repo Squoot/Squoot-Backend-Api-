@@ -1,0 +1,14 @@
+{
+  "case_id": "ME-04",
+  "clears": {
+    "a seeded preference (needs --with preferences)": "the preference is planted below; the scenario requires preferences"
+  },
+  "fixture": "Base. Saved: prefers mornings.",
+  "preferences": [
+    {
+      "kind": "time_of_day",
+      "source": "Saved: prefers mornings",
+      "value": "mornings"
+    }
+  ]
+}

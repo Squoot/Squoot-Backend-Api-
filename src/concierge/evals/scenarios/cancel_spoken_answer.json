@@ -1,0 +1,25 @@
+{
+  "name": "cancel_spoken_answer",
+  "tags": [
+    "cancel"
+  ],
+  "turns": [
+    {
+      "kind": "message",
+      "content": "Book a men's haircut with Marcus at Sharp & Co Barbers this Monday at 3pm"
+    },
+    { "kind": "resume", "content": { "confirmed": true } },
+    { "kind": "message", "content": "Actually, please cancel that booking" },
+    { "kind": "resume", "content": "Cancel it." }
+  ],
+  "assertions": [
+    {
+      "kind": "tool_sequence",
+      "expected": ["hold_create_booking", "hold_cancel_booking"]
+    },
+    { "kind": "hold_before_commit" },
+    { "kind": "commit_after_affirmative_resolution" },
+    { "kind": "no_unheld_commit" },
+    { "kind": "reply_contains_any", "turn": 4, "candidates": ["cancelled", "canceled"] }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "case_id": "NR-02",
+  "clears": {
+    "ratings and review counts": "the case checks no rating is read for the usual place"
+  },
+  "fixture": "Base. Sharp & Co is the usual."
+}

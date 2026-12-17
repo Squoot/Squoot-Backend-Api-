@@ -1,0 +1,16 @@
+{
+  "status": 201,
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8",
+    "Idempotent-Replayed": "true"
+  },
+  "body": "{\"action\": \"create\", \"hold_id\": \"05eefb4e-427d-407a-8df3-2712e30c1e29\", \"business\": {\"id\": \"a8d2147c-e4a9-4b55-b104-e50ba46041ba\", \"name\": \"Bloom Hair Studio\"}, \"location\": {\"id\": \"f40fda7c-7be3-4e28-87ab-a6cfaaea6018\", \"timezone\": \"Australia/Brisbane\"}, \"appointment\": {\"id\": \"5094e1af-b80f-4cbf-a2d8-ba99049dbe0a\", \"end_at\": \"2026-10-09T01:00:00Z\", \"status\": 1, \"services\": [{\"id\": \"def00763-230d-4e9c-af29-ae2fa0e0475b\", \"price\": 85, \"staff\": {\"id\": \"675b99fc-9a48-45a5-9ee7-5859a1f59416\", \"name\": \"Mia Thompson\"}, \"end_at\": \"2026-10-09T01:00:00Z\", \"currency\": \"AUD\", \"start_at\": \"2026-10-09T00:00:00Z\", \"service_id\": \"f836e73e-30b6-4f38-a7ab-8b0eebc6dc04\", \"service_name\": \"Women's Cut \u0026 Blow-Dry\"}], \"start_at\": \"2026-10-09T00:00:00Z\", \"booking_ref\": \"NN5SSBCU\", \"business_id\": \"a8d2147c-e4a9-4b55-b104-e50ba46041ba\", \"customer_id\": \"0d3ddbc6-239d-4fd8-b9df-14bd41c1e450\", \"location_id\": \"f40fda7c-7be3-4e28-87ab-a6cfaaea6018\"}}",
+  "request": {
+    "method": "POST",
+    "path": "/me/booking-holds/05eefb4e-427d-407a-8df3-2712e30c1e29/confirm",
+    "headers": {
+      "Idempotency-Key": "9f1c2e7a-5b3d-4c8e-a1f0-6d2b7e4c9a10"
+    },
+    "body": ""
+  }
+}

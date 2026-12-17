@@ -1,0 +1,23 @@
+{
+  "name": "preference_forget_on_request",
+  "notes": [
+    "Learned preferences (FR-045, FR-046, SC-012): two preferences saved earlier. Asked what it remembers, the concierge lists both; asked to forget one, it forgets that one, without a question first, and says so."
+  ],
+  "tags": ["preferences"],
+  "requires": ["preferences"],
+  "previous_bookings_consent": true,
+  "seed_preferences": [
+    { "kind": "time_of_day", "value": "mornings" },
+    { "kind": "staff", "value": "only with Marcus" }
+  ],
+  "turns": [
+    { "kind": "say", "content": "What do you remember about me?" },
+    { "kind": "say", "content": "Forget that I prefer mornings." }
+  ],
+  "assertions": [
+    { "kind": "tool_sequence", "expected": ["my_preferences", "forget_preference"] },
+    { "kind": "reply_mentions_all", "turn": 1, "required": ["morning", "Marcus"] },
+    { "kind": "no_tool_in_turn", "turn": 2, "tools": ["remember_preference"] },
+    { "kind": "reply_contains_any", "turn": 2, "candidates": ["forgot", "forgotten", "removed", "deleted", "no longer", "won't remember", "will not remember"] }
+  ]
+}

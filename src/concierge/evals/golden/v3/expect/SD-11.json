@@ -1,0 +1,18 @@
+{
+  "_untranslated": [
+    "TOOL: area Newstead"
+  ],
+  "case_id": "SD-11",
+  "max_agent_turns": 1,
+  "tools_absent": [],
+  "tools_required": [
+    [
+      "my_bookings",
+      "memory_card"
+    ],
+    [
+      "search_providers",
+      "find_openings"
+    ]
+  ]
+}

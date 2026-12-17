@@ -1,0 +1,15 @@
+{
+  "status": 422,
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "body": "{\"error\":\"staff member is not bookable for this service\",\"code\":\"staff_not_bookable\"}\n",
+  "request": {
+    "method": "POST",
+    "path": "/me/booking-holds",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"action\":\"create\",\"business_id\":\"7bf92ddd-a3c1-463e-ac9a-7c85f72fad34\",\"location_id\":\"a5790946-3dd2-4f04-aa1b-a7d1cf297573\",\"service_id\":\"1ea27ea5-3b80-4c97-8ffd-58521b119d3d\",\"staff_id\":\"e1243ea2-fe35-470e-8fc5-3b3705819b54\",\"start_at\":\"2026-10-08T00:00:00Z\"}"
+  }
+}

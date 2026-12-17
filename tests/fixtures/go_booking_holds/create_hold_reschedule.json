@@ -1,0 +1,15 @@
+{
+  "status": 201,
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "body": "{\"hold_id\":\"bf53a78c-19b6-49c5-bb08-1618355cdc42\",\"action\":\"reschedule\",\"status\":\"active\",\"expires_at\":\"2026-10-07T09:05:00Z\",\"ttl_seconds\":300,\"business\":{\"id\":\"a8d2147c-e4a9-4b55-b104-e50ba46041ba\",\"name\":\"Bloom Hair Studio\"},\"location\":{\"id\":\"f40fda7c-7be3-4e28-87ab-a6cfaaea6018\",\"timezone\":\"Australia/Brisbane\"},\"start_at\":\"2026-10-12T00:00:00Z\",\"end_at\":\"2026-10-12T01:00:00Z\",\"lines\":[{\"service_id\":\"f836e73e-30b6-4f38-a7ab-8b0eebc6dc04\",\"service_name\":\"Women's Cut \\u0026 Blow-Dry\",\"staff\":{\"id\":\"675b99fc-9a48-45a5-9ee7-5859a1f59416\",\"name\":\"Mia Thompson\"},\"start_at\":\"2026-10-12T00:00:00Z\",\"end_at\":\"2026-10-12T01:00:00Z\",\"price\":85,\"price_type\":1,\"currency\":\"AUD\"}],\"booking_ref\":\"8HXUYF8C\",\"previous\":{\"start_at\":\"2026-10-11T00:00:00Z\",\"end_at\":\"2026-10-11T01:00:00Z\"}}\n",
+  "request": {
+    "method": "POST",
+    "path": "/me/booking-holds",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"action\":\"reschedule\",\"appointment_id\":\"91341c96-cd9a-4805-93cd-f8d48d5d8f5c\",\"start_at\":\"2026-10-12T00:00:00Z\"}"
+  }
+}

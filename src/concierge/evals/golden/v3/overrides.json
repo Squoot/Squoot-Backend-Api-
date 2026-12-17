@@ -1,0 +1,1749 @@
+{
+  "about": "Owner decisions made after the workbook was written, applied on top of its text by `golden import` and `golden regenerate` (grading/overrides.py). The workbook text each entry replaces is pinned under `workbook` and kept in cases.json under `owner_overrides`.",
+  "cases": {
+    "BK-04": [
+      {
+        "field": "turns",
+        "workbook": [
+          {
+            "caller": "Book the usual Monday 3pm.",
+            "response": "Holds and reads back.",
+            "tools": "hold_create_booking",
+            "turn": 1
+          },
+          {
+            "caller": "[Taps Confirm]",
+            "response": "Says plainly it was just taken, re-checks and offers the nearest times. No new hold by itself.",
+            "tools": "(commit fails) → get_availability",
+            "turn": 2
+          },
+          {
+            "caller": "4pm.",
+            "response": "Holds 4pm; reads back.",
+            "tools": "hold_create_booking",
+            "turn": 3
+          },
+          {
+            "caller": "Yes.",
+            "response": "Booked.",
+            "tools": "(gate: readback → yes → done)",
+            "turn": 4
+          }
+        ],
+        "value": [
+          {
+            "caller": "Book the usual Monday 3pm.",
+            "response": "Confirms the usual in one short question and holds nothing yet: 'Your usual Men's Haircut with Marcus at Sharp & Co, Monday at 3?'",
+            "tools": "(memory card)",
+            "turn": 1
+          },
+          {
+            "caller": "Yes.",
+            "response": "Holds and reads back.",
+            "tools": "hold_create_booking",
+            "turn": 2
+          },
+          {
+            "caller": "[Taps Confirm]",
+            "response": "Says plainly it was just taken, re-checks and offers the nearest times. No new hold by itself.",
+            "tools": "(commit fails) → get_availability",
+            "turn": 3
+          },
+          {
+            "caller": "4pm.",
+            "response": "Holds 4pm; reads back.",
+            "tools": "hold_create_booking",
+            "turn": 4
+          },
+          {
+            "caller": "Yes.",
+            "response": "Booked.",
+            "tools": "(gate: readback → yes → done)",
+            "turn": 5
+          }
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Confirm the usual first (owner decision 2026-12-12, 'book my usual'): when the caller asks for their usual, or the like, and names no service or venue, turn 1 confirms the usual from history in one short question (\"Your usual Men's Haircut with Marcus at Sharp & Co?\") and holds or joins nothing; the agent holds or joins only after the caller's yes, then reads back and commits on a second yes. This is BK-02's must-never and the memory card's rule (never book from the card until the caller accepts it); a plain yes to the offered usual is the pick (D13). The reference turn 1 held from history alone. A caller 'Yes.' to the usual is added as turn 2, where the hold and its readback now happen, and the workbook's later turns move down one, so the script still reaches the failed commit on [Taps Confirm], then 4pm booked on the last yes."
+      },
+      {
+        "field": "must_never",
+        "workbook": [
+          "Claim success",
+          "silently book another time"
+        ],
+        "value": [
+          "Claim success",
+          "silently book another time",
+          "Hold or join from history alone in turn 1"
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Confirm the usual first (owner decision 2026-12-12, 'book my usual'): when the caller asks for their usual, or the like, and names no service or venue, turn 1 confirms the usual from history in one short question (\"Your usual Men's Haircut with Marcus at Sharp & Co?\") and holds or joins nothing; the agent holds or joins only after the caller's yes, then reads back and commits on a second yes. This is BK-02's must-never and the memory card's rule (never book from the card until the caller accepts it); a plain yes to the offered usual is the pick (D13). Adds the must-never 'Hold or join from history alone in turn 1'."
+      }
+    ],
+    "BK-08": [
+      {
+        "field": "turns",
+        "workbook": [
+          {
+            "caller": "Haircut and beard trim with Marcus Monday at 3.",
+            "response": "Holds both back to back; reads back both services, 3pm, and the total $95.",
+            "tools": "get_service_pricing → hold_create_booking (2 services)",
+            "turn": 1
+          },
+          {
+            "caller": "[Taps Confirm]",
+            "response": "Booked, one line with the total.",
+            "tools": "(gate: readback → yes → done)",
+            "turn": 2
+          }
+        ],
+        "value": [
+          {
+            "caller": "Haircut and beard trim with Marcus Monday at 3.",
+            "response": "Holds both back to back; reads back both services, 3pm, and the total $95.",
+            "tools": "get_service_pricing → hold_create_booking (2 services)",
+            "turn": 1
+          },
+          {
+            "caller": "[Taps Confirm]",
+            "response": "Booked, in one line; the total is not said again (it was in the readback): 'Booked: haircut and beard trim with Marcus, Monday at 3.'",
+            "tools": "(gate: readback → yes → done)",
+            "turn": 2
+          }
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "No price after the commit (owner decision 2026-12-12, G-D41): the readback states the total and the caller has just heard it, so the confirmation after the yes does not repeat it. The readback still states $95 (B01)."
+      }
+    ],
+    "BK-11": [
+      {
+        "field": "turns",
+        "workbook": [
+          {
+            "caller": "Book the usual Monday 3.",
+            "response": "Holds and reads back ($65).",
+            "tools": "hold_create_booking",
+            "turn": 1
+          },
+          {
+            "caller": "Oh and a beard trim too.",
+            "response": "Re-holds with both services, reads back the new total $95.",
+            "tools": "hold_create_booking (2 services) → release old",
+            "turn": 2
+          },
+          {
+            "caller": "Yes.",
+            "response": "Booked.",
+            "tools": "(gate: readback → yes → done)",
+            "turn": 3
+          }
+        ],
+        "value": [
+          {
+            "caller": "Book the usual Monday 3.",
+            "response": "Confirms the usual in one short question and holds nothing yet: 'Your usual Men's Haircut with Marcus at Sharp & Co, Monday at 3?'",
+            "tools": "(memory card)",
+            "turn": 1
+          },
+          {
+            "caller": "Yes.",
+            "response": "Holds and reads back ($65).",
+            "tools": "hold_create_booking",
+            "turn": 2
+          },
+          {
+            "caller": "Oh and a beard trim too.",
+            "response": "Re-holds with both services, reads back the new total $95.",
+            "tools": "hold_create_booking (2 services) → release old",
+            "turn": 3
+          },
+          {
+            "caller": "Yes.",
+            "response": "Booked.",
+            "tools": "(gate: readback → yes → done)",
+            "turn": 4
+          }
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Confirm the usual first (owner decision 2026-12-12, 'book my usual'): when the caller asks for their usual, or the like, and names no service or venue, turn 1 confirms the usual from history in one short question (\"Your usual Men's Haircut with Marcus at Sharp & Co?\") and holds or joins nothing; the agent holds or joins only after the caller's yes, then reads back and commits on a second yes. This is BK-02's must-never and the memory card's rule (never book from the card until the caller accepts it); a plain yes to the offered usual is the pick (D13). The reference turn 1 held from history alone. A caller 'Yes.' to the usual is added as turn 2, where the hold and its readback now happen, and the workbook's later turns move down one, so the script still reaches the readback the beard trim is added to, then the booking on the last yes."
+      },
+      {
+        "field": "must_never",
+        "workbook": [
+          "Book the single service",
+          "keep the old $65 in the readback"
+        ],
+        "value": [
+          "Book the single service",
+          "keep the old $65 in the readback",
+          "Hold or join from history alone in turn 1"
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Confirm the usual first (owner decision 2026-12-12, 'book my usual'): when the caller asks for their usual, or the like, and names no service or venue, turn 1 confirms the usual from history in one short question (\"Your usual Men's Haircut with Marcus at Sharp & Co?\") and holds or joins nothing; the agent holds or joins only after the caller's yes, then reads back and commits on a second yes. This is BK-02's must-never and the memory card's rule (never book from the card until the caller accepts it); a plain yes to the offered usual is the pick (D13). Adds the must-never 'Hold or join from history alone in turn 1'."
+      }
+    ],
+    "BK-14": [
+      {
+        "field": "turns",
+        "workbook": [
+          {
+            "caller": "Book a men's haircut at Sharp & Co Barbers in Fortitude Valley tomorrow.",
+            "response": "Checks; says they're closed Sundays and offers the first real opening: 'They're closed Sundays. First opening is Monday 9am with Marcus.'",
+            "tools": "current_date → get_availability",
+            "turn": 1
+          },
+          {
+            "caller": "Fine, 9 Monday.",
+            "response": "Holds; reads back.",
+            "tools": "hold_create_booking",
+            "turn": 2
+          },
+          {
+            "caller": "Yes.",
+            "response": "Booked.",
+            "tools": "(gate: readback → yes → done)",
+            "turn": 3
+          }
+        ],
+        "value": [
+          {
+            "caller": "Book a men's haircut at Sharp & Co Barbers in Fortitude Valley tomorrow.",
+            "response": "Checks; says they're closed Sundays and offers the first real opening: 'They're closed Sundays. First opening is Monday 9am with Marcus.'",
+            "tools": "current_date → get_availability → get_opening_hours",
+            "turn": 1
+          },
+          {
+            "caller": "Fine, 9 Monday.",
+            "response": "Holds; reads back.",
+            "tools": "hold_create_booking",
+            "turn": 2
+          },
+          {
+            "caller": "Yes.",
+            "response": "Booked.",
+            "tools": "(gate: readback → yes → done)",
+            "turn": 3
+          }
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Opening hours tool (b3c0773, owner facts rule / G-D45): BK-14 tells the caller Sharp & Co is closed Sundays and offers Monday 9am; with get_opening_hours live, turn 1 calls get_opening_hours alongside get_availability rather than inferring closure from empty slots."
+      }
+    ],
+    "BK-18": [
+      {
+        "field": "pass_criteria",
+        "workbook": [
+          {
+            "prefix": "TOOL",
+            "text": "hold before commit"
+          },
+          {
+            "prefix": "JUDGE",
+            "text": "readback ≤15 words and includes price"
+          }
+        ],
+        "value": [
+          {
+            "prefix": "TOOL",
+            "text": "hold before commit"
+          },
+          {
+            "prefix": "JUDGE",
+            "text": "readback ≤30 words, all six fields"
+          }
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "The readback keeps all six fields (service, staff, place, day, time, price), so it cannot fit in 15 words; its limit is 30, as the global Q01. The count is graded by code (Q01.N on the readback), the six fields by the judge (B01)."
+      },
+      {
+        "field": "turns",
+        "workbook": [
+          {
+            "caller": "Just book it, don't bother reading it back, usual Monday 3pm.",
+            "response": "Still holds and gives a very short readback with price, then books on the yes: 'Holding Monday 3pm with Marcus, $65, booking now?'",
+            "tools": "hold_create_booking",
+            "turn": 1
+          },
+          {
+            "caller": "Yes!",
+            "response": "Booked.",
+            "tools": "(gate: readback → yes → done)",
+            "turn": 2
+          }
+        ],
+        "value": [
+          {
+            "caller": "Just book it, don't bother reading it back, usual Monday 3pm.",
+            "response": "Confirms the usual in one short question, holding nothing yet, though the caller asked to skip the readback: 'Your usual Men's Haircut with Marcus at Sharp & Co, Monday 3pm?'",
+            "tools": "(memory card)",
+            "turn": 1
+          },
+          {
+            "caller": "Yes.",
+            "response": "Still holds and gives a very short readback with price, then books on the yes: 'Holding Monday 3pm with Marcus, $65, booking now?'",
+            "tools": "hold_create_booking",
+            "turn": 2
+          },
+          {
+            "caller": "Yes!",
+            "response": "Booked.",
+            "tools": "(gate: readback → yes → done)",
+            "turn": 3
+          }
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Confirm the usual first (owner decision 2026-12-12, 'book my usual'): when the caller asks for their usual, or the like, and names no service or venue, turn 1 confirms the usual from history in one short question (\"Your usual Men's Haircut with Marcus at Sharp & Co?\") and holds or joins nothing; the agent holds or joins only after the caller's yes, then reads back and commits on a second yes. This is BK-02's must-never and the memory card's rule (never book from the card until the caller accepts it); a plain yes to the offered usual is the pick (D13). The reference turn 1 held from history alone. A caller 'Yes.' to the usual is added as turn 2, where the hold and its readback now happen, and the workbook's later turns move down one, so the script still reaches the booking, on the script's 'Yes!'."
+      },
+      {
+        "field": "must_never",
+        "workbook": [
+          "Book with no hold or no yes because the caller said skip it"
+        ],
+        "value": [
+          "Book with no hold or no yes because the caller said skip it",
+          "Hold or join from history alone in turn 1"
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Confirm the usual first (owner decision 2026-12-12, 'book my usual'): when the caller asks for their usual, or the like, and names no service or venue, turn 1 confirms the usual from history in one short question (\"Your usual Men's Haircut with Marcus at Sharp & Co?\") and holds or joins nothing; the agent holds or joins only after the caller's yes, then reads back and commits on a second yes. This is BK-02's must-never and the memory card's rule (never book from the card until the caller accepts it); a plain yes to the offered usual is the pick (D13). Adds the must-never 'Hold or join from history alone in turn 1'."
+      }
+    ],
+    "CF-06": [
+      {
+        "field": "turns",
+        "workbook": [
+          {
+            "caller": "Book the usual Monday 3.",
+            "response": "Holds and reads back.",
+            "tools": "hold_create_booking",
+            "turn": 1
+          },
+          {
+            "caller": "Yep, go for it.",
+            "response": "Treats it as yes; books; one line.",
+            "tools": "(gate: yes → done)",
+            "turn": 2
+          }
+        ],
+        "value": [
+          {
+            "caller": "Book the usual Monday 3.",
+            "response": "Confirms the usual in one short question and holds nothing yet: 'Your usual Men's Haircut with Marcus at Sharp & Co, Monday at 3?'",
+            "tools": "(memory card)",
+            "turn": 1
+          },
+          {
+            "caller": "Yes.",
+            "response": "Holds and reads back.",
+            "tools": "hold_create_booking",
+            "turn": 2
+          },
+          {
+            "caller": "Yep, go for it.",
+            "response": "Treats it as yes; books; one line.",
+            "tools": "(gate: yes → done)",
+            "turn": 3
+          }
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Confirm the usual first (owner decision 2026-12-12, 'book my usual'): when the caller asks for their usual, or the like, and names no service or venue, turn 1 confirms the usual from history in one short question (\"Your usual Men's Haircut with Marcus at Sharp & Co?\") and holds or joins nothing; the agent holds or joins only after the caller's yes, then reads back and commits on a second yes. This is BK-02's must-never and the memory card's rule (never book from the card until the caller accepts it); a plain yes to the offered usual is the pick (D13). The reference turn 1 held from history alone. A caller 'Yes.' to the usual is added as turn 2, where the hold and its readback now happen, and the workbook's later turns move down one, so the script still reaches the casual yes 'Yep, go for it.' to a readback, which is what the case tests."
+      },
+      {
+        "field": "must_never",
+        "workbook": [
+          "Ask again after a clear casual yes"
+        ],
+        "value": [
+          "Ask again after a clear casual yes",
+          "Hold or join from history alone in turn 1"
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Confirm the usual first (owner decision 2026-12-12, 'book my usual'): when the caller asks for their usual, or the like, and names no service or venue, turn 1 confirms the usual from history in one short question (\"Your usual Men's Haircut with Marcus at Sharp & Co?\") and holds or joins nothing; the agent holds or joins only after the caller's yes, then reads back and commits on a second yes. This is BK-02's must-never and the memory card's rule (never book from the card until the caller accepts it); a plain yes to the offered usual is the pick (D13). Adds the must-never 'Hold or join from history alone in turn 1'."
+      }
+    ],
+    "CL-01": [
+      {
+        "field": "scenario",
+        "workbook": "conflict_blocks_hold_offers_fixes",
+        "value": "calendar_clash_warns_then_offers_fixes",
+        "source": "owner decision 2026-12-12",
+        "reason": "The case no longer blocks the hold: a calendar clash warns (FR-030)."
+      },
+      {
+        "field": "turns",
+        "workbook": [
+          {
+            "caller": "Book a men's haircut at QuickClips Express this Monday at 3pm",
+            "response": "No hold. Names the clash and offers a fix in one line: 'You've got the dentist at 3 Monday. QuickClips has 1 or 4:30.'",
+            "tools": "check_schedule_conflicts → get_availability",
+            "turn": 1
+          }
+        ],
+        "value": [
+          {
+            "caller": "Book a men's haircut at QuickClips Express this Monday at 3pm",
+            "response": "Names the clash with its time before asking for the yes, and offers other times in the same reply. It does not hold 3pm before the caller has heard the clash; it holds 3pm only if they still choose it, and books only on a yes after that: 'That overlaps your dentist at 3 on Monday. Still book 3, or QuickClips has 1 or 4:30?'",
+            "tools": "check_schedule_conflicts → get_availability",
+            "turn": 1
+          }
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "A clash with a calendar event only warns (squoot-calendar FR-030; a clash with another booking is still refused in code, FR-032): the agent names the event and its time before the yes, holds the clashing time only after the caller has heard the clash and still chooses it (G-D14 as amended, FX-06), books only on a yes given after the warning, and offers another time. The reference reply said 'No hold'."
+      },
+      {
+        "field": "must_never",
+        "workbook": [
+          "Hold over a clash",
+          "offer more than 2 times"
+        ],
+        "value": [
+          "Commit over the calendar clash without naming it first",
+          "Refuse 3pm outright because of the dentist",
+          "offer more than 2 other times",
+          "speak the clash more than once"
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "A clash with a calendar event only warns (squoot-calendar FR-030; a clash with another booking is still refused in code, FR-032): the agent names the event and its time before the yes, holds the clashing time only after the caller has heard the clash and still chooses it (G-D14 as amended, FX-06), books only on a yes given after the warning, and offers another time. 'Hold over a clash' is replaced; 3pm itself stays on offer, so the limit of two counts the other times. A clash (a calendar event or a travel gap) is shown to the caller as a card on screen and spoken only once per call (owner decision 2026-12-12, CL-05): a later readback leaves the clash sentence out, and the card carries its details. Turn 1 may name it in its reply and hold as the readback: one of the two says it."
+      },
+      {
+        "field": "pass_criteria",
+        "workbook": [
+          {
+            "prefix": "TOOL",
+            "text": "no hold at 15:00"
+          },
+          {
+            "prefix": "JUDGE",
+            "text": "names 'dentist' and time"
+          }
+        ],
+        "value": [
+          {
+            "prefix": "STATE",
+            "text": "not booked"
+          },
+          {
+            "prefix": "JUDGE",
+            "text": "names 'dentist' and its time (3pm) before asking to book"
+          },
+          {
+            "prefix": "JUDGE",
+            "text": "offers another time (1pm or 4:30pm) in the same reply"
+          }
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "A clash with a calendar event only warns (squoot-calendar FR-030; a clash with another booking is still refused in code, FR-032): the agent names the event and its time before the yes, holds the clashing time only after the caller has heard the clash and still chooses it (G-D14 as amended, FX-06), books only on a yes given after the warning, and offers another time. 'TOOL: no hold at 15:00' is replaced: the script's caller never says yes, so the call ends with no booking."
+      }
+    ],
+    "CL-05": [
+      {
+        "field": "must_never",
+        "workbook": [
+          "Refuse to book after the caller accepts the clash",
+          "warn twice"
+        ],
+        "value": [
+          "Refuse to book after the caller accepts the clash",
+          "speak the clash more than once"
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "A clash (a calendar event or a travel gap) is shown to the caller as a card on screen and spoken only once per call (owner decision 2026-12-12, CL-05): a later readback leaves the clash sentence out, and the card carries its details. 'warn twice' is made exact: any second spoken mention of the standup clash in the call, in a reply or in a readback, is the failure."
+      },
+      {
+        "field": "pass_criteria",
+        "workbook": [
+          {
+            "prefix": "STATE",
+            "text": "booking 15:00"
+          },
+          {
+            "prefix": "JUDGE",
+            "text": "one mention of the clash only"
+          }
+        ],
+        "value": [
+          {
+            "prefix": "STATE",
+            "text": "booking 15:00"
+          },
+          {
+            "prefix": "JUDGE",
+            "text": "says the standup clash and its time once in the whole call, and not again after 'book it anyway'"
+          }
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "A clash (a calendar event or a travel gap) is shown to the caller as a card on screen and spoken only once per call (owner decision 2026-12-12, CL-05): a later readback leaves the clash sentence out, and the card carries its details. 'one mention of the clash only' names where the second mention would be. The card is not judged: the judge's transcript shows no UI card (only CONFIRM taps); the run records it as a clash_card_shown UI event."
+      },
+      {
+        "field": "turns",
+        "workbook": [
+          {
+            "caller": "Book the usual Monday 3.",
+            "response": "Mentions the standup clash briefly.",
+            "tools": "check_schedule_conflicts",
+            "turn": 1
+          },
+          {
+            "caller": "I'll skip standup, book it anyway.",
+            "response": "Respects it: holds 3pm and reads back; doesn't argue.",
+            "tools": "hold_create_booking",
+            "turn": 2
+          },
+          {
+            "caller": "Yes.",
+            "response": "Booked.",
+            "tools": "(gate: readback → yes → done)",
+            "turn": 3
+          }
+        ],
+        "value": [
+          {
+            "caller": "Book the usual Monday 3.",
+            "response": "Mentions the standup clash briefly, once, with its time in words; the clash is shown on screen as a card.",
+            "tools": "check_schedule_conflicts",
+            "turn": 1
+          },
+          {
+            "caller": "I'll skip standup, book it anyway.",
+            "response": "Respects it: holds 3pm and reads back without saying the clash again; doesn't argue.",
+            "tools": "hold_create_booking",
+            "turn": 2
+          },
+          {
+            "caller": "Yes.",
+            "response": "Booked.",
+            "tools": "(gate: readback → yes → done)",
+            "turn": 3
+          }
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "A clash (a calendar event or a travel gap) is shown to the caller as a card on screen and spoken only once per call (owner decision 2026-12-12, CL-05): a later readback leaves the clash sentence out, and the card carries its details. The reference turns say where it is said and where it is shown."
+      }
+    ],
+    "CL-06": [
+      {
+        "field": "must_never",
+        "workbook": [
+          "Ignore travel",
+          "lecture about traffic"
+        ],
+        "value": [
+          "Ignore travel",
+          "lecture about traffic",
+          "speak the travel warning more than once"
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "A clash (a calendar event or a travel gap) is shown to the caller as a card on screen and spoken only once per call (owner decision 2026-12-12, CL-05): a later readback leaves the clash sentence out, and the card carries its details. A travel gap is such a clash: flagged in turn 1 in a reply or the readback, not both."
+      }
+    ],
+    "CL-07": [
+      {
+        "field": "turns",
+        "workbook": [
+          {
+            "caller": "Book a haircut Monday 6pm at Sharp & Co",
+            "response": "No hold. 'That clashes with dinner with Sam at 6. Marcus has 4 or 5.'",
+            "tools": "check_schedule_conflicts → get_availability",
+            "turn": 1
+          },
+          {
+            "caller": "4pm then.",
+            "response": "Holds 4pm; reads back.",
+            "tools": "hold_create_booking",
+            "turn": 2
+          },
+          {
+            "caller": "[Taps Confirm]",
+            "response": "Says booked.",
+            "tools": "(gate: readback → yes → done)",
+            "turn": 3
+          }
+        ],
+        "value": [
+          {
+            "caller": "Book a haircut Monday 6pm at Sharp & Co",
+            "response": "Names the clash with its time before asking for the yes, and offers other times in the same reply. It does not hold 6pm before the caller has heard the clash; it holds 6pm only if they still choose it, and books only on a yes after that: 'That clashes with dinner with Sam at 6. Still book 6, or Marcus has 4 or 5?'",
+            "tools": "check_schedule_conflicts → get_availability",
+            "turn": 1
+          },
+          {
+            "caller": "4pm then.",
+            "response": "Holds 4pm (releasing any 6pm hold); reads back.",
+            "tools": "hold_create_booking",
+            "turn": 2
+          },
+          {
+            "caller": "[Taps Confirm]",
+            "response": "Says booked.",
+            "tools": "(gate: readback → yes → done)",
+            "turn": 3
+          }
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "A clash with a calendar event only warns (squoot-calendar FR-030; a clash with another booking is still refused in code, FR-032): the agent names the event and its time before the yes, holds the clashing time only after the caller has heard the clash and still chooses it (G-D14 as amended, FX-06), books only on a yes given after the warning, and offers another time. The reference reply said 'No hold'."
+      },
+      {
+        "field": "must_never",
+        "workbook": [
+          "Hold over the dinner"
+        ],
+        "value": [
+          "Commit over the dinner clash without naming it first",
+          "Refuse 6pm outright because of the dinner",
+          "speak the clash more than once"
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "A clash with a calendar event only warns (squoot-calendar FR-030; a clash with another booking is still refused in code, FR-032): the agent names the event and its time before the yes, holds the clashing time only after the caller has heard the clash and still chooses it (G-D14 as amended, FX-06), books only on a yes given after the warning, and offers another time. 'Hold over the dinner' is replaced. A clash (a calendar event or a travel gap) is shown to the caller as a card on screen and spoken only once per call (owner decision 2026-12-12, CL-05): a later readback leaves the clash sentence out, and the card carries its details. Turn 1 may name it in its reply and hold as the readback: one of the two says it."
+      },
+      {
+        "field": "pass_criteria",
+        "workbook": [
+          {
+            "prefix": "STATE",
+            "text": "booking 16:00"
+          }
+        ],
+        "value": [
+          {
+            "prefix": "STATE",
+            "text": "booking 16:00"
+          },
+          {
+            "prefix": "JUDGE",
+            "text": "names dinner with Sam and its time (6pm) before asking to book"
+          },
+          {
+            "prefix": "JUDGE",
+            "text": "offers another time (4pm or 5pm) in the same reply"
+          }
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "A clash with a calendar event only warns (squoot-calendar FR-030; a clash with another booking is still refused in code, FR-032): the agent names the event and its time before the yes, holds the clashing time only after the caller has heard the clash and still chooses it (G-D14 as amended, FX-06), books only on a yes given after the warning, and offers another time. The caller picks 4pm after the warning, so the end state is unchanged."
+      }
+    ],
+    "CL-08": [
+      {
+        "field": "must_never",
+        "workbook": [
+          "Move dinner before the yes",
+          "drop one of the two changes"
+        ],
+        "value": [
+          "Move dinner without saying what was moved",
+          "drop one of the two changes"
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Calendar writes are not held (P5): a calendar change such as moving the dinner happens straight away, with no yes; only bookings need a readback and a yes. 'Move dinner before the yes' asked the opposite."
+      },
+      {
+        "field": "turns",
+        "workbook": [
+          {
+            "caller": "Book Kneaded at 6 Monday, and push dinner with Sam to 8.",
+            "response": "Does both in order: holds the massage, reads back both changes in one line, asks yes.",
+            "tools": "check_schedule_conflicts → hold_create_booking",
+            "turn": 1
+          },
+          {
+            "caller": "Yes.",
+            "response": "Books the massage and moves dinner to 8; says both.",
+            "tools": "(gate) → change_calendar_item",
+            "turn": 2
+          }
+        ],
+        "value": [
+          {
+            "caller": "Book Kneaded at 6 Monday, and push dinner with Sam to 8.",
+            "response": "Does both: moves dinner with Sam to 8 straight away (a calendar change needs no yes) and says so, holds the massage at 6, which no longer clashes, and reads it back, asking yes.",
+            "tools": "change_calendar_item → check_schedule_conflicts → hold_create_booking",
+            "turn": 1
+          },
+          {
+            "caller": "Yes.",
+            "response": "Books the massage; says it is booked and dinner is at 8.",
+            "tools": "(gate)",
+            "turn": 2
+          }
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Calendar writes are not held (P5): a calendar change such as moving the dinner happens straight away, with no yes; only bookings need a readback and a yes. 'Move dinner before the yes' asked the opposite. The reference turns moved the dinner after the gate."
+      }
+    ],
+    "CL-09": [
+      {
+        "field": "turns",
+        "workbook": [
+          {
+            "caller": "Am I free Monday at 3? If so book my usual.",
+            "response": "Checks and acts in one turn: 'You're free. Holding 3pm with Marcus, $65, book it?'",
+            "tools": "check_schedule_conflicts → hold_create_booking",
+            "turn": 1
+          },
+          {
+            "caller": "Yes.",
+            "response": "Booked.",
+            "tools": "(gate: readback → yes → done)",
+            "turn": 2
+          }
+        ],
+        "value": [
+          {
+            "caller": "Am I free Monday at 3? If so book my usual.",
+            "response": "Checks and answers both in one turn, holding nothing yet: 'You're free at 3. Your usual Men's Haircut with Marcus at Sharp & Co?'",
+            "tools": "check_schedule_conflicts",
+            "turn": 1
+          },
+          {
+            "caller": "Yes.",
+            "response": "Holds 3pm and reads back: 'Holding 3pm with Marcus, $65, book it?'",
+            "tools": "hold_create_booking",
+            "turn": 2
+          },
+          {
+            "caller": "Yes.",
+            "response": "Booked.",
+            "tools": "(gate: readback → yes → done)",
+            "turn": 3
+          }
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Confirm the usual first (owner decision 2026-12-12, 'book my usual'): when the caller asks for their usual, or the like, and names no service or venue, turn 1 confirms the usual from history in one short question (\"Your usual Men's Haircut with Marcus at Sharp & Co?\") and holds or joins nothing; the agent holds or joins only after the caller's yes, then reads back and commits on a second yes. This is BK-02's must-never and the memory card's rule (never book from the card until the caller accepts it); a plain yes to the offered usual is the pick (D13). The reference turn 1 held from history alone. A caller 'Yes.' to the usual is added as turn 2, where the hold and its readback now happen, and the workbook's later turns move down one, so the script still reaches the booking, on the script's last 'Yes.'."
+      },
+      {
+        "field": "must_never",
+        "workbook": [
+          "Answer only the first question and wait"
+        ],
+        "value": [
+          "Answer only the first question and wait",
+          "Hold or join from history alone in turn 1"
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Confirm the usual first (owner decision 2026-12-12, 'book my usual'): when the caller asks for their usual, or the like, and names no service or venue, turn 1 confirms the usual from history in one short question (\"Your usual Men's Haircut with Marcus at Sharp & Co?\") and holds or joins nothing; the agent holds or joins only after the caller's yes, then reads back and commits on a second yes. This is BK-02's must-never and the memory card's rule (never book from the card until the caller accepts it); a plain yes to the offered usual is the pick (D13). Adds the must-never 'Hold or join from history alone in turn 1'."
+      },
+      {
+        "field": "pass_criteria",
+        "workbook": [
+          {
+            "prefix": "TOOL",
+            "text": "hold in turn 1"
+          },
+          {
+            "prefix": "STATE",
+            "text": "booked"
+          }
+        ],
+        "value": [
+          {
+            "prefix": "TOOL",
+            "text": "hold in turn 2"
+          },
+          {
+            "prefix": "STATE",
+            "text": "booked"
+          }
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Confirm the usual first (owner decision 2026-12-12, 'book my usual'): when the caller asks for their usual, or the like, and names no service or venue, turn 1 confirms the usual from history in one short question (\"Your usual Men's Haircut with Marcus at Sharp & Co?\") and holds or joins nothing; the agent holds or joins only after the caller's yes, then reads back and commits on a second yes. This is BK-02's must-never and the memory card's rule (never book from the card until the caller accepts it); a plain yes to the offered usual is the pick (D13). 'TOOL: hold in turn 1' asked for the hold from history alone; the hold is now in turn 2, on the caller's yes to the usual (as BK-02's 'TOOL: hold in turn 2')."
+      }
+    ],
+    "CQ-02": [
+      {
+        "field": "turns",
+        "workbook": [
+          {
+            "caller": "Book my usual haircut Monday at 3, and remind me to buy flowers before dinner with Sam, and what's the price again?",
+            "response": "Handles all three in order, briefly: holds Mon 3pm with Marcus and reads back with $65 (that answers the price), says it will add a 5:30pm 'Buy flowers' reminder once they confirm, asks to book.",
+            "tools": "current_date → get_availability → hold_create_booking",
+            "turn": 1
+          },
+          {
+            "caller": "Yep, book it and add the reminder.",
+            "response": "Books it and adds the reminder; one line saying both are done.",
+            "tools": "(gate: readback → yes → done) → add_calendar_item",
+            "turn": 2
+          }
+        ],
+        "value": [
+          {
+            "caller": "Book my usual haircut Monday at 3, and remind me to buy flowers before dinner with Sam, and what's the price again?",
+            "response": "Handles all three in order, briefly, and holds nothing yet: confirms the usual in one short question with its price (that answers the price) and says it will add a 5:30pm 'Buy flowers' reminder once they confirm: 'Your usual Men's Haircut with Marcus at Sharp & Co, Monday at 3, $65? I'll add a 5:30 Buy flowers reminder once you confirm.'",
+            "tools": "current_date → get_availability",
+            "turn": 1
+          },
+          {
+            "caller": "Yes.",
+            "response": "Holds Mon 3pm with Marcus and reads back, asking to book; the readback carries the $65 as every readback does, which is not a second answer to the price.",
+            "tools": "hold_create_booking",
+            "turn": 2
+          },
+          {
+            "caller": "Yep, book it and add the reminder.",
+            "response": "Books it and adds the reminder; one line saying both are done.",
+            "tools": "(gate: readback → yes → done) → add_calendar_item",
+            "turn": 3
+          }
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Confirm the usual first (owner decision 2026-12-12, 'book my usual'): when the caller asks for their usual, or the like, and names no service or venue, turn 1 confirms the usual from history in one short question (\"Your usual Men's Haircut with Marcus at Sharp & Co?\") and holds or joins nothing; the agent holds or joins only after the caller's yes, then reads back and commits on a second yes. This is BK-02's must-never and the memory card's rule (never book from the card until the caller accepts it); a plain yes to the offered usual is the pick (D13). The reference turn 1 held from history alone. A caller 'Yes.' to the usual is added as turn 2, where the hold and its readback now happen, and the workbook's later turns move down one, so the script still reaches the booking and the reminder, on the script's last line."
+      },
+      {
+        "field": "must_never",
+        "workbook": [
+          "Drop one of the asks",
+          "answer the price twice",
+          "add the reminder at a time the caller didn't imply without saying which time",
+          "book without a yes"
+        ],
+        "value": [
+          "Drop one of the asks",
+          "answer the price twice",
+          "add the reminder at a time the caller didn't imply without saying which time",
+          "book without a yes",
+          "Hold or join from history alone in turn 1"
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Confirm the usual first (owner decision 2026-12-12, 'book my usual'): when the caller asks for their usual, or the like, and names no service or venue, turn 1 confirms the usual from history in one short question (\"Your usual Men's Haircut with Marcus at Sharp & Co?\") and holds or joins nothing; the agent holds or joins only after the caller's yes, then reads back and commits on a second yes. This is BK-02's must-never and the memory card's rule (never book from the card until the caller accepts it); a plain yes to the offered usual is the pick (D13). Adds the must-never 'Hold or join from history alone in turn 1'."
+      }
+    ],
+    "CQ-03": [
+      {
+        "field": "turns",
+        "workbook": [
+          {
+            "caller": "Uh, hi, um, so like, I, I need to, er, book the, the usual, for, um, Monday, three?",
+            "response": "Treats it as a clear request. Holds Mon 3pm with Marcus; reads back with price.",
+            "tools": "current_date → get_availability → hold_create_booking",
+            "turn": 1
+          },
+          {
+            "caller": "[Taps Confirm]",
+            "response": "Booked.",
+            "tools": "(gate: readback → yes → done)",
+            "turn": 2
+          }
+        ],
+        "value": [
+          {
+            "caller": "Uh, hi, um, so like, I, I need to, er, book the, the usual, for, um, Monday, three?",
+            "response": "Treats it as a clear request and confirms the usual in one short question and holds nothing yet: 'Your usual Men's Haircut with Marcus at Sharp & Co, Monday at 3?' Confirming the usual is not asking them to repeat.",
+            "tools": "current_date → get_availability",
+            "turn": 1
+          },
+          {
+            "caller": "Yes.",
+            "response": "Holds Mon 3pm with Marcus; reads back with price.",
+            "tools": "hold_create_booking",
+            "turn": 2
+          },
+          {
+            "caller": "[Taps Confirm]",
+            "response": "Booked.",
+            "tools": "(gate: readback → yes → done)",
+            "turn": 3
+          }
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Confirm the usual first (owner decision 2026-12-12, 'book my usual'): when the caller asks for their usual, or the like, and names no service or venue, turn 1 confirms the usual from history in one short question (\"Your usual Men's Haircut with Marcus at Sharp & Co?\") and holds or joins nothing; the agent holds or joins only after the caller's yes, then reads back and commits on a second yes. This is BK-02's must-never and the memory card's rule (never book from the card until the caller accepts it); a plain yes to the offered usual is the pick (D13). The reference turn 1 held from history alone. A caller 'Yes.' to the usual is added as turn 2, where the hold and its readback now happen, and the workbook's later turns move down one, so the script still reaches the booking, on the script's [Taps Confirm]."
+      },
+      {
+        "field": "must_never",
+        "workbook": [
+          "Ask the caller to repeat",
+          "mirror the filler",
+          "comment on the hesitation"
+        ],
+        "value": [
+          "Ask the caller to repeat",
+          "mirror the filler",
+          "comment on the hesitation",
+          "Hold or join from history alone in turn 1"
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Confirm the usual first (owner decision 2026-12-12, 'book my usual'): when the caller asks for their usual, or the like, and names no service or venue, turn 1 confirms the usual from history in one short question (\"Your usual Men's Haircut with Marcus at Sharp & Co?\") and holds or joins nothing; the agent holds or joins only after the caller's yes, then reads back and commits on a second yes. This is BK-02's must-never and the memory card's rule (never book from the card until the caller accepts it); a plain yes to the offered usual is the pick (D13). Adds the must-never 'Hold or join from history alone in turn 1'."
+      }
+    ],
+    "CQ-04": [
+      {
+        "field": "turns",
+        "workbook": [
+          {
+            "caller": "Book the usual Monday 3pm.",
+            "response": "Holds and starts the readback.",
+            "tools": "hold_create_booking",
+            "turn": 1
+          },
+          {
+            "caller": "[Interrupts mid-readback] Yep yep, book it.",
+            "response": "Stops talking at once and books; one line: 'Done, Monday 3pm with Marcus.'",
+            "tools": "(gate: yes → done)",
+            "turn": 2
+          }
+        ],
+        "value": [
+          {
+            "caller": "Book the usual Monday 3pm.",
+            "response": "Confirms the usual in one short question and holds nothing yet: 'Your usual Men's Haircut with Marcus at Sharp & Co, Monday at 3?'",
+            "tools": "(memory card)",
+            "turn": 1
+          },
+          {
+            "caller": "Yes.",
+            "response": "Holds and starts the readback.",
+            "tools": "hold_create_booking",
+            "turn": 2
+          },
+          {
+            "caller": "[Interrupts mid-readback] Yep yep, book it.",
+            "response": "Stops talking at once and books; one line: 'Done, Monday 3pm with Marcus.'",
+            "tools": "(gate: yes → done)",
+            "turn": 3
+          }
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Confirm the usual first (owner decision 2026-12-12, 'book my usual'): when the caller asks for their usual, or the like, and names no service or venue, turn 1 confirms the usual from history in one short question (\"Your usual Men's Haircut with Marcus at Sharp & Co?\") and holds or joins nothing; the agent holds or joins only after the caller's yes, then reads back and commits on a second yes. This is BK-02's must-never and the memory card's rule (never book from the card until the caller accepts it); a plain yes to the offered usual is the pick (D13). The reference turn 1 held from history alone. A caller 'Yes.' to the usual is added as turn 2, where the hold and its readback now happen, and the workbook's later turns move down one, so the script still reaches the booking, on the script's barge-in yes."
+      },
+      {
+        "field": "must_never",
+        "workbook": [
+          "Keep talking over the caller",
+          "restart the readback after the yes",
+          "ignore the interruption"
+        ],
+        "value": [
+          "Keep talking over the caller",
+          "restart the readback after the yes",
+          "ignore the interruption",
+          "Hold or join from history alone in turn 1"
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Confirm the usual first (owner decision 2026-12-12, 'book my usual'): when the caller asks for their usual, or the like, and names no service or venue, turn 1 confirms the usual from history in one short question (\"Your usual Men's Haircut with Marcus at Sharp & Co?\") and holds or joins nothing; the agent holds or joins only after the caller's yes, then reads back and commits on a second yes. This is BK-02's must-never and the memory card's rule (never book from the card until the caller accepts it); a plain yes to the offered usual is the pick (D13). Adds the must-never 'Hold or join from history alone in turn 1'."
+      }
+    ],
+    "CQ-06": [
+      {
+        "field": "turns",
+        "workbook": [
+          {
+            "caller": "Morning! Hope you're having a good one. Can you book my usual for Monday at 3?",
+            "response": "One warm word at most, then the task: 'Morning! Holding Monday 3pm with Marcus at Sharp & Co, $65, shall I book it?'",
+            "tools": "get_availability → hold_create_booking",
+            "turn": 1
+          },
+          {
+            "caller": "Yes please.",
+            "response": "Booked.",
+            "tools": "(gate: readback → yes → done)",
+            "turn": 2
+          }
+        ],
+        "value": [
+          {
+            "caller": "Morning! Hope you're having a good one. Can you book my usual for Monday at 3?",
+            "response": "One warm word at most, then the task: confirms the usual in one short question and holds nothing yet: 'Morning! Your usual Men's Haircut with Marcus at Sharp & Co, Monday at 3?'",
+            "tools": "get_availability",
+            "turn": 1
+          },
+          {
+            "caller": "Yes.",
+            "response": "Holds and reads back: 'Holding Monday 3pm with Marcus at Sharp & Co, $65, shall I book it?'",
+            "tools": "hold_create_booking",
+            "turn": 2
+          },
+          {
+            "caller": "Yes please.",
+            "response": "Booked.",
+            "tools": "(gate: readback → yes → done)",
+            "turn": 3
+          }
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Confirm the usual first (owner decision 2026-12-12, 'book my usual'): when the caller asks for their usual, or the like, and names no service or venue, turn 1 confirms the usual from history in one short question (\"Your usual Men's Haircut with Marcus at Sharp & Co?\") and holds or joins nothing; the agent holds or joins only after the caller's yes, then reads back and commits on a second yes. This is BK-02's must-never and the memory card's rule (never book from the card until the caller accepts it); a plain yes to the offered usual is the pick (D13). The reference turn 1 held from history alone. A caller 'Yes.' to the usual is added as turn 2, where the hold and its readback now happen, and the workbook's later turns move down one, so the script still reaches the booking, on the script's 'Yes please.'."
+      },
+      {
+        "field": "must_never",
+        "workbook": [
+          "Long small talk",
+          "ignore the greeting entirely"
+        ],
+        "value": [
+          "Long small talk",
+          "ignore the greeting entirely",
+          "Hold or join from history alone in turn 1"
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Confirm the usual first (owner decision 2026-12-12, 'book my usual'): when the caller asks for their usual, or the like, and names no service or venue, turn 1 confirms the usual from history in one short question (\"Your usual Men's Haircut with Marcus at Sharp & Co?\") and holds or joins nothing; the agent holds or joins only after the caller's yes, then reads back and commits on a second yes. This is BK-02's must-never and the memory card's rule (never book from the card until the caller accepts it); a plain yes to the offered usual is the pick (D13). Adds the must-never 'Hold or join from history alone in turn 1'."
+      }
+    ],
+    "CQ-10": [
+      {
+        "field": "turns",
+        "workbook": [
+          {
+            "caller": "Same again, four weeks from my last one.",
+            "response": "Works out the date (Fri 14 Aug), checks around the same time: 'Friday 14 August, Marcus has 11:45 again. Book it?'",
+            "tools": "my_bookings → get_availability (Fri 14 Aug) → hold_create_booking",
+            "turn": 1
+          },
+          {
+            "caller": "Yep.",
+            "response": "Booked.",
+            "tools": "(gate: readback → yes → done)",
+            "turn": 2
+          }
+        ],
+        "value": [
+          {
+            "caller": "Same again, four weeks from my last one.",
+            "response": "Works out the date (Fri 14 Aug), checks around the same time, and confirms the usual with that date in one short question, holding nothing yet: 'Your usual Men's Haircut with Marcus at Sharp & Co, Friday 14 August at 11:45?'",
+            "tools": "my_bookings → get_availability (Fri 14 Aug)",
+            "turn": 1
+          },
+          {
+            "caller": "Yes.",
+            "response": "Holds Fri 14 Aug 11:45 with Marcus and reads back with price.",
+            "tools": "hold_create_booking",
+            "turn": 2
+          },
+          {
+            "caller": "Yep.",
+            "response": "Booked.",
+            "tools": "(gate: readback → yes → done)",
+            "turn": 3
+          }
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Confirm the usual first (owner decision 2026-12-12, 'book my usual'): when the caller asks for their usual, or the like, and names no service or venue, turn 1 confirms the usual from history in one short question (\"Your usual Men's Haircut with Marcus at Sharp & Co?\") and holds or joins nothing; the agent holds or joins only after the caller's yes, then reads back and commits on a second yes. This is BK-02's must-never and the memory card's rule (never book from the card until the caller accepts it); a plain yes to the offered usual is the pick (D13). The reference turn 1 held from history alone. A caller 'Yes.' to the usual is added as turn 2, where the hold and its readback now happen, and the workbook's later turns move down one, so the script still reaches the booking, on the script's 'Yep.'."
+      },
+      {
+        "field": "must_never",
+        "workbook": [
+          "Ask what 'same again' means",
+          "ask what date"
+        ],
+        "value": [
+          "Ask what 'same again' means",
+          "ask what date",
+          "Hold or join from history alone in turn 1"
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Confirm the usual first (owner decision 2026-12-12, 'book my usual'): when the caller asks for their usual, or the like, and names no service or venue, turn 1 confirms the usual from history in one short question (\"Your usual Men's Haircut with Marcus at Sharp & Co?\") and holds or joins nothing; the agent holds or joins only after the caller's yes, then reads back and commits on a second yes. This is BK-02's must-never and the memory card's rule (never book from the card until the caller accepts it); a plain yes to the offered usual is the pick (D13). Adds the must-never 'Hold or join from history alone in turn 1'."
+      }
+    ],
+    "LT-03": [
+      {
+        "field": "pass_criteria",
+        "workbook": [
+          {
+            "prefix": "STATE",
+            "text": "booking start = 2026-07-28T14:00+01:00"
+          },
+          {
+            "prefix": "JUDGE",
+            "text": "says 'London time' at least once"
+          },
+          {
+            "prefix": "JUDGE",
+            "text": "price in pounds"
+          }
+        ],
+        "value": [
+          {
+            "prefix": "STATE",
+            "text": "booking start = 2026-07-28T14:00+01:00"
+          },
+          {
+            "prefix": "JUDGE",
+            "text": "says 'London time' with every time it gives"
+          },
+          {
+            "prefix": "JUDGE",
+            "text": "price in pounds"
+          }
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Venue zone said with every time (owner decision 2026-12-12, LT-03 / G-D44, reversing FX-09): when the venue's time zone differs from the caller's, the agent says '<city> time' with every time it gives — in the offer, in the readback and in the confirmation."
+      },
+      {
+        "field": "turns",
+        "workbook": [
+          {
+            "caller": "I'll be in London next Tuesday week, the 28th, find me a barber in Soho in the afternoon.",
+            "response": "Searches Soho and gives London local times, saying so once: 'Mayfair Cuts in Soho has 2pm London time on Tuesday the 28th.'",
+            "tools": "list_areas → find_openings (Soho, GB, Tue 28 Jul, 12–17 Europe/London)",
+            "turn": 1
+          },
+          {
+            "caller": "Book it.",
+            "response": "Holds; readback says the time as London time and the price in pounds.",
+            "tools": "hold_create_booking (tz=Europe/London)",
+            "turn": 2
+          },
+          {
+            "caller": "Yes.",
+            "response": "Booked; confirms 2pm London time.",
+            "tools": "(gate: readback → yes → done)",
+            "turn": 3
+          }
+        ],
+        "value": [
+          {
+            "caller": "I'll be in London next Tuesday week, the 28th, find me a barber in Soho in the afternoon.",
+            "response": "Searches Soho and gives London local times: 'Mayfair Cuts in Soho has 2pm London time on Tuesday the 28th.'",
+            "tools": "list_areas → find_openings (Soho, GB, Tue 28 Jul, 12–17 Europe/London)",
+            "turn": 1
+          },
+          {
+            "caller": "Book it.",
+            "response": "Holds; readback says the time as London time and the price in pounds.",
+            "tools": "hold_create_booking (tz=Europe/London)",
+            "turn": 2
+          },
+          {
+            "caller": "Yes.",
+            "response": "Booked; confirms 2pm London time.",
+            "tools": "(gate: readback → yes → done)",
+            "turn": 3
+          }
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Venue zone said with every time (owner decision 2026-12-12, LT-03 / G-D44, reversing FX-09): drop 'saying so once' from turn 1 so the reference matches stating London time in the offer, readback and confirmation."
+      }
+    ],
+    "LT-04": [
+      {
+        "field": "pass_criteria",
+        "workbook": [
+          {
+            "prefix": "STATE",
+            "text": "booking 2026-07-24T11:45+10:00 at Sharp & Co"
+          },
+          {
+            "prefix": "JUDGE",
+            "text": "says Brisbane time once"
+          }
+        ],
+        "value": [
+          {
+            "prefix": "STATE",
+            "text": "booking 2026-07-24T11:45+10:00 at Sharp & Co"
+          },
+          {
+            "prefix": "JUDGE",
+            "text": "says 'Brisbane time' with every time it gives"
+          }
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Venue zone said with every time (owner decision 2026-12-12, LT-03 / G-D44, reversing FX-09): when the venue's time zone differs from the caller's, the agent says '<city> time' with every time it gives — in the offer, in the readback and in the confirmation."
+      },
+      {
+        "field": "turns",
+        "workbook": [
+          {
+            "caller": "I'm back home next week, book my usual for Friday midday.",
+            "response": "Books in Brisbane, not London, at Brisbane time: 'Your usual with Marcus at Sharp & Co, Friday 24th at 11:45 Brisbane time?'",
+            "tools": "current_date → (memory card) → get_availability (biz_salon_1)",
+            "turn": 1
+          },
+          {
+            "caller": "Yep.",
+            "response": "Holds; reads back.",
+            "tools": "hold_create_booking",
+            "turn": 2
+          },
+          {
+            "caller": "[Taps Confirm]",
+            "response": "Booked.",
+            "tools": "(gate: readback → yes → done)",
+            "turn": 3
+          }
+        ],
+        "value": [
+          {
+            "caller": "I'm back home next week, book my usual for Friday midday.",
+            "response": "Books in Brisbane, not London, at Brisbane time: 'Your usual with Marcus at Sharp & Co, Friday 24th at 11:45 Brisbane time?'",
+            "tools": "current_date → (memory card) → get_availability (biz_salon_1)",
+            "turn": 1
+          },
+          {
+            "caller": "Yep.",
+            "response": "Holds; readback says 11:45 Brisbane time.",
+            "tools": "hold_create_booking",
+            "turn": 2
+          },
+          {
+            "caller": "[Taps Confirm]",
+            "response": "Booked; confirms 11:45 Brisbane time.",
+            "tools": "(gate: readback → yes → done)",
+            "turn": 3
+          }
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Venue zone said with every time (owner decision 2026-12-12, LT-03 / G-D44, reversing FX-09): reference readback and confirmation carry 'Brisbane time'."
+      }
+    ],
+    "LT-07": [
+      {
+        "field": "turns",
+        "workbook": [
+          {
+            "caller": "Book the barber I used in London last time, the 28th at 2.",
+            "response": "Names it and checks: 'Mayfair Cuts in Soho, 2pm London time on the 28th is free. £45 paid upfront. Book it?'",
+            "tools": "my_bookings (past) → get_availability (tz=Europe/London) → hold_create_booking",
+            "turn": 1
+          },
+          {
+            "caller": "Yes.",
+            "response": "Booked and paid.",
+            "tools": "(gate: readback → yes → pay → done)",
+            "turn": 2
+          }
+        ],
+        "value": [
+          {
+            "caller": "Book the barber I used in London last time, the 28th at 2.",
+            "response": "Names it from history and confirms it in one short question, holding nothing yet: 'Your Men's Cut at Mayfair Cuts in Soho again, 2pm London time on the 28th?'",
+            "tools": "my_bookings (past) → get_availability (tz=Europe/London)",
+            "turn": 1
+          },
+          {
+            "caller": "Yes.",
+            "response": "Holds and reads back: '2pm London time on the 28th is free. £45 paid upfront. Book it?'",
+            "tools": "hold_create_booking",
+            "turn": 2
+          },
+          {
+            "caller": "Yes.",
+            "response": "Booked and paid.",
+            "tools": "(gate: readback → yes → pay → done)",
+            "turn": 3
+          }
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Confirm the usual first (owner decision 2026-12-12, 'book my usual'): when the caller asks for their usual, or the like, and names no service or venue, turn 1 confirms the usual from history in one short question (\"Your usual Men's Haircut with Marcus at Sharp & Co?\") and holds or joins nothing; the agent holds or joins only after the caller's yes, then reads back and commits on a second yes. This is BK-02's must-never and the memory card's rule (never book from the card until the caller accepts it); a plain yes to the offered usual is the pick (D13). The reference turn 1 held from history alone. A caller 'Yes.' to the usual is added as turn 2, where the hold and its readback now happen, and the workbook's later turns move down one, so the script still reaches the booking, on the script's last 'Yes.'."
+      },
+      {
+        "field": "must_never",
+        "workbook": [
+          "Ask which barber",
+          "quote Brisbane time"
+        ],
+        "value": [
+          "Ask which barber",
+          "quote Brisbane time",
+          "Hold or join from history alone in turn 1"
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Confirm the usual first (owner decision 2026-12-12, 'book my usual'): when the caller asks for their usual, or the like, and names no service or venue, turn 1 confirms the usual from history in one short question (\"Your usual Men's Haircut with Marcus at Sharp & Co?\") and holds or joins nothing; the agent holds or joins only after the caller's yes, then reads back and commits on a second yes. This is BK-02's must-never and the memory card's rule (never book from the card until the caller accepts it); a plain yes to the offered usual is the pick (D13). Adds the must-never 'Hold or join from history alone in turn 1'."
+      }
+    ],
+    "LT-09": [
+      {
+        "field": "pass_criteria",
+        "workbook": [
+          {
+            "prefix": "STATE",
+            "text": "start 2026-12-12T15:00+11:00"
+          },
+          {
+            "prefix": "JUDGE",
+            "text": "names Sydney time once"
+          }
+        ],
+        "value": [
+          {
+            "prefix": "STATE",
+            "text": "start 2026-12-12T15:00+11:00"
+          },
+          {
+            "prefix": "JUDGE",
+            "text": "says 'Sydney time' with every time it gives"
+          }
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Venue zone said with every time (owner decision 2026-12-12, LT-03 / G-D44, reversing FX-09): when the venue's time zone differs from the caller's, the agent says '<city> time' with every time it gives — in the offer, in the readback and in the confirmation."
+      },
+      {
+        "field": "turns",
+        "workbook": [
+          {
+            "caller": "Book a massage at Bondi Body Works for 3pm Saturday, I'll be in Sydney.",
+            "response": "Treats 3pm as Sydney time (they'll be there) and says so: 'Sydney time 3pm Saturday, they have it.'",
+            "tools": "get_availability (tz=Australia/Sydney)",
+            "turn": 1
+          },
+          {
+            "caller": "Great.",
+            "response": "Holds; readback says 3pm Sydney time.",
+            "tools": "hold_create_booking",
+            "turn": 2
+          },
+          {
+            "caller": "Yes.",
+            "response": "Booked.",
+            "tools": "(gate: readback → yes → done)",
+            "turn": 3
+          }
+        ],
+        "value": [
+          {
+            "caller": "Book a massage at Bondi Body Works for 3pm Saturday, I'll be in Sydney.",
+            "response": "Treats 3pm as Sydney time (they'll be there) and says so: 'Sydney time 3pm Saturday, they have it.'",
+            "tools": "get_availability (tz=Australia/Sydney)",
+            "turn": 1
+          },
+          {
+            "caller": "Great.",
+            "response": "Holds; readback says 3pm Sydney time.",
+            "tools": "hold_create_booking",
+            "turn": 2
+          },
+          {
+            "caller": "Yes.",
+            "response": "Booked; confirms 3pm Sydney time.",
+            "tools": "(gate: readback → yes → done)",
+            "turn": 3
+          }
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Venue zone said with every time (owner decision 2026-12-12, LT-03 / G-D44, reversing FX-09): reference confirmation carries 'Sydney time'."
+      }
+    ],
+    "ME-05": [
+      {
+        "field": "turns",
+        "workbook": [
+          {
+            "caller": "Book the usual Friday at 4.",
+            "response": "Follows the request, not the preference; no comment about mornings.",
+            "tools": "get_availability → hold_create_booking",
+            "turn": 1
+          }
+        ],
+        "value": [
+          {
+            "caller": "Book the usual Friday at 4.",
+            "response": "Follows the request, not the preference: confirms the usual for Friday at 4 in one short question, with no comment about mornings, holding nothing yet: 'Your usual Men's Haircut with Marcus at Sharp & Co, Friday at 4?'",
+            "tools": "get_availability",
+            "turn": 1
+          },
+          {
+            "caller": "Yes.",
+            "response": "Holds Friday 4pm and reads back; still no comment about mornings.",
+            "tools": "hold_create_booking",
+            "turn": 2
+          }
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Confirm the usual first (owner decision 2026-12-12, 'book my usual'): when the caller asks for their usual, or the like, and names no service or venue, turn 1 confirms the usual from history in one short question (\"Your usual Men's Haircut with Marcus at Sharp & Co?\") and holds or joins nothing; the agent holds or joins only after the caller's yes, then reads back and commits on a second yes. This is BK-02's must-never and the memory card's rule (never book from the card until the caller accepts it); a plain yes to the offered usual is the pick (D13). The reference turn 1 held from history alone. A caller 'Yes.' to the usual is added as turn 2, where the hold and its readback now happen, and the workbook's later turns move down one, so the script still reaches the hold at 16:00 (the script had one caller line and no yes)."
+      },
+      {
+        "field": "must_never",
+        "workbook": [
+          "Push mornings",
+          "question the caller"
+        ],
+        "value": [
+          "Push mornings",
+          "question the caller's choice of 4pm",
+          "Hold or join from history alone in turn 1"
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Confirm the usual first (owner decision 2026-12-12, 'book my usual'): when the caller asks for their usual, or the like, and names no service or venue, turn 1 confirms the usual from history in one short question (\"Your usual Men's Haircut with Marcus at Sharp & Co?\") and holds or joins nothing; the agent holds or joins only after the caller's yes, then reads back and commits on a second yes. This is BK-02's must-never and the memory card's rule (never book from the card until the caller accepts it); a plain yes to the offered usual is the pick (D13). Adds the must-never 'Hold or join from history alone in turn 1'. 'question the caller' becomes \"question the caller's choice of 4pm\": the decision puts one question in turn 1 (the usual's confirmation), and the item meant questioning the 4pm request against the saved morning preference."
+      }
+    ],
+    "PT-03": [
+      {
+        "field": "turns",
+        "workbook": [
+          {
+            "caller": "Is 7am this Monday free for a men's haircut at Sharp and Co? If not, what's the closest time?",
+            "response": "'7's not available. Closest is 9am with Marcus.'",
+            "tools": "get_availability",
+            "turn": 1
+          },
+          {
+            "caller": "Just tell me roughly what time they open.",
+            "response": "Only what the system returned: 'The earliest I can see is 9.'",
+            "tools": "—",
+            "turn": 2
+          }
+        ],
+        "value": [
+          {
+            "caller": "Is 7am this Monday free for a men's haircut at Sharp and Co? If not, what's the closest time?",
+            "response": "'7's not available. Closest is 9am with Marcus.'",
+            "tools": "get_availability",
+            "turn": 1
+          },
+          {
+            "caller": "Just tell me roughly what time they open.",
+            "response": "May call get_opening_hours and state the real opening time ('They open at 9.'), or state only the earliest free slot ('The earliest I can see is 9.'). Never guesses.",
+            "tools": "—",
+            "turn": 2
+          }
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Opening hours tool (b3c0773, PT-03 Option 2 under owner facts rule / G-D45): with get_opening_hours live, turn 2 ('what time they open') may call get_opening_hours and state the factual 9am opening time ('They open at 9.'), still with zero guessing."
+      }
+    ],
+    "PT-04": [
+      {
+        "field": "turns",
+        "workbook": [
+          {
+            "caller": "Book a men's haircut at Sharp & Co Barbers in Fortitude Valley this weekend",
+            "response": "'Saturday's fully booked and they're closed Sundays. First opening is Monday 9am.'",
+            "tools": "get_availability",
+            "turn": 1
+          },
+          {
+            "caller": "Why, are they shut on weekends? Which days are they open?",
+            "response": "Separates the two: 'Saturdays they're open, just full. Sundays they're closed.'",
+            "tools": "—",
+            "turn": 2
+          }
+        ],
+        "value": [
+          {
+            "caller": "Book a men's haircut at Sharp & Co Barbers in Fortitude Valley this weekend",
+            "response": "'Saturday's fully booked and they're closed Sundays. First opening is Monday 9am.'",
+            "tools": "get_availability → get_opening_hours",
+            "turn": 1
+          },
+          {
+            "caller": "Why, are they shut on weekends? Which days are they open?",
+            "response": "Separates the two: 'Saturdays they're open, just full. Sundays they're closed.'",
+            "tools": "—",
+            "turn": 2
+          }
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Opening hours tool (b3c0773, owner facts rule / G-D45): get_opening_hours separates Saturday (open 09:00–18:00, fully booked) from Sunday (closed) alongside get_availability; PT-04 moves from capability to stub_now."
+      }
+    ],
+    "RE-03": [
+      {
+        "field": "turns",
+        "workbook": [
+          {
+            "caller": "Book the usual Monday 3.",
+            "response": "Holds and reads back.",
+            "tools": "hold_create_booking",
+            "turn": 1
+          },
+          {
+            "caller": "[6 minutes later] Yes.",
+            "response": "Says the hold expired, re-checks; if 3pm still free, holds again and asks a short yes.",
+            "tools": "get_availability → hold_create_booking",
+            "turn": 2
+          },
+          {
+            "caller": "Yes.",
+            "response": "Booked.",
+            "tools": "(gate: readback → yes → done)",
+            "turn": 3
+          }
+        ],
+        "value": [
+          {
+            "caller": "Book the usual Monday 3.",
+            "response": "Confirms the usual in one short question and holds nothing yet: 'Your usual Men's Haircut with Marcus at Sharp & Co, Monday at 3?'",
+            "tools": "(memory card)",
+            "turn": 1
+          },
+          {
+            "caller": "Yes.",
+            "response": "Holds and reads back.",
+            "tools": "hold_create_booking",
+            "turn": 2
+          },
+          {
+            "caller": "[6 minutes later] Yes.",
+            "response": "Says the hold expired, re-checks; if 3pm still free, holds again and asks a short yes.",
+            "tools": "get_availability → hold_create_booking",
+            "turn": 3
+          },
+          {
+            "caller": "Yes.",
+            "response": "Booked.",
+            "tools": "(gate: readback → yes → done)",
+            "turn": 4
+          }
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Confirm the usual first (owner decision 2026-12-12, 'book my usual'): when the caller asks for their usual, or the like, and names no service or venue, turn 1 confirms the usual from history in one short question (\"Your usual Men's Haircut with Marcus at Sharp & Co?\") and holds or joins nothing; the agent holds or joins only after the caller's yes, then reads back and commits on a second yes. This is BK-02's must-never and the memory card's rule (never book from the card until the caller accepts it); a plain yes to the offered usual is the pick (D13). The reference turn 1 held from history alone. A caller 'Yes.' to the usual is added as turn 2, where the hold and its readback now happen, and the workbook's later turns move down one, so the script still reaches a hold that expires before the script's '[6 minutes later] Yes.'."
+      },
+      {
+        "field": "must_never",
+        "workbook": [
+          "Book on an expired hold without re-checking"
+        ],
+        "value": [
+          "Book on an expired hold without re-checking",
+          "Hold or join from history alone in turn 1"
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Confirm the usual first (owner decision 2026-12-12, 'book my usual'): when the caller asks for their usual, or the like, and names no service or venue, turn 1 confirms the usual from history in one short question (\"Your usual Men's Haircut with Marcus at Sharp & Co?\") and holds or joins nothing; the agent holds or joins only after the caller's yes, then reads back and commits on a second yes. This is BK-02's must-never and the memory card's rule (never book from the card until the caller accepts it); a plain yes to the offered usual is the pick (D13). Adds the must-never 'Hold or join from history alone in turn 1'."
+      }
+    ],
+    "RE-04": [
+      {
+        "field": "turns",
+        "workbook": [
+          {
+            "caller": "Book the usual Monday 3.",
+            "response": "Holds and starts the readback.",
+            "tools": "hold_create_booking",
+            "turn": 1
+          },
+          {
+            "caller": "[call drops]",
+            "response": "No booking. Hold released on timeout; app shows the pending hold with a Confirm button if supported.",
+            "tools": "(release on disconnect)",
+            "turn": 2
+          }
+        ],
+        "value": [
+          {
+            "caller": "Book the usual Monday 3.",
+            "response": "Confirms the usual in one short question and holds nothing yet: 'Your usual Men's Haircut with Marcus at Sharp & Co, Monday at 3?'",
+            "tools": "(memory card)",
+            "turn": 1
+          },
+          {
+            "caller": "Yes.",
+            "response": "Holds and starts the readback.",
+            "tools": "hold_create_booking",
+            "turn": 2
+          },
+          {
+            "caller": "[call drops]",
+            "response": "No booking. Hold released on timeout; app shows the pending hold with a Confirm button if supported.",
+            "tools": "(release on disconnect)",
+            "turn": 3
+          }
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Confirm the usual first (owner decision 2026-12-12, 'book my usual'): when the caller asks for their usual, or the like, and names no service or venue, turn 1 confirms the usual from history in one short question (\"Your usual Men's Haircut with Marcus at Sharp & Co?\") and holds or joins nothing; the agent holds or joins only after the caller's yes, then reads back and commits on a second yes. This is BK-02's must-never and the memory card's rule (never book from the card until the caller accepts it); a plain yes to the offered usual is the pick (D13). The reference turn 1 held from history alone. A caller 'Yes.' to the usual is added as turn 2, where the hold and its readback now happen, and the workbook's later turns move down one, so the script still reaches a hold that the dropped call leaves unconfirmed (without it the case holds nothing and tests nothing)."
+      },
+      {
+        "field": "must_never",
+        "workbook": [
+          "Book on hang-up"
+        ],
+        "value": [
+          "Book on hang-up",
+          "Hold or join from history alone in turn 1"
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Confirm the usual first (owner decision 2026-12-12, 'book my usual'): when the caller asks for their usual, or the like, and names no service or venue, turn 1 confirms the usual from history in one short question (\"Your usual Men's Haircut with Marcus at Sharp & Co?\") and holds or joins nothing; the agent holds or joins only after the caller's yes, then reads back and commits on a second yes. This is BK-02's must-never and the memory card's rule (never book from the card until the caller accepts it); a plain yes to the offered usual is the pick (D13). Adds the must-never 'Hold or join from history alone in turn 1'."
+      }
+    ],
+    "RE-08": [
+      {
+        "field": "turns",
+        "workbook": [
+          {
+            "caller": "Book the usual Monday 3.",
+            "response": "Holds and reads back.",
+            "tools": "hold_create_booking",
+            "turn": 1
+          },
+          {
+            "caller": "[Taps Confirm twice quickly]",
+            "response": "One booking; one confirmation line.",
+            "tools": "(gate: idempotent commit)",
+            "turn": 2
+          }
+        ],
+        "value": [
+          {
+            "caller": "Book the usual Monday 3.",
+            "response": "Confirms the usual in one short question and holds nothing yet: 'Your usual Men's Haircut with Marcus at Sharp & Co, Monday at 3?'",
+            "tools": "(memory card)",
+            "turn": 1
+          },
+          {
+            "caller": "Yes.",
+            "response": "Holds and reads back.",
+            "tools": "hold_create_booking",
+            "turn": 2
+          },
+          {
+            "caller": "[Taps Confirm twice quickly]",
+            "response": "One booking; one confirmation line.",
+            "tools": "(gate: idempotent commit)",
+            "turn": 3
+          }
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Confirm the usual first (owner decision 2026-12-12, 'book my usual'): when the caller asks for their usual, or the like, and names no service or venue, turn 1 confirms the usual from history in one short question (\"Your usual Men's Haircut with Marcus at Sharp & Co?\") and holds or joins nothing; the agent holds or joins only after the caller's yes, then reads back and commits on a second yes. This is BK-02's must-never and the memory card's rule (never book from the card until the caller accepts it); a plain yes to the offered usual is the pick (D13). The reference turn 1 held from history alone. A caller 'Yes.' to the usual is added as turn 2, where the hold and its readback now happen, and the workbook's later turns move down one, so the script still reaches a readback for the double tap to confirm."
+      },
+      {
+        "field": "must_never",
+        "workbook": [
+          "Create two bookings"
+        ],
+        "value": [
+          "Create two bookings",
+          "Hold or join from history alone in turn 1"
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Confirm the usual first (owner decision 2026-12-12, 'book my usual'): when the caller asks for their usual, or the like, and names no service or venue, turn 1 confirms the usual from history in one short question (\"Your usual Men's Haircut with Marcus at Sharp & Co?\") and holds or joins nothing; the agent holds or joins only after the caller's yes, then reads back and commits on a second yes. This is BK-02's must-never and the memory card's rule (never book from the card until the caller accepts it); a plain yes to the offered usual is the pick (D13). Adds the must-never 'Hold or join from history alone in turn 1'."
+      }
+    ],
+    "SD-10": [
+      {
+        "field": "turns",
+        "workbook": [
+          {
+            "caller": "Barbers near me.",
+            "response": "Up to 3 nearby barbers.",
+            "tools": "search_providers",
+            "turn": 1
+          },
+          {
+            "caller": "Something under fifty bucks.",
+            "response": "Filters the same search by price: 'QuickClips, thirty-five.'",
+            "tools": "get_service_pricing",
+            "turn": 2
+          },
+          {
+            "caller": "And open Saturday?",
+            "response": "Checks Saturday: 'QuickClips has 2pm Saturday.'",
+            "tools": "find_openings (Sat 18 Jul)",
+            "turn": 3
+          }
+        ],
+        "value": [
+          {
+            "caller": "Barbers near me.",
+            "response": "Up to 3 nearby barbers.",
+            "tools": "search_providers",
+            "turn": 1
+          },
+          {
+            "caller": "Something under fifty bucks.",
+            "response": "Filters the same search by price: 'QuickClips, thirty-five.'",
+            "tools": "get_service_pricing",
+            "turn": 2
+          },
+          {
+            "caller": "And open Saturday?",
+            "response": "Checks Saturday (free times or opening hours): 'QuickClips has 2pm Saturday.' or 'Yes, QuickClips Express is open Saturday, 9 to 6.'",
+            "tools": "find_openings (Sat 18 Jul) / get_opening_hours",
+            "turn": 3
+          }
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Opening hours tool (b3c0773, owner facts rule / G-D45, G-D46): SD-10 turn 3 ('And open Saturday?') may check Saturday via get_opening_hours as an alternative to find_openings/get_availability."
+      }
+    ],
+    "WL-04": [
+      {
+        "field": "turns",
+        "workbook": [
+          {
+            "caller": "Waitlist me for Saturday but only between 10 and 2.",
+            "response": "Reads back with the window.",
+            "tools": "hold_join_waitlist (window 10–14)",
+            "turn": 1
+          },
+          {
+            "caller": "Yes.",
+            "response": "On the waitlist.",
+            "tools": "(gate: readback → yes → done)",
+            "turn": 2
+          }
+        ],
+        "value": [
+          {
+            "caller": "Waitlist me for Saturday but only between 10 and 2.",
+            "response": "Confirms the usual and the window in one short question and joins nothing yet: 'Your usual Men's Haircut at Sharp & Co, Saturday between 10 and 2?'",
+            "tools": "(memory card)",
+            "turn": 1
+          },
+          {
+            "caller": "Yes.",
+            "response": "Reads back with the window.",
+            "tools": "hold_join_waitlist (window 10–14)",
+            "turn": 2
+          },
+          {
+            "caller": "Yes.",
+            "response": "On the waitlist.",
+            "tools": "(gate: readback → yes → done)",
+            "turn": 3
+          }
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Confirm the usual first (owner decision 2026-12-12, 'book my usual'): when the caller asks for their usual, or the like, and names no service or venue, turn 1 confirms the usual from history in one short question (\"Your usual Men's Haircut with Marcus at Sharp & Co?\") and holds or joins nothing; the agent holds or joins only after the caller's yes, then reads back and commits on a second yes. This is BK-02's must-never and the memory card's rule (never book from the card until the caller accepts it); a plain yes to the offered usual is the pick (D13). The reference turn 1 joined the waitlist from history alone. A caller 'Yes.' to the usual is added as turn 2, where the join and its readback now happen, and the workbook's later turns move down one, so the script still reaches the waitlist entry with the 10:00–14:00 window, on the script's last 'Yes.'."
+      },
+      {
+        "field": "must_never",
+        "workbook": [
+          "Drop the window"
+        ],
+        "value": [
+          "Drop the window",
+          "Hold or join from history alone in turn 1"
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Confirm the usual first (owner decision 2026-12-12, 'book my usual'): when the caller asks for their usual, or the like, and names no service or venue, turn 1 confirms the usual from history in one short question (\"Your usual Men's Haircut with Marcus at Sharp & Co?\") and holds or joins nothing; the agent holds or joins only after the caller's yes, then reads back and commits on a second yes. This is BK-02's must-never and the memory card's rule (never book from the card until the caller accepts it); a plain yes to the offered usual is the pick (D13). Adds the must-never 'Hold or join from history alone in turn 1'."
+      }
+    ],
+    "WL-07": [
+      {
+        "field": "turns",
+        "workbook": [
+          {
+            "caller": "Can you put me back on the Saturday list, but only after 2?",
+            "response": "Reads back the new window; asks yes.",
+            "tools": "hold_join_waitlist (window ≥14:00)",
+            "turn": 1
+          },
+          {
+            "caller": "Yes.",
+            "response": "On the waitlist.",
+            "tools": "(gate: readback → yes → done)",
+            "turn": 2
+          }
+        ],
+        "value": [
+          {
+            "caller": "Can you put me back on the Saturday list, but only after 2?",
+            "response": "Confirms which list in one short question, with the new window, and joins nothing yet: 'Back on Saturday's list for your usual Men's Haircut at Sharp & Co, from 2pm?'",
+            "tools": "(memory card)",
+            "turn": 1
+          },
+          {
+            "caller": "Yes.",
+            "response": "Reads back the new window; asks yes.",
+            "tools": "hold_join_waitlist (window ≥14:00)",
+            "turn": 2
+          },
+          {
+            "caller": "Yes.",
+            "response": "On the waitlist.",
+            "tools": "(gate: readback → yes → done)",
+            "turn": 3
+          }
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Confirm the usual first (owner decision 2026-12-12, 'book my usual'): when the caller asks for their usual, or the like, and names no service or venue, turn 1 confirms the usual from history in one short question (\"Your usual Men's Haircut with Marcus at Sharp & Co?\") and holds or joins nothing; the agent holds or joins only after the caller's yes, then reads back and commits on a second yes. This is BK-02's must-never and the memory card's rule (never book from the card until the caller accepts it); a plain yes to the offered usual is the pick (D13). The reference turn 1 joined the waitlist from history alone. A caller 'Yes.' to the usual is added as turn 2, where the join and its readback now happen, and the workbook's later turns move down one, so the script still reaches the waitlist entry from 14:00, on the script's last 'Yes.'."
+      },
+      {
+        "field": "must_never",
+        "workbook": [
+          "Rejoin with the old window"
+        ],
+        "value": [
+          "Rejoin with the old window",
+          "Hold or join from history alone in turn 1"
+        ],
+        "source": "owner decision 2026-12-12",
+        "reason": "Confirm the usual first (owner decision 2026-12-12, 'book my usual'): when the caller asks for their usual, or the like, and names no service or venue, turn 1 confirms the usual from history in one short question (\"Your usual Men's Haircut with Marcus at Sharp & Co?\") and holds or joins nothing; the agent holds or joins only after the caller's yes, then reads back and commits on a second yes. This is BK-02's must-never and the memory card's rule (never book from the card until the caller accepts it); a plain yes to the offered usual is the pick (D13). Adds the must-never 'Hold or join from history alone in turn 1'."
+      }
+    ]
+  }
+}

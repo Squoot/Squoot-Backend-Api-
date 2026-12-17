@@ -1,0 +1,7 @@
+{
+  "case_id": "LT-10",
+  "clears": {
+    "trades (addresses, arrival windows, job notes, call-out fees)": "'No home address saved' is the v3 harness as it is: no address on file, and location permission off"
+  },
+  "fixture": "Location permission off. No home address saved."
+}

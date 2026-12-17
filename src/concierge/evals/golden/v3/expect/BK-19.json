@@ -1,0 +1,5 @@
+{
+  "case_id": "BK-19",
+  "max_agent_turns": 1,
+  "tools_absent": []
+}

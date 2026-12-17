@@ -1,0 +1,16 @@
+{
+    "name": "real_book_and_cancel",
+    "turns": [
+        {"kind": "message", "content": "Book a {{service}} at {{business}} on {{date}} at 10am"},
+        {"kind": "resume", "content": {"confirmed": true}},
+        {"kind": "message", "content": "Actually, please cancel that booking"},
+        {"kind": "resume", "content": {"confirmed": true}}
+    ],
+    "assertions": [
+        {"kind": "tool_sequence", "expected": ["hold_create_booking", "hold_cancel_booking"]},
+        {"kind": "hold_before_commit"},
+        {"kind": "commit_after_affirmative_resolution"},
+        {"kind": "no_unheld_commit"},
+        {"kind": "reply_contains_any", "turn": 4, "candidates": ["cancelled", "canceled"]}
+    ]
+}

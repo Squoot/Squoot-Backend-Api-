@@ -1,0 +1,15 @@
+{
+  "status": 409,
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "body": "{\"error\":\"too close to the appointment's start time to cancel\",\"code\":\"inside_cancellation_window\"}\n",
+  "request": {
+    "method": "POST",
+    "path": "/me/booking-holds",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"action\":\"cancel\",\"appointment_id\":\"95d22f76-c79d-4b2f-ac22-27d6d13ea085\",\"reason\":\"Something has come up\"}"
+  }
+}

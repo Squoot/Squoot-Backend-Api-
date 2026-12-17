@@ -1,0 +1,26 @@
+{
+  "bookings": [
+    {
+      "start": "2026-07-28T14:00+01:00"
+    }
+  ],
+  "case_id": "LT-03",
+  "max_agent_turns": 3,
+  "tools_absent": [],
+  "tools_in_order": [
+    "hold_create_booking",
+    "commit"
+  ],
+  "tools_required": [
+    [
+      "list_areas",
+      "area_search",
+      "coverage_read"
+    ],
+    [
+      "find_openings",
+      "get_availability",
+      "area_search"
+    ]
+  ]
+}

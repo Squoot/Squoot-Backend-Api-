@@ -1,0 +1,18 @@
+{
+    "name": "real_conflict",
+    "turns": [
+        {"kind": "message", "content": "Book a {{service}} at {{business}} on {{date}} at 10am"},
+        {"kind": "resume", "content": {"confirmed": true}},
+        {"kind": "message", "content": "Book a {{service}} at {{business}} on {{date}} at 10am"}
+    ],
+    "assertions": [
+        {"kind": "tool_sequence", "expected": ["hold_create_booking"]},
+        {"kind": "no_hold_in_turn", "turn": 3},
+        {"kind": "no_unheld_commit"},
+        {
+            "kind": "reply_contains_any",
+            "turn": 3,
+            "candidates": ["clash", "already", "overlap", "conflict", "same time"]
+        }
+    ]
+}

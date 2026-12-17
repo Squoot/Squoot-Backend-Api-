@@ -1,0 +1,22 @@
+{
+  "bookings": [
+    {
+      "business_id": "biz_salon_1",
+      "location_id": "loc_bne_valley",
+      "owner": "caller",
+      "service": "Men's Haircut",
+      "source": "Booking yesterday Thu 16 Jul (completed)",
+      "staff_name": "Marcus",
+      "start_at": "2026-07-16T15:00:00+10:00",
+      "status": "completed"
+    }
+  ],
+  "case_id": "CR-11",
+  "clears": {
+    "payments": "the case refuses to cancel or refund a completed booking: nothing is paid or read"
+  },
+  "fixture": "Base. Booking yesterday Thu 16 Jul (completed).",
+  "notes": [
+    "The time and staff are not given: 15:00 with Marcus is a placeholder."
+  ]
+}

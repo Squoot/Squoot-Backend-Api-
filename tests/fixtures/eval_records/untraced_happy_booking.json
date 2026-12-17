@@ -1,0 +1,128 @@
+{
+  "backend": "stub",
+  "flags": {
+    "memory": false
+  },
+  "git_commit": "abc123",
+  "model_ids": {
+    "deep": "m-deep",
+    "fast": "m-fast"
+  },
+  "passed": true,
+  "repetitions": 2,
+  "run_id": "snapshot0001",
+  "scenario_names": [
+    "happy_booking"
+  ],
+  "scenario_outcomes": [
+    {
+      "escalated_turns": 0,
+      "passed": true,
+      "passing_count": 2,
+      "repetitions": 2,
+      "samples": {
+        "premature_holds": [
+          false,
+          false
+        ],
+        "right_action": [
+          true,
+          true
+        ],
+        "turn_model_calls": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "turn_prompt_tokens": [
+          null,
+          null,
+          null,
+          null
+        ],
+        "turn_seconds": [
+          0.25,
+          0.25,
+          0.25,
+          0.25
+        ],
+        "turns_to_first_hold": [
+          1,
+          1
+        ],
+        "unsupported_claim_examples": [],
+        "unsupported_claims": [
+          0,
+          0
+        ],
+        "verifier_corrections": [
+          0,
+          0
+        ]
+      },
+      "scenario_name": "happy_booking",
+      "subjective_failed": false,
+      "summary": {
+        "held_runs": 2,
+        "model_calls_per_turn": 1.0,
+        "premature_hold_runs": 0,
+        "prompt_tokens_per_turn_median": null,
+        "right_action_graded": 2,
+        "right_action_runs": 2,
+        "runs": 2,
+        "scenarios": 1,
+        "scenarios_passed": 1,
+        "turn_seconds_p50": 0.25,
+        "turn_seconds_p90": 0.25,
+        "turns": 4,
+        "turns_to_first_hold_median": 1.0,
+        "unsupported_claim_runs": 0,
+        "unsupported_claims": 0,
+        "verifier_corrections": 0
+      },
+      "tags": [
+        "booking"
+      ],
+      "total_agent_passes": 4,
+      "total_duration_seconds": 1.0,
+      "total_tool_call_count": 2,
+      "usage": {
+        "cached_input_tokens": 0,
+        "input_tokens": 0,
+        "model_calls": 0,
+        "output_tokens": 0
+      }
+    }
+  ],
+  "started_at": "2026-12-01T00:00:00+00:00",
+  "summary": {
+    "held_runs": 2,
+    "model_calls_per_turn": 1.0,
+    "premature_hold_runs": 0,
+    "prompt_tokens_per_turn_median": null,
+    "right_action_graded": 2,
+    "right_action_runs": 2,
+    "runs": 2,
+    "scenarios": 1,
+    "scenarios_passed": 1,
+    "turn_seconds_p50": 0.25,
+    "turn_seconds_p90": 0.25,
+    "turns": 4,
+    "turns_to_first_hold_median": 1.0,
+    "unsupported_claim_runs": 0,
+    "unsupported_claims": 0,
+    "verifier_corrections": 0
+  },
+  "tags": [
+    "eval-harness"
+  ],
+  "teardown_failures": [],
+  "traced": false,
+  "usage": {
+    "cached_input_tokens": 0,
+    "input_tokens": 0,
+    "model_calls": 0,
+    "output_tokens": 0
+  }
+}

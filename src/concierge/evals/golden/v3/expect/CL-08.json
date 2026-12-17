@@ -1,0 +1,22 @@
+{
+  "_untranslated": [
+    "STATE: massage Mon 18:00",
+    "STATE: dinner Mon 20:00"
+  ],
+  "case_id": "CL-08",
+  "max_agent_turns": 2,
+  "tools_absent": [],
+  "tools_in_order": [
+    "hold_create_booking"
+  ],
+  "tools_required": [
+    [
+      "change_calendar_item"
+    ],
+    [
+      "check_schedule_conflicts",
+      "hold_create_booking",
+      "hold_reschedule_booking"
+    ]
+  ]
+}

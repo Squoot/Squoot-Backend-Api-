@@ -1,0 +1,15 @@
+{
+  "status": 409,
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "body": "{\"error\":\"the business, service or price changed since this hold was made\",\"code\":\"hold_stale\"}\n",
+  "request": {
+    "method": "POST",
+    "path": "/me/booking-holds/05eefb4e-427d-407a-8df3-2712e30c1e29/confirm",
+    "headers": {
+      "Idempotency-Key": "key-stale-0001"
+    },
+    "body": ""
+  }
+}

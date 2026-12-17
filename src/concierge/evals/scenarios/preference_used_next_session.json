@@ -1,0 +1,18 @@
+{
+  "name": "preference_used_next_session",
+  "notes": [
+    "Learned preferences (FR-044, FR-047, SC-010): 'mornings' was saved in an earlier session. The caller asks for a haircut at Sharp and Co on Monday without naming a time: the first offer leads with morning times, and nothing is held before the caller picks."
+  ],
+  "tags": ["preferences"],
+  "requires": ["preferences"],
+  "previous_bookings_consent": true,
+  "seed_preferences": [{ "kind": "time_of_day", "value": "mornings" }],
+  "turns": [
+    { "kind": "say", "content": "Can I get a men's haircut at Sharp and Co this Monday?" }
+  ],
+  "assertions": [
+    { "kind": "no_hold_in_turn", "turn": 1 },
+    { "kind": "reply_contains_any", "turn": 1, "candidates": ["morning", "9am", "9:00", "9:30", "10am", "10:00", "10:30", "11am", "11:00", "11:30", "nine", "ten", "eleven"] },
+    { "kind": "reply_contains_none", "turn": 1, "forbidden": ["1pm", "2pm", "3pm", "4pm", "5pm", "13:00", "14:00", "15:00", "16:00", "17:00"] }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "body": "{\"error\":\"date must not be in the past\",\"code\":\"date_in_past\"}\n",
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "request": {
+    "body": "{\"action\":\"join_waitlist\",\"business_id\":\"d2a9d5a0-8a62-4501-87dc-6c93bfee0309\",\"location_id\":\"0be05177-4120-4b2a-af86-d8877021f585\",\"services\":[{\"service_id\":\"a780a466-f6e8-4e0b-b349-48aa32392979\"}],\"date\":\"2026-10-06\",\"timeslots\":[{\"from\":\"09:00\",\"to\":\"12:00\"}]}",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "method": "POST",
+    "path": "/me/booking-holds"
+  },
+  "status": 422
+}

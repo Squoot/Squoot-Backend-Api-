@@ -1,0 +1,18 @@
+{
+  "case_id": "CL-07",
+  "fixture": "Base. Mon 20 Jul Sharp & Co: Marcus 16:00, 17:00.",
+  "notes": [
+    "Placeholder (owner approved 2026-12-12): Marcus free Mon 20 Jul 18:00. The case is a clash with dinner with Sam at 6pm, and its reference reply 'may hold 6pm as the normal readback' (G-D14), so 6pm must be bookable; the Fixtures sheet's Monday ends at 17:00, so the agent only ever heard '6pm isn't free' and the clash never came up. 16:00 and 17:00 stay as the case lists them."
+  ],
+  "slots": [
+    {
+      "business_id": "biz_salon_1",
+      "date": "2026-07-20",
+      "free": true,
+      "placeholder": true,
+      "source": "placeholder, owner approved 2026-12-12",
+      "staff": "Marcus",
+      "time": "18:00"
+    }
+  ]
+}

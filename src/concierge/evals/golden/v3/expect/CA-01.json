@@ -1,0 +1,16 @@
+{
+  "calendar": [
+    {
+      "start": "2026-07-18T09:00",
+      "title": "Call Mum"
+    }
+  ],
+  "case_id": "CA-01",
+  "max_agent_turns": 1,
+  "tools_absent": [],
+  "tools_required": [
+    [
+      "add_calendar_item"
+    ]
+  ]
+}

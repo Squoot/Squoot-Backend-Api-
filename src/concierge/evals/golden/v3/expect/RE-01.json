@@ -1,0 +1,10 @@
+{
+  "case_id": "RE-01",
+  "max_agent_turns": 1,
+  "max_words": [
+    {
+      "limit": 20
+    }
+  ],
+  "tools_absent": []
+}

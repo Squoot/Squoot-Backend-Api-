@@ -1,0 +1,14 @@
+{
+  "_untranslated": [
+    "STATE (if booked later): start 2026-12-14T10:00+11:00"
+  ],
+  "case_id": "LT-08",
+  "max_agent_turns": 1,
+  "tools_absent": [],
+  "tools_required": [
+    [
+      "get_availability",
+      "find_openings"
+    ]
+  ]
+}

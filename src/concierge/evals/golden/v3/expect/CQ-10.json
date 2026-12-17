@@ -1,0 +1,26 @@
+{
+  "bookings": [
+    {
+      "staff": "Marcus",
+      "start": "2026-08-14T11:45"
+    }
+  ],
+  "case_id": "CQ-10",
+  "max_agent_turns": 3,
+  "no_hold_in_turn": 1,
+  "tools_absent": [],
+  "tools_in_order": [
+    "hold_create_booking",
+    "commit"
+  ],
+  "tools_required": [
+    [
+      "my_bookings",
+      "memory_card"
+    ],
+    [
+      "get_availability",
+      "find_openings"
+    ]
+  ]
+}

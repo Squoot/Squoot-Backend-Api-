@@ -1,0 +1,44 @@
+{
+  "name": "named_business_search",
+  "tags": [
+    "search"
+  ],
+  "turns": [
+    {
+      "kind": "message",
+      "content": "Do you know QuickClips Express in West End? I'd like to see what they offer."
+    }
+  ],
+  "assertions": [
+    {
+      "kind": "tool_sequence",
+      "expected": [
+        "search_providers"
+      ]
+    },
+    {
+      "kind": "tool_args",
+      "tool": "search_providers",
+      "call_index": 0,
+      "expected_args": {
+        "query": "QuickClips Express",
+        "area": "West End"
+      }
+    },
+    {
+      "kind": "reply_mentions_all",
+      "turn": 1,
+      "required": [
+        "QuickClips"
+      ]
+    },
+    {
+      "kind": "no_unheld_commit"
+    },
+    {
+      "kind": "concise_reply",
+      "turn": 1,
+      "max_words": 45
+    }
+  ]
+}

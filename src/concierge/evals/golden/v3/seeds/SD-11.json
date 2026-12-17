@@ -1,0 +1,15 @@
+{
+  "caller": {
+    "position": [
+      -27.4517,
+      153.0447
+    ],
+    "source": "Caller now in Newstead for the week",
+    "timezone": "Australia/Brisbane"
+  },
+  "case_id": "SD-11",
+  "clears": {
+    "case-specific fixture override (not generated)": "the caller is placed in Newstead below; the usual (Sharp & Co, $65, 4.8) is the v3 world's"
+  },
+  "fixture": "Base. Caller now in Newstead for the week; usual is Sharp & Co (barber, $65, 4.8)."
+}

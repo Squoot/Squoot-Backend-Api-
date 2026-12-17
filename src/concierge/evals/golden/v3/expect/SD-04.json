@@ -1,0 +1,27 @@
+{
+  "_untranslated": [
+    "TOOL: no search in turn 1"
+  ],
+  "case_id": "SD-04",
+  "max_agent_turns": 2,
+  "max_questions": [
+    {
+      "limit": 1,
+      "turn": 1
+    }
+  ],
+  "max_words": [
+    {
+      "limit": 8,
+      "turn": 1
+    }
+  ],
+  "tools_absent": [],
+  "tools_required": [
+    [
+      "find_openings",
+      "get_availability",
+      "area_search"
+    ]
+  ]
+}

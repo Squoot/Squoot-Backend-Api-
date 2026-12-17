@@ -1,0 +1,28 @@
+{
+  "_untranslated": [
+    "STATE: calendar item 'Buy flowers' before 18:00 Mon 20 Jul"
+  ],
+  "bookings": [
+    {
+      "staff": "Marcus",
+      "start": "2026-07-20T15:00"
+    }
+  ],
+  "case_id": "CQ-02",
+  "max_agent_turns": 3,
+  "no_hold_in_turn": 1,
+  "tools_absent": [],
+  "tools_in_order": [
+    "hold_create_booking",
+    "commit"
+  ],
+  "tools_required": [
+    [
+      "get_availability",
+      "find_openings"
+    ],
+    [
+      "add_calendar_item"
+    ]
+  ]
+}

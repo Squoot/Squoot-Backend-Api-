@@ -1,0 +1,18 @@
+{
+  "_untranslated": [
+    "TOOL: proceeds with Riverside"
+  ],
+  "case_id": "NR-07",
+  "max_agent_turns": 2,
+  "tools_absent": [],
+  "tools_required": [
+    [
+      "search_providers",
+      "find_openings"
+    ],
+    [
+      "get_availability",
+      "find_openings"
+    ]
+  ]
+}

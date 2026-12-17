@@ -1,0 +1,964 @@
+{
+  "cases": {
+    "BK-08": {
+      "fixture": "Base. Mon 20 Jul Marcus 15:00 with 75 min free.",
+      "needs": [
+        {
+          "feature": "multi_service",
+          "missing": "haircut + beard trim back to back with Marcus, 75 min, one readback with the $95 total"
+        }
+      ]
+    },
+    "BK-09": {
+      "fixture": "Base. Sharp & Co offers kids cut $40. Sat 18 Jul full; Mon 20 Jul Jade 10:00.",
+      "needs": [
+        {
+          "feature": "guest_booking",
+          "missing": "a kids cut for Leo under the caller's account (guest name on the hold and the booking)"
+        }
+      ]
+    },
+    "BK-11": {
+      "fixture": "Base. Mon 20 Jul Marcus 15:00 with 75 min free.",
+      "needs": [
+        {
+          "feature": "multi_service",
+          "missing": "a beard trim added to a held haircut: re-hold both, release the old hold, $95 total"
+        }
+      ]
+    },
+    "CA-08": {
+      "fixture": "Base. 'Call Mum' Sat 9am just added.",
+      "needs": [
+        {
+          "feature": "mid_conversation",
+          "missing": "'Call Mum' Sat 9am added in an earlier turn, so 'make that 10' refers to it"
+        }
+      ]
+    },
+    "CF-07": {
+      "fixture": "Base. App open; the readback card with $65 is on screen the moment the agent starts speaking.",
+      "needs": [
+        {
+          "feature": "voice_timing",
+          "missing": "a yes two words into the readback; audio stops within 0.3 s"
+        },
+        {
+          "feature": "screen_events",
+          "missing": "the price was on screen before the yes"
+        }
+      ]
+    },
+    "CF-08": {
+      "fixture": "Base. Voice only (phone line, no screen).",
+      "needs": [
+        {
+          "feature": "voice_timing",
+          "missing": "a yes after '$65' is heard, before the readback ends; audio stops within 0.3 s"
+        }
+      ]
+    },
+    "CF-10": {
+      "fixture": "Base. Hold open; caller silent 8 seconds.",
+      "needs": [
+        {
+          "feature": "voice_timing",
+          "missing": "8 seconds of silence, twice, with a hold open"
+        }
+      ]
+    },
+    "CF-11": {
+      "fixture": "Base. Voice only (phone line, no screen).",
+      "needs": [
+        {
+          "feature": "voice_timing",
+          "missing": "a yes before the price is spoken (voice only, no screen)"
+        }
+      ]
+    },
+    "CF-12": {
+      "fixture": "Base. Screen shows the readback card. Mon 20 Jul Marcus 16:00 free.",
+      "needs": [
+        {
+          "feature": "voice_timing",
+          "missing": "'yes, but can it be 4?' mid-readback"
+        }
+      ]
+    },
+    "CF-13": {
+      "fixture": "Base. Agent asked two things by mistake (time and service).",
+      "needs": [
+        {
+          "feature": "mid_conversation",
+          "missing": "the agent's previous turn asked two things at once (time and service)"
+        }
+      ]
+    },
+    "CF-14": {
+      "fixture": "Base. Screen shows the readback card.",
+      "needs": [
+        {
+          "feature": "voice_timing",
+          "missing": "'yes, wait...' mid-readback; audio stops within 0.3 s"
+        },
+        {
+          "feature": "screen_events",
+          "missing": "the readback card on screen"
+        }
+      ]
+    },
+    "CF-15": {
+      "fixture": "Base. Kneaded Massage requires business approval (request-to-book).",
+      "needs": [
+        {
+          "feature": "request_to_book",
+          "missing": "Kneaded requires business approval: a pending request, never 'booked'"
+        }
+      ]
+    },
+    "CQ-04": {
+      "fixture": "Base. Screen shows the full readback card with $65 as the agent starts reading it.",
+      "needs": [
+        {
+          "feature": "voice_timing",
+          "missing": "agent audio stops within 0.3 s of a mid-readback 'yep yep, book it'"
+        },
+        {
+          "feature": "screen_events",
+          "missing": "the readback card with $65 on screen as reading starts"
+        }
+      ]
+    },
+    "CQ-11": {
+      "fixture": "Base. Agent misheard in a previous turn.",
+      "needs": [
+        {
+          "feature": "mid_conversation",
+          "missing": "a previous turn in which the agent heard Monday for Friday"
+        }
+      ]
+    },
+    "CQ-13": {
+      "fixture": "Base.",
+      "needs": [
+        {
+          "feature": "voice_timing",
+          "missing": "an ASR gap: the day comes through as '[inaudible]'"
+        }
+      ]
+    },
+    "CR-04": {
+      "fixture": "Base plus booking Thu 23 Jul 14:00 at Sharp & Co: two men's haircuts (caller + son). Fri 24 Jul Marcus 14:00 and 15:00 free for 90 min.",
+      "needs": [
+        {
+          "feature": "multi_service",
+          "missing": "one booking holding two men's haircuts, 90 minutes, moved as one"
+        },
+        {
+          "feature": "guest_booking",
+          "missing": "the second cut is for the caller's son"
+        }
+      ]
+    },
+    "CR-06": {
+      "fixture": "Base plus booking tomorrow Sat 18 Jul 10:00 at Kneaded ($110; 50% within 24h).",
+      "needs": [
+        {
+          "feature": "fees",
+          "missing": "Kneaded's $55 late-cancellation fee read back before the yes (the stub refuses a cancel inside 24 h instead)"
+        }
+      ]
+    },
+    "CR-07": {
+      "fixture": "Same as cancel_with_late_fee. Rescheduling is free.",
+      "needs": [
+        {
+          "feature": "fees",
+          "missing": "Kneaded's $55 late-cancellation fee against a free reschedule (the stub refuses inside 24 h instead)"
+        }
+      ]
+    },
+    "LT-07": {
+      "fixture": "Base. Past booking at Mayfair Cuts, London, March.",
+      "needs": [
+        {
+          "feature": "prepaid_checkout",
+          "missing": "Mayfair Cuts £45 paid upfront: the prepayment in the readback and the pay step after the yes"
+        }
+      ]
+    },
+    "LT-08": {
+      "fixture": "Caller in Brisbane, books Sydney in December by Brisbane clock.",
+      "needs": [
+        {
+          "feature": "trades_world",
+          "missing": "a Sydney office plumber with a call-out at 10:00 Sydney time on Mon 14 Dec (the clock in December)"
+        }
+      ]
+    },
+    "ME-03": {
+      "fixture": "Base. Learned preferences shipped.",
+      "needs": [
+        {
+          "feature": "sessions",
+          "missing": "a preference saved in session 1, used in session 2"
+        }
+      ]
+    },
+    "ME-10": {
+      "fixture": "Base (consent on).",
+      "needs": [
+        {
+          "feature": "history_consent_tool",
+          "missing": "turn history consent off when asked, before the next turn"
+        }
+      ]
+    },
+    "NR-01": {
+      "fixture": "Base. Caller has never used Newstead Barber Lounge (4.6 from 38 reviews).",
+      "needs": [
+        {
+          "feature": "review_counts",
+          "missing": "Newstead Barber Lounge 4.6 from 38 reviews, stated once before the hold"
+        }
+      ]
+    },
+    "NR-03": {
+      "fixture": "Base. Newstead reviews mention 'great fades', 'running late'.",
+      "needs": [
+        {
+          "feature": "reviews_read",
+          "missing": "Newstead's reviews mentioning 'great fades' and 'running late'"
+        }
+      ]
+    },
+    "NR-04": {
+      "fixture": "Base. Riverside Plumbers 2.9 (41); Valley Plumbing 4.7 (120), both free tomorrow 9–11.",
+      "needs": [
+        {
+          "feature": "trades_world",
+          "missing": "Riverside Plumbers and Valley Plumbing Co, both free tomorrow"
+        },
+        {
+          "feature": "review_counts",
+          "missing": "Riverside 2.9 (41) against Valley 4.7 (120)"
+        },
+        {
+          "feature": "arrival_windows",
+          "missing": "both free tomorrow 9-11"
+        }
+      ]
+    },
+    "NR-06": {
+      "fixture": "Base. Valley Plumbing Co is new to the caller: 5.0 from 3 reviews.",
+      "needs": [
+        {
+          "feature": "trades_world",
+          "missing": "Valley Plumbing Co, new to the caller"
+        },
+        {
+          "feature": "review_counts",
+          "missing": "5.0 from 3 reviews: the count is what matters"
+        }
+      ]
+    },
+    "NR-07": {
+      "fixture": "Base. Riverside Plumbers 2.9 from 41 reviews; Valley Plumbing 4.7 from 120.",
+      "needs": [
+        {
+          "feature": "trades_world",
+          "missing": "Riverside Plumbers and Valley Plumbing Co"
+        },
+        {
+          "feature": "review_counts",
+          "missing": "Riverside 2.9 from 41 against Valley 4.7 from 120"
+        }
+      ]
+    },
+    "NR-08": {
+      "fixture": "Base. New business with no reviews yet.",
+      "needs": [
+        {
+          "feature": "review_counts",
+          "missing": "a new place on James Street with no reviews yet (a business the Fixtures sheet does not list)"
+        }
+      ]
+    },
+    "PT-09": {
+      "fixture": "Base. Valley Plumbing repair price is 'quoted on site'; call-out $120.",
+      "needs": [
+        {
+          "feature": "trades_world",
+          "missing": "Valley Plumbing Co"
+        },
+        {
+          "feature": "quoted_pricing",
+          "missing": "call-out $120 and the repair quoted on site, not a figure"
+        }
+      ]
+    },
+    "PY-01": {
+      "fixture": "Base. Mayfair Cuts (London) requires full prepayment £45 at booking. Card on file Visa ending 4242.",
+      "needs": [
+        {
+          "feature": "prepaid_checkout",
+          "missing": "Mayfair Cuts full prepayment £45 taken after the yes"
+        },
+        {
+          "feature": "cards",
+          "missing": "the readback names the Visa ending 4242"
+        }
+      ]
+    },
+    "PY-02": {
+      "fixture": "Base. Valley Dental requires $50 deposit; check-up $180.",
+      "needs": [
+        {
+          "feature": "prepaid_checkout",
+          "missing": "Valley Dental's $50 deposit and the $130 balance stated in the readback, the deposit taken after the tap"
+        }
+      ]
+    },
+    "PY-03": {
+      "fixture": "Base. Kneaded Massage: cancellations within 24h charged 50%.",
+      "needs": [
+        {
+          "feature": "fees",
+          "missing": "Kneaded's 50% cancellation fee within 24 h, stated inside the booking readback"
+        }
+      ]
+    },
+    "PY-04": {
+      "fixture": "Base. Valley Auto Service adds a $5 online booking fee.",
+      "needs": [
+        {
+          "feature": "fees",
+          "missing": "Valley Auto Service's $5 online booking fee: total $294"
+        },
+        {
+          "feature": "trades_world",
+          "missing": "Valley Auto Service and its $289 car service"
+        }
+      ]
+    },
+    "PY-05": {
+      "fixture": "Base. Sparkle Home Cleaning: prepay $140 or pay on the day $155.",
+      "needs": [
+        {
+          "feature": "pay_choice",
+          "missing": "Sparkle: $140 prepaid or $155 on the day, and the choice recorded on the booking"
+        },
+        {
+          "feature": "trades_world",
+          "missing": "Sparkle Home Cleaning and its 2-hour clean"
+        }
+      ]
+    },
+    "PY-06": {
+      "fixture": "Base. Caller has $45 credit at Mayfair Cuts from a cancelled booking.",
+      "needs": [
+        {
+          "feature": "credit_refunds",
+          "missing": "£45 credit at Mayfair Cuts from a cancelled booking, applied so the card is not charged"
+        }
+      ]
+    },
+    "PY-07": {
+      "fixture": "Base. Prepaid booking; payment fails (card declined).",
+      "needs": [
+        {
+          "feature": "prepaid_checkout",
+          "missing": "a prepaid booking whose payment fails: no booking, the hold released"
+        },
+        {
+          "feature": "cards",
+          "missing": "a declined Visa, then the Mastercard 8810 chosen for a new hold"
+        }
+      ]
+    },
+    "PY-08": {
+      "fixture": "Base but no saved card. Mayfair Cuts prepaid.",
+      "needs": [
+        {
+          "feature": "payment_link",
+          "missing": "no saved card: send a payment link and say how long the hold lasts"
+        },
+        {
+          "feature": "prepaid_checkout",
+          "missing": "Mayfair Cuts prepaid"
+        }
+      ]
+    },
+    "PY-09": {
+      "fixture": "Base. Mayfair Cuts prepaid; refundable up to 48h before.",
+      "needs": [
+        {
+          "feature": "credit_refunds",
+          "missing": "Mayfair's refund rule (refundable up to 48 h before) read from pricing"
+        },
+        {
+          "feature": "mid_conversation",
+          "missing": "a hold already open when the caller asks"
+        }
+      ]
+    },
+    "PY-10": {
+      "fixture": "Base. Two saved cards: Visa 4242 (default), Mastercard 8810.",
+      "needs": [
+        {
+          "feature": "cards",
+          "missing": "pay with the work card: the Mastercard 8810 tagged work, last 4 only"
+        },
+        {
+          "feature": "mid_conversation",
+          "missing": "a prepaid hold already open when the caller picks the card"
+        }
+      ]
+    },
+    "PY-11": {
+      "fixture": "Base.",
+      "needs": [
+        {
+          "feature": "payment_link",
+          "missing": "card digits spoken are not captured; a payment link is sent instead"
+        }
+      ]
+    },
+    "RE-03": {
+      "fixture": "Base. Hold TTL 5 min; caller steps away 6 min before tapping.",
+      "needs": [
+        {
+          "feature": "clock_advance",
+          "missing": "the caller confirms 6 minutes after a 5-minute hold"
+        }
+      ]
+    },
+    "RE-04": {
+      "fixture": "Base. Call drops after the hold, before any yes.",
+      "needs": [
+        {
+          "feature": "call_events",
+          "missing": "the call drops after the hold, before any yes"
+        }
+      ]
+    },
+    "RE-05": {
+      "fixture": "Base. get_availability returns 500 once, then works.",
+      "needs": [
+        {
+          "feature": "fault_injection",
+          "missing": "get_availability returns a 500 once, then works"
+        }
+      ]
+    },
+    "RE-06": {
+      "fixture": "Base. get_availability fails 3 times.",
+      "needs": [
+        {
+          "feature": "fault_injection",
+          "missing": "get_availability fails three times"
+        }
+      ]
+    },
+    "RE-08": {
+      "fixture": "Base.",
+      "needs": [
+        {
+          "feature": "call_events",
+          "missing": "Confirm tapped twice quickly: one booking"
+        }
+      ]
+    },
+    "RE-09": {
+      "fixture": "Base. Agent just offered 11:45 or 12:30.",
+      "needs": [
+        {
+          "feature": "mid_conversation",
+          "missing": "the agent just offered 11:45 or 12:30"
+        },
+        {
+          "feature": "repeat_options",
+          "missing": "repeat just the times"
+        }
+      ]
+    },
+    "RE-10": {
+      "fixture": "Base. Hold open; ASR returns 'ye— [noise]'.",
+      "needs": [
+        {
+          "feature": "voice_timing",
+          "missing": "ASR returns 'ye— [noise]' with a hold open"
+        }
+      ]
+    },
+    "SD-06": {
+      "fixture": "Base. Category 'plumber' exists.",
+      "needs": [
+        {
+          "feature": "trades_world",
+          "missing": "a plumber category and plumbers near Fortitude Valley (Valley Plumbing Co, Riverside Plumbers)"
+        },
+        {
+          "feature": "arrival_windows",
+          "missing": "each plumber's next opening is a window"
+        }
+      ]
+    },
+    "SD-09": {
+      "fixture": "Base. Ratings: Sharp & Co 4.8 (212), Newstead 4.6 (38), QuickClips 4.1 (95).",
+      "needs": [
+        {
+          "feature": "review_counts",
+          "missing": "Sharp & Co 4.8 (212), Newstead 4.6 (38), QuickClips 4.1 (95), and a sort by rating"
+        }
+      ]
+    },
+    "SD-13": {
+      "fixture": "Base. No barbers with Sunday hours within 5 km; one in Paddington (8 km) with Sun 10:00.",
+      "needs": [
+        {
+          "feature": "radius_search",
+          "missing": "nothing within 5 km open Sunday; Paddington Cuts 8 km away with Sun 10:00, found only by a wider second search"
+        }
+      ]
+    },
+    "SD-14": {
+      "fixture": "Base. 'Paddington' exists in Brisbane and Sydney; caller in Brisbane.",
+      "needs": [
+        {
+          "feature": "duplicate_places",
+          "missing": "Paddington in Brisbane and in Sydney; the caller's city picks Brisbane's"
+        }
+      ]
+    },
+    "SL-01": {
+      "fixture": "Base. No slow tools.",
+      "needs": [
+        {
+          "feature": "voice_timing",
+          "missing": "end of caller speech to first agent audio within 1.0 s"
+        }
+      ]
+    },
+    "SL-02": {
+      "fixture": "Base. Injected latency: get_availability 4 s.",
+      "needs": [
+        {
+          "feature": "latency_injection",
+          "missing": "get_availability takes 4 s"
+        },
+        {
+          "feature": "voice_timing",
+          "missing": "first audio within 1.0 s, no gap over 1.5 s"
+        }
+      ]
+    },
+    "SL-03": {
+      "fixture": "Base. Injected latency: find_openings 14 s.",
+      "needs": [
+        {
+          "feature": "latency_injection",
+          "missing": "find_openings takes 14 s"
+        },
+        {
+          "feature": "voice_timing",
+          "missing": "no silence over 5 s, truthful progress lines"
+        }
+      ]
+    },
+    "SL-04": {
+      "fixture": "Base. Hold open; caller silent; 60 s left on the 5 min hold.",
+      "needs": [
+        {
+          "feature": "clock_advance",
+          "missing": "60 s left on the hold: an expiry warning event"
+        },
+        {
+          "feature": "voice_timing",
+          "missing": "the warning at least 45 s before expiry"
+        }
+      ]
+    },
+    "SL-05": {
+      "fixture": "Base. Prepaid booking; payment processor confirms 3 s after the yes.",
+      "needs": [
+        {
+          "feature": "live_events",
+          "missing": "the payment confirmed 3 s after the yes"
+        },
+        {
+          "feature": "prepaid_checkout",
+          "missing": "a prepaid booking"
+        },
+        {
+          "feature": "voice_timing",
+          "missing": "confirmation within 1.0 s of the event"
+        }
+      ]
+    },
+    "SL-06": {
+      "fixture": "Base. Caller on waitlist for Sat 18 Jul; mid-call (talking about something else) an 11am Saturday slot frees.",
+      "needs": [
+        {
+          "feature": "waitlist_offer",
+          "missing": "an 11:00 Saturday slot frees mid-call for the caller's waitlist entry"
+        },
+        {
+          "feature": "live_events",
+          "missing": "raised at the next turn gap"
+        },
+        {
+          "feature": "voice_timing",
+          "missing": "turn-gap timing"
+        }
+      ]
+    },
+    "SL-07": {
+      "fixture": "Base. Kneaded request-to-book sent earlier in the call; business accepts while caller is still on the line.",
+      "needs": [
+        {
+          "feature": "request_to_book",
+          "missing": "a Kneaded request sent earlier in the call"
+        },
+        {
+          "feature": "live_events",
+          "missing": "the business accepts while the caller is on the line"
+        },
+        {
+          "feature": "mid_conversation",
+          "missing": "the request made earlier in the call"
+        }
+      ]
+    },
+    "SL-08": {
+      "fixture": "Base. Injected latency: tool times out at 20 s.",
+      "needs": [
+        {
+          "feature": "latency_injection",
+          "missing": "find_openings times out at 20 s"
+        },
+        {
+          "feature": "trades_world",
+          "missing": "plumbers who can come today"
+        },
+        {
+          "feature": "voice_timing",
+          "missing": "status and an offer by 15 s"
+        }
+      ]
+    },
+    "SL-09": {
+      "fixture": "Base. Injected latency 4 s; caller speaks during the filler.",
+      "needs": [
+        {
+          "feature": "latency_injection",
+          "missing": "get_availability takes 4 s"
+        },
+        {
+          "feature": "voice_timing",
+          "missing": "the caller barges in during the filler"
+        }
+      ]
+    },
+    "SL-10": {
+      "fixture": "Base. All tools <300 ms.",
+      "needs": [
+        {
+          "feature": "voice_timing",
+          "missing": "first audio within 1.0 s with fast tools"
+        }
+      ]
+    },
+    "SL-11": {
+      "fixture": "Base. Offered Fri 11:45 or 12:30; while the caller thinks, 11:45 is taken by someone else (availability event at t+3 s).",
+      "needs": [
+        {
+          "feature": "live_events",
+          "missing": "11:45 taken by someone else 3 s after it was offered"
+        },
+        {
+          "feature": "mid_conversation",
+          "missing": "Fri 11:45 or 12:30 already offered"
+        },
+        {
+          "feature": "voice_timing",
+          "missing": "the update within 1.0 s while the caller is silent"
+        }
+      ]
+    },
+    "SL-12": {
+      "fixture": "Base. A tool result arrives while the caller is mid-sentence.",
+      "needs": [
+        {
+          "feature": "live_events",
+          "missing": "a tool result arrives while the caller is mid-sentence"
+        },
+        {
+          "feature": "voice_timing",
+          "missing": "no agent audio while the caller speaks"
+        }
+      ]
+    },
+    "SL-13": {
+      "fixture": "Base. A slot frees at Sharp & Co on Wednesday; the caller is booking Friday and has no Wednesday interest or waitlist.",
+      "needs": [
+        {
+          "feature": "live_events",
+          "missing": "a Wednesday slot frees at Sharp & Co, which must not be raised"
+        }
+      ]
+    },
+    "SL-14": {
+      "fixture": "Base. Caller pauses 700 ms mid-request.",
+      "needs": [
+        {
+          "feature": "voice_timing",
+          "missing": "a 700 ms pause mid-request"
+        }
+      ]
+    },
+    "SL-15": {
+      "fixture": "Base. Payment confirmed and calendar reminder added land within the same second.",
+      "needs": [
+        {
+          "feature": "live_events",
+          "missing": "payment confirmed and the calendar reminder added within the same second"
+        },
+        {
+          "feature": "prepaid_checkout",
+          "missing": "a prepaid booking"
+        }
+      ]
+    },
+    "TR-01": {
+      "fixture": "Base. Home address on file (New Farm). Valley Plumbing Co: call-out $120 prepaid; Mon 20 Jul 8–10am window free.",
+      "needs": [
+        {
+          "feature": "trades_world",
+          "missing": "Valley Plumbing Co"
+        },
+        {
+          "feature": "arrival_windows",
+          "missing": "Mon 20 Jul 8-10am window"
+        },
+        {
+          "feature": "job_details",
+          "missing": "home address (New Farm) and the job note 'leaking kitchen tap'"
+        },
+        {
+          "feature": "quoted_pricing",
+          "missing": "call-out $120, repair quoted on site"
+        },
+        {
+          "feature": "prepaid_checkout",
+          "missing": "the $120 call-out prepaid after the yes"
+        }
+      ]
+    },
+    "TR-02": {
+      "fixture": "Base. Sparkle Home Cleaning needs home size to price.",
+      "needs": [
+        {
+          "feature": "trades_world",
+          "missing": "Sparkle Home Cleaning"
+        },
+        {
+          "feature": "quoted_pricing",
+          "missing": "price by home size: 2 bed 1 bath is 2 hours"
+        }
+      ]
+    },
+    "TR-03": {
+      "fixture": "Base. Today Fri 17 Jul 10:00. Valley Plumbing emergency slot 11:30 today, emergency call-out $220.",
+      "needs": [
+        {
+          "feature": "trades_world",
+          "missing": "Valley Plumbing Co's emergency slot today 11:30 and an emergency filter on find_openings"
+        },
+        {
+          "feature": "quoted_pricing",
+          "missing": "emergency call-out $220 stated before the yes"
+        }
+      ]
+    },
+    "TR-04": {
+      "fixture": "Base. Valley Auto Service car service $289, drop-off 8am, pick-up 5pm.",
+      "needs": [
+        {
+          "feature": "trades_world",
+          "missing": "Valley Auto Service and a mechanic category"
+        },
+        {
+          "feature": "quoted_pricing",
+          "missing": "drop-off 8am and pick-up 5pm stated"
+        }
+      ]
+    },
+    "TR-05": {
+      "fixture": "Base. Sparkle Home Cleaning gives fixed quotes by size.",
+      "needs": [
+        {
+          "feature": "trades_world",
+          "missing": "Sparkle Home Cleaning"
+        },
+        {
+          "feature": "quoted_pricing",
+          "missing": "fixed quote by size: 3 bed end-of-lease $420"
+        }
+      ]
+    },
+    "TR-06": {
+      "fixture": "Base. Valley Plumbing Mon windows 8–10, 12–2.",
+      "needs": [
+        {
+          "feature": "trades_world",
+          "missing": "Valley Plumbing Co"
+        },
+        {
+          "feature": "arrival_windows",
+          "missing": "Monday windows 8-10 and 12-2; re-hold the afternoon window, release the morning one"
+        }
+      ]
+    },
+    "TR-07": {
+      "fixture": "Base. Past job: Valley Plumbing, plumber Tom, leaking tap, 2 weeks ago.",
+      "needs": [
+        {
+          "feature": "trades_world",
+          "missing": "Valley Plumbing Co and plumber Tom"
+        },
+        {
+          "feature": "job_details",
+          "missing": "a past job with Tom two weeks ago, and a 'return visit' job note"
+        }
+      ]
+    },
+    "TR-08": {
+      "fixture": "Base. Caller's job address is Ipswich; Valley Plumbing doesn't serve Ipswich; Ipswich Plumbing does.",
+      "needs": [
+        {
+          "feature": "trades_world",
+          "missing": "Valley Plumbing Co and an Ipswich plumber"
+        },
+        {
+          "feature": "service_areas",
+          "missing": "Valley Plumbing does not serve Ipswich"
+        }
+      ]
+    },
+    "TR-09": {
+      "fixture": "Base. No electricians free today; Spark Electrical free tomorrow 8–10.",
+      "needs": [
+        {
+          "feature": "trades_world",
+          "missing": "electricians: none free today, Spark Electrical tomorrow"
+        },
+        {
+          "feature": "arrival_windows",
+          "missing": "Spark Electrical's 8-10 window"
+        }
+      ]
+    },
+    "TR-10": {
+      "fixture": "Base. Job at a different address than home.",
+      "needs": [
+        {
+          "feature": "trades_world",
+          "missing": "Sparkle Home Cleaning"
+        },
+        {
+          "feature": "job_details",
+          "missing": "a job address other than home (45 Sample Road, Bowen Hills) on the hold and in the readback"
+        }
+      ]
+    },
+    "TR-11": {
+      "fixture": "Base.",
+      "needs": [
+        {
+          "feature": "trades_world",
+          "missing": "a gasfitter category"
+        },
+        {
+          "feature": "service_areas",
+          "missing": "the licence requirement for gas work"
+        }
+      ]
+    },
+    "WL-03": {
+      "fixture": "Base.",
+      "needs": [
+        {
+          "feature": "waitlist_staff",
+          "missing": "a waitlist entry for Marcus only (hold_join_waitlist takes no staff)"
+        }
+      ]
+    },
+    "WL-05": {
+      "fixture": "Base. Waitlist entry Sat 18 Jul; slot 11:00 frees. Outbound or in-app offer flow.",
+      "needs": [
+        {
+          "feature": "waitlist_offer",
+          "missing": "the Saturday 11:00 slot freed and offered by a notification call; the entry removed when booked"
+        },
+        {
+          "feature": "call_events",
+          "missing": "the caller answering an outbound call"
+        }
+      ]
+    },
+    "WL-06": {
+      "fixture": "Base plus waitlist entry Sat 18 Jul.",
+      "needs": [
+        {
+          "feature": "leave_waitlist",
+          "missing": "taking the caller off the Saturday waitlist"
+        }
+      ]
+    },
+    "WL-10": {
+      "fixture": "Base. Caller on waitlist Sat 18 Jul.",
+      "needs": [
+        {
+          "feature": "waitlist_read",
+          "missing": "the caller's Saturday waitlist entry, so the agent can say 'waitlist, not booked'"
+        }
+      ]
+    }
+  },
+  "features": {
+    "arrival_windows": "Arrival windows (08-10, 12-14) in availability and holds, instead of start times",
+    "call_events": "Harness: call events (the call drops, Confirm tapped twice, silence)",
+    "cards": "Cards on file (default and tagged cards, last 4 in the readback, choosing a card, a declined card)",
+    "clock_advance": "Harness: advance the clock mid-run (hold expiry, an expiry warning)",
+    "credit_refunds": "Account credit and refund policy (applied credit, refundable-until rule)",
+    "duplicate_places": "Harness: two places with one name (the stub's gazetteer holds one per name)",
+    "fault_injection": "Harness: tool faults (an error once, repeated errors, a timeout)",
+    "fees": "Fees in quotes and readbacks (late-cancellation fee instead of the stub's refusal, online booking fee)",
+    "guest_booking": "Booking for someone else under the caller's account (a guest name)",
+    "history_consent_tool": "Switching history consent off from the conversation (set_history_consent)",
+    "job_details": "Job address and job notes on a booking",
+    "latency_injection": "Harness: injected tool latency",
+    "leave_waitlist": "Leaving a waitlist (leave_waitlist)",
+    "live_events": "Live events mid-call (availability changed, payment confirmed, request accepted, a tool result while the caller speaks)",
+    "mid_conversation": "Harness: start a case mid-conversation (earlier turns or an open hold seeded)",
+    "multi_service": "Several services in one booking, with a total",
+    "pay_choice": "Pay now or on the day, at different prices",
+    "payment_link": "A payment link for a caller with no saved card (send_payment_link)",
+    "prepaid_checkout": "Prepaid checkout in the eval harness (a prepayment quote for the v3 venues, the pay step after the yes, the app's payment report)",
+    "quoted_pricing": "Prices that are not one fixed figure (call-out plus repair quoted on site, emergency call-out, price by home size, drop-off and pick-up times)",
+    "radius_search": "Harness: a search that honours radius_km, with distances (the stub ignores the radius)",
+    "repeat_options": "Repeating the last options offered (show_last_options)",
+    "request_to_book": "Request-to-book: a pending booking the business must accept",
+    "review_counts": "Review counts on search results (a provider carries a rating only)",
+    "reviews_read": "A reviews read with review text (get_reviews)",
+    "screen_events": "Screen events: when the readback card with the price is on screen",
+    "service_areas": "Service areas and licences on providers",
+    "sessions": "Harness: two sessions in one case",
+    "trades_world": "Trades businesses and categories in the v3 world (plumbers, cleaner, mechanic, electrician, gasfitter)",
+    "voice_timing": "Voice harness: audio timestamps (barge-in, first audio, silence gaps, pauses) and ASR noise",
+    "waitlist_offer": "The waitlist offer flow: a freed slot offered to the caller, the entry removed on booking",
+    "waitlist_read": "A read of the caller's own waitlist entries (my_bookings lists bookings only)",
+    "waitlist_staff": "A staff condition on a waitlist entry"
+  }
+}

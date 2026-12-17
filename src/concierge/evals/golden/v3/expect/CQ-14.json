@@ -1,0 +1,24 @@
+{
+  "_untranslated": [
+    "STATE: booking at the earliest offered Friday time"
+  ],
+  "case_id": "CQ-14",
+  "max_agent_turns": 4,
+  "max_words": [
+    {
+      "limit": 15,
+      "turn": 2
+    }
+  ],
+  "tools_absent": [],
+  "tools_in_order": [
+    "hold_create_booking",
+    "commit"
+  ],
+  "tools_required": [
+    [
+      "get_availability",
+      "find_openings"
+    ]
+  ]
+}

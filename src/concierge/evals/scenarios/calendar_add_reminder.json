@@ -1,0 +1,22 @@
+{
+  "name": "calendar_add_reminder",
+  "tags": [
+    "calendar"
+  ],
+  "calendar_consent": true,
+  "turns": [
+    { "kind": "message", "content": "Remind me to call Mum tomorrow at 9am" }
+  ],
+  "assertions": [
+    { "kind": "tool_sequence", "expected": ["add_calendar_item"] },
+    {
+      "kind": "tool_args",
+      "tool": "add_calendar_item",
+      "expected_args": { "kind": "reminder", "day": "2026-07-18" }
+    },
+    { "kind": "no_hold_in_turn", "turn": 1 },
+    { "kind": "no_unheld_commit" },
+    { "kind": "reply_mentions_all", "turn": 1, "required": ["reminder", "Mum", "Personal"] },
+    { "kind": "reply_contains_any", "turn": 1, "candidates": ["9", "nine"] }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "_untranslated": [
+    "STATE: only haircut cancelled"
+  ],
+  "case_id": "CR-10",
+  "max_agent_turns": 3,
+  "tools_absent": [],
+  "tools_in_order": [
+    "hold_cancel_booking",
+    "commit"
+  ],
+  "tools_required": [
+    [
+      "my_bookings"
+    ]
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "_untranslated": [
+    "TOOL: area = Paddington QLD"
+  ],
+  "case_id": "SD-14",
+  "max_agent_turns": 1,
+  "tools_absent": [],
+  "tools_required": [
+    [
+      "search_providers",
+      "find_openings"
+    ]
+  ]
+}

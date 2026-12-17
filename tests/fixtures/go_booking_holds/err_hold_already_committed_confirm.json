@@ -1,0 +1,15 @@
+{
+  "body": "{\"error\":\"this hold was already confirmed\",\"code\":\"hold_already_committed\"}\n",
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "request": {
+    "body": "",
+    "headers": {
+      "Idempotency-Key": "8b2d4e6f-1a3c-4b5d-9e7f-0a2c4e6b8d10"
+    },
+    "method": "POST",
+    "path": "/me/booking-holds/02c6da94-9d29-48d3-8462-e302193043eb/confirm"
+  },
+  "status": 409
+}

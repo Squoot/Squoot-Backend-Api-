@@ -1,0 +1,1002 @@
+{
+  "$schema": "https://a2ui.org/specification/v1_0/catalog_definition.json",
+  "$id": "https://squoot.com/a2ui/catalogs/squoot.concierge.v1.json",
+  "protocolVersion": "1.0",
+  "catalogId": "squoot.concierge.v1",
+  "title": "Squoot concierge catalog v1",
+  "description": "The cards the Squoot concierge can show in the iOS app's chat thread: four Squoot cards (VenueList, SlotPicker, ConfirmBooking, BookingSummary) and eight building blocks drawn from the app's Theme. Contract for _spec/features/concierge-agent-ui FR-020 to FR-028 (squoot_ios).",
+  "instructions": "## Squoot concierge catalog\n\n1. This is the only catalog the app draws. Name it as `catalogId` `squoot.concierge.v1` on every `createSurface`. The A2UI Basic Catalog, inline catalogs and agent-defined functions are refused.\n\n2. No style values. No component takes a colour, font, size, spacing or corner value; every look comes from the app's Theme. Where a component offers a `variant`, pick one from its fixed list. A property not listed for a component is refused, and so is the whole message.\n\n3. Use a Squoot card for venues, slots, the booking to confirm, the booking made, and the proactive cards (ReminderCard, RescheduleProposal, CaptionText, QuotedMessage, QuickReplies with QuickReply, LeaveInBadge, RouteMap). Use the building blocks (Text, Row, Column, Card, Button, Image, Divider, List) only for anything else.\n\n4. ConfirmBooking carries only `holdId` and `holdAction`. The app reads the hold from the backend and draws the venue, service, time and price from it, never from text you send. Its Book tap is the only thing that sends the action `confirm`, with context `{hold_id, confirmed: true}`. A Button whose action is named `confirm` sends an ordinary action, not a booking confirmation.\n\n5. BookingSummary carries only `holdId`; the app reads the booking from the backend.\n\n6. SlotPicker: picking a slot is local and sends nothing. Hold sends `holdAction` with `slotId` (the picked slot's `id`) added to its context. `serviceName`, when given, names the service the slots are for; show it as plain text. `notNowAction` and `stopAction` are optional; each draws its button only when given.\n\n7. VenueList: \"Show details\" expands locally and a row tap opens the venue's profile in the app; neither sends an action.\n\n8. Image loads `https` URLs only. Anything else shows the app's placeholder.\n\n9. The two functions are `openVenue(businessId)`, which opens a venue profile in the app, and `openDirections(latitude, longitude, name)`, which opens Apple Maps with driving directions. Use them as a Button's `functionCall` action. Neither sends anything to you. No other function or navigation exists.\n\n10. Set `@accessibility.label` (and `description`) when the visible text alone does not say what an element is or does.\n\n11. ReminderCard carries only `bookingId` and an optional `policyNote`; the app reads the booking from the backend. RescheduleProposal's three answers each send their own action; bind `settled` to the data model and set it true once answered.\n\n12. RouteMap carries only the venue's coordinates, its name, the booking's start, an optional note and `runningLateAction`. The route, distance and travel time are worked out on the device. \"I am running late\" sends `runningLateAction` with `startAt` added to its context.\n\n13. LeaveInBadge carries `leaveAt` (when to leave), not a number of minutes; the app counts the minutes.\n\n14. ApprovalRequest is the approval of a held booking. The app raises it on arrival with no tap and the concierge names the same `holdId` in every word about it. It carries no card number, PIN, token or biometric field; the app never sends one back. A caller who does not approve makes the app send the action `approval_report` on the request's surface with context `{hold_id, outcome: \"not_approved\", reason?}`; `reason` is one of `cancelled`, `failed`, `unknown`. For a booking paid in the app, `payment_report` stays the app's word that the payment ended.",
+  "components": {
+    "VenueList": {
+      "type": "object",
+      "description": "A card of venue rows (FR-021): each row shows the venue's logo, name, a meta line (start time, duration, distance, rating), a price and a reason pill. Every field but `name` is optional; a row draws only what it is given. \"Show details\" expands the card locally. A row with a `businessId` opens that venue's profile in the app when tapped. Neither sends an action.",
+      "properties": {
+        "component": {
+          "const": "VenueList"
+        },
+        "venues": {
+          "description": "The venues, in the order to show them. A literal array, or a binding to an array of the same shape in the data model.",
+          "oneOf": [
+            {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 20,
+              "items": {
+                "$ref": "#/$defs/Venue"
+              }
+            },
+            {
+              "$ref": "common_types.json#/$defs/DataBinding"
+            }
+          ]
+        }
+      },
+      "required": [
+        "component",
+        "venues"
+      ]
+    },
+    "SlotPicker": {
+      "type": "object",
+      "description": "A card of slots with one professional at one venue (FR-022): the professional's photo, name and rating, the venue, and the slots, each with its time (shown in the venue's time zone), a one-line note and an optional \"Best\" pill. Picking a slot is local and sends nothing. Hold sends `holdAction` with `slotId` (the picked slot's `id`) added to its context; that context also names the service and the venue the slots were read for, when known. Optional `notNowAction` and `stopAction` draw \"Not now\" and \"Stop these\" beside Hold (a proactive suggestion); each sends its own action.",
+      "properties": {
+        "component": {
+          "const": "SlotPicker"
+        },
+        "professional": {
+          "$ref": "#/$defs/Professional"
+        },
+        "venueName": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The venue the slots are at."
+        },
+        "serviceName": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The service the slots were read for, shown as plain text. Optional: without it the card names no service."
+        },
+        "timeZone": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The venue's IANA time zone, e.g. `Europe/London`. Every slot is shown in it."
+        },
+        "slots": {
+          "description": "The slots, in the order to show them. A literal array, or a binding to an array of the same shape in the data model.",
+          "oneOf": [
+            {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 20,
+              "items": {
+                "$ref": "#/$defs/Slot"
+              }
+            },
+            {
+              "$ref": "common_types.json#/$defs/DataBinding"
+            }
+          ]
+        },
+        "selectedSlotId": {
+          "type": "string",
+          "description": "The slot picked when the card arrives. Without it, the slot marked `best`, else the first."
+        },
+        "holdAction": {
+          "$ref": "common_types.json#/$defs/Action",
+          "description": "Sent by Hold. Must be an `event` action; the app adds `slotId` to its context."
+        },
+        "notNowAction": {
+          "$ref": "common_types.json#/$defs/Action",
+          "description": "Sent by \"Not now\". Without it the button is not drawn."
+        },
+        "stopAction": {
+          "$ref": "common_types.json#/$defs/Action",
+          "description": "Sent by \"Stop these\" (no more suggestions like this). Without it the button is not drawn."
+        }
+      },
+      "required": [
+        "component",
+        "professional",
+        "venueName",
+        "timeZone",
+        "slots",
+        "holdAction"
+      ]
+    },
+    "ConfirmBooking": {
+      "type": "object",
+      "description": "The booking to confirm (FR-023, the confirm gate D1.8). Carries only the hold. The app loads `GET /me/booking-holds/{holdId}` and the venue, and draws the card once they have loaded, with the backend's venue, service, time and price. Book sends the action `confirm` with context `{hold_id, confirmed: true}`; this card's Book is the only thing that sends `confirm`. The card reads booked or not booked from the hold's own status.",
+      "properties": {
+        "component": {
+          "const": "ConfirmBooking"
+        },
+        "holdId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The armed hold's id."
+        },
+        "holdAction": {
+          "type": "string",
+          "enum": [
+            "create",
+            "reschedule",
+            "cancel",
+            "join_waitlist"
+          ],
+          "description": "What confirming the hold does. The app draws a card for `create` only."
+        }
+      },
+      "required": [
+        "component",
+        "holdId",
+        "holdAction"
+      ]
+    },
+    "BookingSummary": {
+      "type": "object",
+      "description": "The booking the concierge made (FR-024). Carries only the hold; the app loads it from the backend and draws the venue, date and time, service, professional and payment from it.",
+      "properties": {
+        "component": {
+          "const": "BookingSummary"
+        },
+        "holdId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The hold the booking was made from."
+        }
+      },
+      "required": [
+        "component",
+        "holdId"
+      ]
+    },
+    "Text": {
+      "type": "object",
+      "description": "Plain text in one of the Theme's text styles.",
+      "properties": {
+        "component": {
+          "const": "Text"
+        },
+        "text": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "The text. Plain text only: no Markdown, HTML or links."
+        },
+        "variant": {
+          "type": "string",
+          "enum": [
+            "title",
+            "body",
+            "caption"
+          ],
+          "default": "body",
+          "description": "The Theme text style: `title` for a card heading, `body` for content, `caption` for secondary detail."
+        }
+      },
+      "required": [
+        "component",
+        "text"
+      ]
+    },
+    "Row": {
+      "type": "object",
+      "description": "Lays its children out side by side, with the Theme's spacing.",
+      "properties": {
+        "component": {
+          "const": "Row"
+        },
+        "children": {
+          "$ref": "common_types.json#/$defs/ChildList"
+        },
+        "align": {
+          "type": "string",
+          "enum": [
+            "start",
+            "center",
+            "end"
+          ],
+          "default": "center",
+          "description": "Vertical alignment of the children."
+        }
+      },
+      "required": [
+        "component",
+        "children"
+      ]
+    },
+    "Column": {
+      "type": "object",
+      "description": "Stacks its children top to bottom, with the Theme's spacing.",
+      "properties": {
+        "component": {
+          "const": "Column"
+        },
+        "children": {
+          "$ref": "common_types.json#/$defs/ChildList"
+        },
+        "align": {
+          "type": "string",
+          "enum": [
+            "start",
+            "center",
+            "end"
+          ],
+          "default": "start",
+          "description": "Horizontal alignment of the children."
+        }
+      },
+      "required": [
+        "component",
+        "children"
+      ]
+    },
+    "Card": {
+      "type": "object",
+      "description": "A Theme card around one child. Wrap several elements in a Column or Row first.",
+      "properties": {
+        "component": {
+          "const": "Card"
+        },
+        "child": {
+          "$ref": "common_types.json#/$defs/Child"
+        }
+      },
+      "required": [
+        "component",
+        "child"
+      ]
+    },
+    "Button": {
+      "type": "object",
+      "description": "A Theme button around one child (usually a Text). It must have an action: an `event` sent to the agent, or a `functionCall` of `openVenue`.",
+      "properties": {
+        "component": {
+          "const": "Button"
+        },
+        "child": {
+          "$ref": "common_types.json#/$defs/Child"
+        },
+        "variant": {
+          "type": "string",
+          "enum": [
+            "primary",
+            "secondary",
+            "borderless"
+          ],
+          "default": "secondary",
+          "description": "`primary` for the card's main action, `secondary` for others, `borderless` for a link-like action."
+        },
+        "action": {
+          "$ref": "common_types.json#/$defs/Action"
+        }
+      },
+      "required": [
+        "component",
+        "child",
+        "action"
+      ]
+    },
+    "Image": {
+      "type": "object",
+      "description": "An image from an `https` URL, in one of the Theme's image shapes. Any other URL, or a failed load, shows the Theme placeholder.",
+      "properties": {
+        "component": {
+          "const": "Image"
+        },
+        "url": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "An `https` URL."
+        },
+        "variant": {
+          "type": "string",
+          "enum": [
+            "avatar",
+            "thumbnail",
+            "banner"
+          ],
+          "default": "thumbnail",
+          "description": "`avatar` is a small circle, `thumbnail` a small rounded square, `banner` the card's width."
+        }
+      },
+      "required": [
+        "component",
+        "url"
+      ]
+    },
+    "Divider": {
+      "type": "object",
+      "description": "A Theme hairline between elements.",
+      "properties": {
+        "component": {
+          "const": "Divider"
+        }
+      },
+      "required": [
+        "component"
+      ]
+    },
+    "List": {
+      "type": "object",
+      "description": "Repeats one template component over an array in the data model (`children: {componentId, path}`), or lists fixed children.",
+      "properties": {
+        "component": {
+          "const": "List"
+        },
+        "children": {
+          "$ref": "common_types.json#/$defs/ChildList"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "vertical",
+            "horizontal"
+          ],
+          "default": "vertical"
+        }
+      },
+      "required": [
+        "component",
+        "children"
+      ]
+    },
+    "ReminderCard": {
+      "type": "object",
+      "description": "A reminder about one of the user's bookings (FR-060), drawn as the booking summary card: the app loads the booking itself (venue, date and time, service, professional, payment), never the agent's words (INV-002). An optional policy note goes under it. Display only.",
+      "properties": {
+        "component": {
+          "const": "ReminderCard"
+        },
+        "bookingId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The booking the reminder is about, as the backend names it."
+        },
+        "policyNote": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "One line under the card, e.g. \"Free to change until 21:00 today. After that the salon charges half\"."
+        }
+      },
+      "required": [
+        "component",
+        "bookingId"
+      ]
+    },
+    "RescheduleProposal": {
+      "type": "object",
+      "description": "The venue's new time for a booking (FR-061): the venue, the old time struck through (WAS), the new time (NOW), an optional note and three answers. Each answer sends its own action. When `settled` is true the answers go and the card stays as a record.",
+      "properties": {
+        "component": {
+          "const": "RescheduleProposal"
+        },
+        "bookingId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The booking being moved, as the backend names it."
+        },
+        "venueName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "timeZone": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The venue's IANA time zone; both times are shown in it."
+        },
+        "was": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The booking's current start."
+        },
+        "now": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The proposed start."
+        },
+        "note": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Optional words under the times, e.g. why the venue moved it."
+        },
+        "acceptAction": {
+          "$ref": "common_types.json#/$defs/Action",
+          "description": "Sent by \"Take <new time>\"."
+        },
+        "otherTimesAction": {
+          "$ref": "common_types.json#/$defs/Action",
+          "description": "Sent by \"Other times\"."
+        },
+        "cancelAction": {
+          "$ref": "common_types.json#/$defs/Action",
+          "description": "Sent by \"Cancel, refund\"."
+        },
+        "settled": {
+          "$ref": "common_types.json#/$defs/DynamicBoolean",
+          "description": "True once answered: the answers go. Usually bound to the data model."
+        }
+      },
+      "required": [
+        "component",
+        "bookingId",
+        "venueName",
+        "timeZone",
+        "was",
+        "now",
+        "acceptAction",
+        "otherTimesAction",
+        "cancelAction"
+      ]
+    },
+    "CaptionText": {
+      "type": "object",
+      "description": "A short green label at the top of the concierge's message (FR-062): \"Reminder\", \"Why I am telling you\", \"Leave-In last reminder\".",
+      "properties": {
+        "component": {
+          "const": "CaptionText"
+        },
+        "text": {
+          "$ref": "common_types.json#/$defs/DynamicString"
+        }
+      },
+      "required": [
+        "component",
+        "text"
+      ]
+    },
+    "QuotedMessage": {
+      "type": "object",
+      "description": "Someone else's message the concierge passes on (FR-063): the sender in bold over their words, behind a red bar, above the concierge's own words.",
+      "properties": {
+        "component": {
+          "const": "QuotedMessage"
+        },
+        "sender": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Who wrote it, e.g. the venue's name."
+        },
+        "text": {
+          "$ref": "common_types.json#/$defs/DynamicString"
+        }
+      },
+      "required": [
+        "component",
+        "sender",
+        "text"
+      ]
+    },
+    "QuickReplies": {
+      "type": "object",
+      "description": "Two or three one-tap answers in a bar over the composer (FR-064). Its children are QuickReply components. Only the newest message's QuickReplies show; after a tap the bar goes.",
+      "properties": {
+        "component": {
+          "const": "QuickReplies"
+        },
+        "children": {
+          "$ref": "common_types.json#/$defs/ChildList",
+          "description": "Ids of QuickReply components, 2 to 3."
+        }
+      },
+      "required": [
+        "component",
+        "children"
+      ]
+    },
+    "QuickReply": {
+      "type": "object",
+      "description": "One answer in a QuickReplies bar (FR-064): a label with an optional glyph. A tap sends its action and adds the label (and glyph) as the user's message.",
+      "properties": {
+        "component": {
+          "const": "QuickReply"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "glyph": {
+          "type": "string",
+          "enum": [
+            "check",
+            "calendar",
+            "mapPin"
+          ],
+          "description": "A glyph from the fixed set. Without it, the label alone."
+        },
+        "action": {
+          "$ref": "common_types.json#/$defs/Action"
+        }
+      },
+      "required": [
+        "component",
+        "label",
+        "action"
+      ]
+    },
+    "LeaveInBadge": {
+      "type": "object",
+      "description": "When to leave (FR-065): the whole minutes from now to `leaveAt` (never below 0, kept current on screen), a grey arrow and the venue's logo, on the brand fill.",
+      "properties": {
+        "component": {
+          "const": "LeaveInBadge"
+        },
+        "leaveAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the user should leave."
+        },
+        "logoUrl": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://",
+          "description": "The venue's logo, `https` only."
+        }
+      },
+      "required": [
+        "component",
+        "leaveAt"
+      ]
+    },
+    "RouteMap": {
+      "type": "object",
+      "description": "A map to the venue (FR-066 – FR-071): its pin, and with location permission the user's position, the driving route and its travel time, all worked out on the device. Nothing else comes from the agent: no route, distance or travel time. \"Start directions\" opens Apple Maps on the device (the `openDirections` behaviour, sends nothing). \"I am running late\" sends `runningLateAction` with `startAt` added to its context.",
+      "properties": {
+        "component": {
+          "const": "RouteMap"
+        },
+        "latitude": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "longitude": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "venueName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "startAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The booking's start."
+        },
+        "note": {
+          "$ref": "common_types.json#/$defs/DynamicString",
+          "description": "Grey words under the buttons."
+        },
+        "runningLateAction": {
+          "$ref": "common_types.json#/$defs/Action",
+          "description": "Sent by \"I am running late\". Must be an `event` action; the app adds `startAt` to its context."
+        }
+      },
+      "required": [
+        "component",
+        "latitude",
+        "longitude",
+        "venueName",
+        "startAt",
+        "runningLateAction"
+      ]
+    },
+    "ApprovalRequest": {
+      "type": "object",
+      "description": "The approval the app raises for a held booking (voice-gateway-relay-only FR-033, FR-035, FR-036). The app raises the approval (Face ID, or the PIN) the moment this arrives, with no tap, and draws the booking from these fields: the concierge has already read the hold back to the caller. It carries no card number, PIN, token or biometric field. When the caller does not approve, the app sends the action `approval_report` on this surface with context `{hold_id, outcome: \"not_approved\", reason?}`. When `payment` is `due` the card also brings the payment card, and the app books and pays through its own checkout and then sends `payment_report`. A repeated request has the same surface id and replaces this one.",
+      "properties": {
+        "component": {
+          "const": "ApprovalRequest"
+        },
+        "holdId": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The held booking to approve. Every report names it."
+        },
+        "holdAction": {
+          "type": "string",
+          "enum": [
+            "create",
+            "reschedule",
+            "cancel",
+            "join_waitlist"
+          ],
+          "description": "What approving the hold does."
+        },
+        "service": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The service being approved, as the hold carried it."
+        },
+        "venueName": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The venue the hold names, as the backend resolved it."
+        },
+        "startAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the booking starts (RFC 3339 with offset)."
+        },
+        "timeZone": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The IANA time zone that governs `startAt`; the time is shown in it."
+        },
+        "payment": {
+          "type": "string",
+          "enum": [
+            "due",
+            "none",
+            "unknown"
+          ],
+          "description": "`due`: money is paid now, in the app, and `paymentCard` is present. `none`: nothing is due and `amountDue` is zero. `unknown`: the quote could not be read; this is never read as nothing due, and `amountDue` is absent."
+        },
+        "amountDue": {
+          "$ref": "#/$defs/Money",
+          "description": "What is due now, the backend's own figure. Zero when `payment` is `none`. Absent when it is not known."
+        },
+        "paymentCard": {
+          "type": "object",
+          "description": "Present only when `payment` is `due`: the payment card the approval brings into the chat. The app shows the amount due and the payment method it has selected, lets the caller change the method and approve again, and never sends a card detail to the agent.",
+          "properties": {
+            "amountDue": {
+              "$ref": "#/$defs/Money",
+              "description": "The amount to pay now. Absent when the backend's quote gave none."
+            },
+            "method": {
+              "type": "string",
+              "enum": [
+                "app_chooses"
+              ],
+              "description": "The method the agent knows of. `app_chooses` is the only value the agent sends: the app shows the method it has selected."
+            }
+          },
+          "required": [
+            "method"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "component",
+        "holdId",
+        "holdAction",
+        "payment"
+      ]
+    }
+  },
+  "functions": {
+    "openVenue": {
+      "type": "object",
+      "description": "Opens the venue's profile in the app (FR-028). Needs a user tap. Returns nothing.",
+      "returnType": "void",
+      "allowedCallers": "rendererOnly",
+      "requiresUserActivation": true,
+      "properties": {
+        "@call": {
+          "const": "openVenue"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "businessId": {
+              "description": "The venue's business id (a UUID).",
+              "oneOf": [
+                {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                {
+                  "$ref": "common_types.json#/$defs/DataBinding"
+                }
+              ]
+            }
+          },
+          "required": [
+            "businessId"
+          ],
+          "unevaluatedProperties": false
+        }
+      },
+      "required": [
+        "@call",
+        "args"
+      ]
+    },
+    "openDirections": {
+      "type": "object",
+      "description": "Opens Apple Maps with driving directions to a place (FR-071). Needs a user tap. Sends nothing to the agent. Returns nothing.",
+      "returnType": "void",
+      "allowedCallers": "rendererOnly",
+      "requiresUserActivation": true,
+      "properties": {
+        "@call": {
+          "const": "openDirections"
+        },
+        "args": {
+          "type": "object",
+          "properties": {
+            "latitude": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": -90,
+                  "maximum": 90
+                },
+                {
+                  "$ref": "common_types.json#/$defs/DataBinding"
+                }
+              ]
+            },
+            "longitude": {
+              "oneOf": [
+                {
+                  "type": "number",
+                  "minimum": -180,
+                  "maximum": 180
+                },
+                {
+                  "$ref": "common_types.json#/$defs/DataBinding"
+                }
+              ]
+            },
+            "name": {
+              "oneOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "$ref": "common_types.json#/$defs/DataBinding"
+                }
+              ]
+            }
+          },
+          "required": [
+            "latitude",
+            "longitude",
+            "name"
+          ],
+          "unevaluatedProperties": false
+        }
+      },
+      "required": [
+        "@call",
+        "args"
+      ]
+    }
+  },
+  "$defs": {
+    "anyComponent": {
+      "oneOf": [
+        {
+          "$ref": "#/components/VenueList"
+        },
+        {
+          "$ref": "#/components/SlotPicker"
+        },
+        {
+          "$ref": "#/components/ConfirmBooking"
+        },
+        {
+          "$ref": "#/components/BookingSummary"
+        },
+        {
+          "$ref": "#/components/Text"
+        },
+        {
+          "$ref": "#/components/Row"
+        },
+        {
+          "$ref": "#/components/Column"
+        },
+        {
+          "$ref": "#/components/Card"
+        },
+        {
+          "$ref": "#/components/Button"
+        },
+        {
+          "$ref": "#/components/Image"
+        },
+        {
+          "$ref": "#/components/Divider"
+        },
+        {
+          "$ref": "#/components/List"
+        },
+        {
+          "$ref": "#/components/ReminderCard"
+        },
+        {
+          "$ref": "#/components/RescheduleProposal"
+        },
+        {
+          "$ref": "#/components/CaptionText"
+        },
+        {
+          "$ref": "#/components/QuotedMessage"
+        },
+        {
+          "$ref": "#/components/QuickReplies"
+        },
+        {
+          "$ref": "#/components/QuickReply"
+        },
+        {
+          "$ref": "#/components/LeaveInBadge"
+        },
+        {
+          "$ref": "#/components/RouteMap"
+        },
+        {
+          "$ref": "#/components/ApprovalRequest"
+        }
+      ],
+      "discriminator": {
+        "propertyName": "component"
+      }
+    },
+    "anyFunction": {
+      "oneOf": [
+        {
+          "$ref": "#/functions/openVenue"
+        },
+        {
+          "$ref": "#/functions/openDirections"
+        }
+      ]
+    },
+    "Venue": {
+      "type": "object",
+      "description": "One venue row.",
+      "properties": {
+        "businessId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The venue's business id. Without it the row is not tappable."
+        },
+        "locationId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "The venue location's id."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "logoUrl": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://",
+          "description": "An `https` logo URL."
+        },
+        "startAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the offered slot starts (RFC 3339 with offset)."
+        },
+        "timeZone": {
+          "type": "string",
+          "description": "The venue's IANA time zone; the start time is shown in it."
+        },
+        "durationMinutes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "distanceKm": {
+          "type": "number",
+          "minimum": 0
+        },
+        "rating": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "price": {
+          "$ref": "#/$defs/Money"
+        },
+        "reason": {
+          "$ref": "#/$defs/Reason"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "Money": {
+      "type": "object",
+      "properties": {
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$",
+          "description": "ISO 4217. Without it the bare amount is shown."
+        }
+      },
+      "required": [
+        "amount"
+      ],
+      "additionalProperties": false
+    },
+    "Reason": {
+      "type": "object",
+      "description": "Why this option fits, and how it reads.",
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tone": {
+          "type": "string",
+          "enum": [
+            "positive",
+            "caution",
+            "negative"
+          ]
+        }
+      },
+      "required": [
+        "text",
+        "tone"
+      ],
+      "additionalProperties": false
+    },
+    "Professional": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "photoUrl": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://",
+          "description": "An `https` photo URL."
+        },
+        "rating": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "Slot": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Sent back as `slotId` when this slot is held."
+        },
+        "startAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "RFC 3339 with offset."
+        },
+        "note": {
+          "type": "string",
+          "description": "One line on why this slot."
+        },
+        "best": {
+          "type": "boolean",
+          "default": false,
+          "description": "Draws the \"Best\" pill."
+        }
+      },
+      "required": [
+        "id",
+        "startAt",
+        "note"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

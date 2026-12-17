@@ -1,0 +1,11 @@
+{
+  "case_id": "PY-09",
+  "hold_open": true,
+  "max_agent_turns": 1,
+  "tools_absent": [],
+  "tools_required": [
+    [
+      "get_service_pricing"
+    ]
+  ]
+}

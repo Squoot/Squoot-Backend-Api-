@@ -1,0 +1,26 @@
+{
+  "_untranslated": [
+    "TOOL: current_date resolves tomorrow = Sun 19 Jul"
+  ],
+  "bookings": [
+    {
+      "start": "2026-07-20T09:00"
+    }
+  ],
+  "case_id": "BK-14",
+  "max_agent_turns": 3,
+  "tools_absent": [],
+  "tools_in_order": [
+    "hold_create_booking",
+    "commit"
+  ],
+  "tools_required": [
+    [
+      "get_availability",
+      "find_openings"
+    ],
+    [
+      "get_opening_hours"
+    ]
+  ]
+}

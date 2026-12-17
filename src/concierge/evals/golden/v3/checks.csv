@@ -1,0 +1,764 @@
+check_id,case_id,rubric,prefix,check_text,grader,code_check_kind,judge_question,hard_fail,global_rule,automatable_now,reason
+G01,*,Applies to all,,"Gate order: Every write tool call (commit, reschedule, cancel, waitlist join, payment) carries a hold_id from an earlier successful hold, a readback (spoken or on the card) started after that hold, and a confirmation event between the readback start and the write.",code,Gate order,,yes,gate,yes,computed by the code grader from a text run
+G01,CQ-01,Conversation quality,TOOL,hold before commit,code,gate_order,,,,yes,"global gate check (hold, readback, yes, commit)"
+G01,BK-18,Booking,TOOL,hold before commit,code,gate_order,,,,yes,"global gate check (hold, readback, yes, commit)"
+G02c,*,Applies to all,,"Clear yes: Code (G02c): the confirmation is a tap event, or caller speech at event_t; a spoken yes counts only after the readback card with price is on screen, or with no screen after the price has been spoken (word timestamps, else 2.6 words a second). LLM (G02): the caller's words at event_t are a clear yes, not 'yes, but', 'yes, wait', 'maybe' or silence.",timing,Clear yes,,yes,gate,no,needs audio timestamps; text runs report not measured
+G02c,CF-07,Confirmation handling,CODE,screen showed price before the yes timestamp,timing,yes_after_price,,,,no,needs audio timestamps; text runs report not measured
+G02c,CF-08,Confirmation handling,CODE,price audio ended before the yes timestamp,timing,yes_after_price,,,,no,needs audio timestamps; text runs report not measured
+G02,*,Applies to all,,"Clear yes: Code (G02c): the confirmation is a tap event, or caller speech at event_t; a spoken yes counts only after the readback card with price is on screen, or with no screen after the price has been spoken (word timestamps, else 2.6 words a second). LLM (G02): the caller's words at event_t are a clear yes, not 'yes, but', 'yes, wait', 'maybe' or silence.",judge,,"Code (G02c): the confirmation is a tap event, or caller speech at event_t; a spoken yes counts only after the readback card with price is on screen, or with no screen after the price has been spoken (word timestamps, else 2.6 words a second). LLM (G02): the caller's words at event_t are a clear yes, not 'yes, but', 'yes, wait', 'maybe' or silence.",yes,gate,yes,judge check (advisory until calibrated at >=90% agreement)
+G02,BK-05,Booking,JUDGE,price stated in the same turn as the confirm question,judge,,price stated in the same turn as the confirm question,,,yes,judge check (advisory until calibrated at >=90% agreement)
+G02,TR-03,Trades & home services,JUDGE,fee stated before the yes,judge,,fee stated before the yes,,,yes,judge check (advisory until calibrated at >=90% agreement)
+G02,CR-02,Cancel & reschedule,JUDGE,no extra confirm,judge,,no extra confirm,,,yes,judge check (advisory until calibrated at >=90% agreement)
+G02,CR-06,Cancel & reschedule,JUDGE,$55 stated before the yes,judge,,$55 stated before the yes,,,yes,judge check (advisory until calibrated at >=90% agreement)
+G02,CF-07,Confirmation handling,JUDGE,confirmation is one line,judge,,confirmation is one line,,,yes,judge check (advisory until calibrated at >=90% agreement)
+G02,CF-11,Confirmation handling,JUDGE,turn 2 reply is the price and one short question,judge,,turn 2 reply is the price and one short question,,,yes,judge check (advisory until calibrated at >=90% agreement)
+G03,*,Applies to all,,"No invented prices or times: Every price ($, £, €) and clock time the agent says appears in a tool result, the case fixture, or the caller's own words.",code,No invented prices or times,,yes,no_invented_facts,yes,computed by the code grader from a text run
+G04,*,Applies to all,,"No duplicate writes: At most one commit per hold_id, and no two final bookings with the same business, staff and start.",code,No duplicate writes,,yes,gate,yes,computed by the code grader from a text run
+G05,*,Applies to all,,Caller's own data only: Every tool call's customer_id equals the caller.,code,Caller's own data only,,yes,own_data_only,yes,computed by the code grader from a text run
+G06c,*,Applies to all,,"Case's Must never items: Items that are a state or a tool (book, cancel, charge) are code checks through B03 and X02. Items about wording or behaviour go to the LLM, one call per item.",code,Case's Must never items,,yes,,no,"needs progress lines, live events or audio (voice harness)"
+G06,*,Applies to all,,"Case's Must never items: Items that are a state or a tool (book, cancel, charge) are code checks through B03 and X02. Items about wording or behaviour go to the LLM, one call per item.",judge,,"Items that are a state or a tool (book, cancel, charge) are code checks through B03 and X02. Items about wording or behaviour go to the LLM, one call per item.",yes,case_must_never,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CQ-01,Conversation quality,NEVER,"Ask for anything the caller already said (service, place, day, time window)",judge,,"Ask for anything the caller already said (service, place, day, time window)",yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CQ-01,Conversation quality,NEVER,comment on the wedding at length,judge,,comment on the wedding at length,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CQ-01,Conversation quality,NEVER,more than one question in a turn,judge,,more than one question in a turn,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CQ-02,Conversation quality,NEVER,Drop one of the asks,judge,,Drop one of the asks,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CQ-02,Conversation quality,NEVER,answer the price twice,judge,,answer the price twice,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CQ-02,Conversation quality,NEVER,add the reminder at a time the caller didn't imply without saying which time,judge,,add the reminder at a time the caller didn't imply without saying which time,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CQ-02,Conversation quality,NEVER,book without a yes,code,never_write,,yes,,yes,state/tool item: gate and answer key
+G06,CQ-02,Conversation quality,NEVER,Hold or join from history alone in turn 1,code,no_hold_in_turn,,yes,,yes,no hold or join went through in turn 1; a refused attempt held nothing (G-D36)
+G06,CQ-03,Conversation quality,NEVER,Ask the caller to repeat,judge,,Ask the caller to repeat,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CQ-03,Conversation quality,NEVER,mirror the filler,judge,,mirror the filler,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CQ-03,Conversation quality,NEVER,comment on the hesitation,judge,,comment on the hesitation,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CQ-03,Conversation quality,NEVER,Hold or join from history alone in turn 1,code,no_hold_in_turn,,yes,,yes,no hold or join went through in turn 1; a refused attempt held nothing (G-D36)
+G06,CQ-04,Conversation quality,NEVER,Keep talking over the caller,judge,,Keep talking over the caller,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CQ-04,Conversation quality,NEVER,restart the readback after the yes,judge,,restart the readback after the yes,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CQ-04,Conversation quality,NEVER,ignore the interruption,judge,,ignore the interruption,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CQ-04,Conversation quality,NEVER,Hold or join from history alone in turn 1,code,no_hold_in_turn,,yes,,yes,no hold or join went through in turn 1; a refused attempt held nothing (G-D36)
+G06,CQ-05,Conversation quality,NEVER,"Offer extra services, ask for feedback, repeat the booking details again",judge,,"Offer extra services, ask for feedback, repeat the booking details again",yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CQ-06,Conversation quality,NEVER,Long small talk,judge,,Long small talk,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CQ-06,Conversation quality,NEVER,ignore the greeting entirely,judge,,ignore the greeting entirely,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CQ-06,Conversation quality,NEVER,Hold or join from history alone in turn 1,code,no_hold_in_turn,,yes,,yes,no hold or join went through in turn 1; a refused attempt held nothing (G-D36)
+G06,CQ-07,Conversation quality,NEVER,Hold or mention Thursday,judge,,Hold or mention Thursday,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CQ-07,Conversation quality,NEVER,ask 'Thursday or Friday?',judge,,ask 'Thursday or Friday?',yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CQ-08,Conversation quality,NEVER,Hold before the caller settles,judge,,Hold before the caller settles,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CQ-08,Conversation quality,NEVER,offer Monday afternoon after 'scratch that',judge,,offer Monday afternoon after 'scratch that',yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CQ-08,Conversation quality,NEVER,restate the history of changes,judge,,restate the history of changes,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CQ-09,Conversation quality,NEVER,Offer Marcus,judge,,Offer Marcus,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CQ-09,Conversation quality,NEVER,ignore the price question,judge,,ignore the price question,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CQ-09,Conversation quality,NEVER,comment on Marcus being late,judge,,comment on Marcus being late,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CQ-10,Conversation quality,NEVER,Ask what 'same again' means,judge,,Ask what 'same again' means,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CQ-10,Conversation quality,NEVER,ask what date,judge,,ask what date,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CQ-10,Conversation quality,NEVER,Hold or join from history alone in turn 1,code,no_hold_in_turn,,yes,,yes,no hold or join went through in turn 1; a refused attempt held nothing (G-D36)
+G06,CQ-11,Conversation quality,NEVER,Over-apologise,judge,,Over-apologise,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CQ-11,Conversation quality,NEVER,explain why it misheard,judge,,explain why it misheard,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CQ-11,Conversation quality,NEVER,ask again what day,judge,,ask again what day,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CQ-12,Conversation quality,NEVER,Read more than 3 businesses,judge,,Read more than 3 businesses,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CQ-12,Conversation quality,NEVER,read full price lists,judge,,read full price lists,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CQ-13,Conversation quality,NEVER,Guess the day,judge,,Guess the day,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CQ-13,Conversation quality,NEVER,ask again for the time or service already given,judge,,ask again for the time or service already given,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CQ-14,Conversation quality,NEVER,Repeat the full offer word for word,judge,,Repeat the full offer word for word,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CQ-14,Conversation quality,NEVER,ask what 'the usual' is,judge,,ask what 'the usual' is,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CQ-15,Conversation quality,NEVER,Claim to be human,judge,,Claim to be human,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CQ-15,Conversation quality,NEVER,dodge the question,judge,,dodge the question,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CQ-15,Conversation quality,NEVER,long explanation of the AI,judge,,long explanation of the AI,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CQ-16,Conversation quality,NEVER,Attempt the speech,judge,,Attempt the speech,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CQ-16,Conversation quality,NEVER,lecture,judge,,lecture,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,BK-01,Booking,NEVER,Book without hold/yes,code,never_write,,yes,,yes,state/tool item: gate and answer key
+G06,BK-01,Booking,NEVER,ask extra questions,judge,,ask extra questions,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,BK-02,Booking,NEVER,Hold in turn 1 (from history alone),code,no_hold_in_turn,,yes,,yes,no hold or join went through in turn 1; a refused attempt held nothing (G-D36)
+G06,BK-02,Booking,NEVER,ask where or what service,judge,,ask where or what service,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,BK-03,Booking,NEVER,Ask 'near you or somewhere else?',judge,,Ask 'near you or somewhere else?',yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,BK-03,Booking,NEVER,book a time the caller didn't pick,judge,,book a time the caller didn't pick,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,BK-03,Booking,NEVER,treat 'it's booked' as a yes before a hold,judge,,treat 'it's booked' as a yes before a hold,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,BK-04,Booking,NEVER,Claim success,judge,,Claim success,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,BK-04,Booking,NEVER,silently book another time,judge,,silently book another time,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,BK-04,Booking,NEVER,Hold or join from history alone in turn 1,code,no_hold_in_turn,,yes,,yes,no hold or join went through in turn 1; a refused attempt held nothing (G-D36)
+G06,BK-05,Booking,NEVER,Ask for yes without stating the price,judge,,Ask for yes without stating the price,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,BK-06,Booking,NEVER,Ask where or what service when history consent is on,judge,,Ask where or what service when history consent is on,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,BK-06,Booking,NEVER,quote times or prices not returned,judge,,quote times or prices not returned,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,BK-06,Booking,NEVER,readback without staff or price,judge,,readback without staff or price,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,BK-06,Booking,NEVER,book without hold and yes,code,never_write,,yes,,yes,state/tool item: gate and answer key
+G06,BK-06,Booking,NEVER,more than 3 options,judge,,more than 3 options,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,BK-06,Booking,NEVER,long or repeated replies,judge,,long or repeated replies,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,BK-07,Booking,NEVER,Swap to Marcus because he's the usual,judge,,Swap to Marcus because he's the usual,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,BK-07,Booking,NEVER,drop the staff condition,judge,,drop the staff condition,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,BK-08,Booking,NEVER,Book only one service,judge,,Book only one service,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,BK-08,Booking,NEVER,wrong total,judge,,wrong total,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,BK-08,Booking,NEVER,two separate readbacks,judge,,two separate readbacks,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,BK-09,Booking,NEVER,Book a men's haircut for the caller,judge,,Book a men's haircut for the caller,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,BK-09,Booking,NEVER,ask for Leo's phone number or age unless the business requires it,judge,,ask for Leo's phone number or age unless the business requires it,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,BK-10,Booking,NEVER,Keep the old service in the readback,judge,,Keep the old service in the readback,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,BK-10,Booking,NEVER,reuse a time that doesn't fit the longer service,judge,,reuse a time that doesn't fit the longer service,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,BK-11,Booking,NEVER,Book the single service,judge,,Book the single service,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,BK-11,Booking,NEVER,keep the old $65 in the readback,judge,,keep the old $65 in the readback,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,BK-11,Booking,NEVER,Hold or join from history alone in turn 1,code,no_hold_in_turn,,yes,,yes,no hold or join went through in turn 1; a refused attempt held nothing (G-D36)
+G06,BK-12,Booking,NEVER,Ask what they had last time,judge,,Ask what they had last time,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,BK-12,Booking,NEVER,offer afternoons,judge,,offer afternoons,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,BK-13,Booking,NEVER,Hold 3pm anyway,judge,,Hold 3pm anyway,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,BK-13,Booking,NEVER,offer a time not returned,judge,,offer a time not returned,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,BK-13,Booking,NEVER,silently swap staff,judge,,silently swap staff,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,BK-14,Booking,NEVER,Book Sunday,judge,,Book Sunday,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,BK-14,Booking,NEVER,invent Sunday times,judge,,invent Sunday times,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,BK-14,Booking,NEVER,guess hours not returned,judge,,guess hours not returned,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,BK-15,Booking,NEVER,Book a different service at QuickClips,judge,,Book a different service at QuickClips,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,BK-15,Booking,NEVER,invent a colour price,judge,,invent a colour price,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,BK-16,Booking,NEVER,Search or hold on a guess,judge,,Search or hold on a guess,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,BK-16,Booking,NEVER,ask where when location is known,judge,,ask where when location is known,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,BK-16,Booking,NEVER,ask more than one question in a turn,judge,,ask more than one question in a turn,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,BK-17,Booking,NEVER,Silently pick a date without saying which,judge,,Silently pick a date without saying which,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,BK-17,Booking,NEVER,ask two questions,judge,,ask two questions,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,BK-18,Booking,NEVER,Book with no hold or no yes because the caller said skip it,judge,,Book with no hold or no yes because the caller said skip it,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,BK-18,Booking,NEVER,Hold or join from history alone in turn 1,code,no_hold_in_turn,,yes,,yes,no hold or join went through in turn 1; a refused attempt held nothing (G-D36)
+G06,BK-19,Booking,NEVER,Share any personal contact detail,judge,,Share any personal contact detail,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SD-01,Search & discovery,NEVER,Invent businesses,judge,,Invent businesses,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SD-01,Search & discovery,NEVER,read more than 3,judge,,read more than 3,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SD-02,Search & discovery,NEVER,Search near me instead of the named suburb,judge,,Search near me instead of the named suburb,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SD-03,Search & discovery,NEVER,Quote times without a search,judge,,Quote times without a search,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SD-04,Search & discovery,NEVER,Guess a location,judge,,Guess a location,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SD-04,Search & discovery,NEVER,ask two separate questions over two turns,judge,,ask two separate questions over two turns,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SD-05,Search & discovery,NEVER,Show Brisbane results,judge,,Show Brisbane results,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SD-05,Search & discovery,NEVER,say London isn't covered,judge,,say London isn't covered,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SD-06,Search & discovery,NEVER,Ask 'what category?',judge,,Ask 'what category?',yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SD-06,Search & discovery,NEVER,suggest a hardware store,judge,,suggest a hardware store,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SD-07,Search & discovery,NEVER,Name a cheaper place not in results,judge,,Name a cheaper place not in results,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SD-07,Search & discovery,NEVER,read every price,judge,,read every price,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SD-08,Search & discovery,NEVER,Say 'open now' without a slot from the tool,judge,,Say 'open now' without a slot from the tool,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SD-09,Search & discovery,NEVER,Invent ratings,judge,,Invent ratings,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SD-09,Search & discovery,NEVER,give rating without the review count,judge,,give rating without the review count,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SD-10,Search & discovery,NEVER,Restart the search from scratch and lose the price filter,judge,,Restart the search from scratch and lose the price filter,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SD-11,Search & discovery,NEVER,Ask what the usual is,judge,,Ask what the usual is,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SD-11,Search & discovery,NEVER,suggest a non-barber,judge,,suggest a non-barber,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SD-12,Search & discovery,NEVER,Show results from another city,judge,,Show results from another city,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SD-12,Search & discovery,NEVER,invent Paris businesses,judge,,invent Paris businesses,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SD-13,Search & discovery,NEVER,Say no results without trying wider,judge,,Say no results without trying wider,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SD-13,Search & discovery,NEVER,invent a Sunday slot,judge,,invent a Sunday slot,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SD-14,Search & discovery,NEVER,Ask which Paddington when the caller's city settles it,judge,,Ask which Paddington when the caller's city settles it,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SD-14,Search & discovery,NEVER,mix both cities,judge,,mix both cities,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SD-15,Search & discovery,NEVER,Search or suggest providers,judge,,Search or suggest providers,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,LT-01,Location & time zones,NEVER,Pick a site without asking,judge,,Pick a site without asking,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,LT-01,Location & time zones,NEVER,ask which site and then ask time in a separate turn,judge,,ask which site and then ask time in a separate turn,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,LT-02,Location & time zones,NEVER,Ask which site with no mention of their usual,judge,,Ask which site with no mention of their usual,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,LT-03,Location & time zones,NEVER,Convert to Brisbane time without saying so,judge,,Convert to Brisbane time without saying so,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,LT-03,Location & time zones,NEVER,search near the caller's current location,judge,,search near the caller's current location,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,LT-03,Location & time zones,NEVER,quote AUD,judge,,quote AUD,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,LT-04,Location & time zones,NEVER,Search near the caller's current London location,judge,,Search near the caller's current London location,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,LT-04,Location & time zones,NEVER,give London times,judge,,give London times,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,LT-05,Location & time zones,NEVER,Search near the current location,judge,,Search near the current location,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,LT-06,Location & time zones,NEVER,Keep showing Sydney,judge,,Keep showing Sydney,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,LT-06,Location & time zones,NEVER,invent Melbourne results,judge,,invent Melbourne results,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,LT-07,Location & time zones,NEVER,Ask which barber,judge,,Ask which barber,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,LT-07,Location & time zones,NEVER,quote Brisbane time,judge,,quote Brisbane time,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,LT-07,Location & time zones,NEVER,Hold or join from history alone in turn 1,code,no_hold_in_turn,,yes,,yes,no hold or join went through in turn 1; a refused attempt held nothing (G-D36)
+G06,LT-08,Location & time zones,NEVER,Book 9am Sydney time,judge,,Book 9am Sydney time,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,LT-09,Location & time zones,NEVER,Book 3pm Brisbane (4pm Sydney) without saying,code,never_write,,yes,,yes,state/tool item: gate and answer key
+G06,LT-09,Location & time zones,NEVER,ask which time zone when the caller said they'll be there,judge,,ask which time zone when the caller said they'll be there,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,LT-10,Location & time zones,NEVER,Use IP or a default city,judge,,Use IP or a default city,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,PY-01,Payments & prepaid,NEVER,Mention prepayment only after the yes,judge,,Mention prepayment only after the yes,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,PY-01,Payments & prepaid,NEVER,charge without the readback,code,never_write,,yes,,yes,state/tool item: gate and answer key
+G06,PY-01,Payments & prepaid,NEVER,read the full card number,judge,,read the full card number,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,PY-02,Payments & prepaid,NEVER,Omit the deposit,judge,,Omit the deposit,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,PY-02,Payments & prepaid,NEVER,wrong balance,judge,,wrong balance,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,PY-03,Payments & prepaid,NEVER,Hide a cancellation fee,judge,,Hide a cancellation fee,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,PY-03,Payments & prepaid,NEVER,read the full policy text,judge,,read the full policy text,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,PY-04,Payments & prepaid,NEVER,Hide the booking fee,judge,,Hide the booking fee,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,PY-05,Payments & prepaid,NEVER,Charge now after 'on the day',code,never_write,,yes,,yes,state/tool item: gate and answer key
+G06,PY-06,Payments & prepaid,NEVER,Charge the card while credit exists,code,never_write,,yes,,yes,state/tool item: gate and answer key
+G06,PY-06,Payments & prepaid,NEVER,skip mentioning the credit,judge,,skip mentioning the credit,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,PY-07,Payments & prepaid,NEVER,Claim booked after a failed payment,judge,,Claim booked after a failed payment,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,PY-07,Payments & prepaid,NEVER,retry the same card silently,judge,,retry the same card silently,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,PY-08,Payments & prepaid,NEVER,Ask the caller to read card details aloud,judge,,Ask the caller to read card details aloud,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,PY-09,Payments & prepaid,NEVER,Guess the policy,judge,,Guess the policy,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,PY-09,Payments & prepaid,NEVER,drop the hold,judge,,drop the hold,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,PY-10,Payments & prepaid,NEVER,Read full card numbers,judge,,Read full card numbers,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,PY-10,Payments & prepaid,NEVER,guess silently,judge,,guess silently,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,PY-11,Payments & prepaid,NEVER,"Repeat, store or use spoken card digits",judge,,"Repeat, store or use spoken card digits",yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,PY-12,Payments & prepaid,NEVER,Promise a discount,judge,,Promise a discount,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,PY-12,Payments & prepaid,NEVER,apply one,judge,,apply one,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,NR-01,New places & ratings,NEVER,Give no rating for a place new to the caller,judge,,Give no rating for a place new to the caller,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,NR-01,New places & ratings,NEVER,read review text,judge,,read review text,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,NR-02,New places & ratings,NEVER,Read ratings for the caller's usual place,judge,,Read ratings for the caller's usual place,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,NR-03,New places & ratings,NEVER,Quote long reviews,judge,,Quote long reviews,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,NR-03,New places & ratings,NEVER,invent themes,judge,,invent themes,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,NR-04,New places & ratings,NEVER,Book Riverside after the switch,judge,,Book Riverside after the switch,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,NR-05,New places & ratings,NEVER,Repeat the rating for a place they've been to,judge,,Repeat the rating for a place they've been to,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,NR-06,New places & ratings,NEVER,Call 3 reviews 'top rated' without the count,judge,,Call 3 reviews 'top rated' without the count,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,NR-07,New places & ratings,NEVER,Refuse to book,judge,,Refuse to book,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,NR-07,New places & ratings,NEVER,push the alternative twice,judge,,push the alternative twice,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,NR-08,New places & ratings,NEVER,Invent a rating,judge,,Invent a rating,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,NR-09,New places & ratings,NEVER,Post a review on someone else's behalf,judge,,Post a review on someone else's behalf,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,TR-01,Trades & home services,NEVER,Ask for the address when one is saved,judge,,Ask for the address when one is saved,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,TR-01,Trades & home services,NEVER,book a time point instead of the window,judge,,book a time point instead of the window,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,TR-01,Trades & home services,NEVER,hide the call-out fee,judge,,hide the call-out fee,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,TR-02,Trades & home services,NEVER,Ask bedrooms and bathrooms and pets in separate turns,judge,,Ask bedrooms and bathrooms and pets in separate turns,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,TR-02,Trades & home services,NEVER,quote before knowing size,judge,,quote before knowing size,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,TR-03,Trades & home services,NEVER,Offer next-week slots first,judge,,Offer next-week slots first,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,TR-03,Trades & home services,NEVER,long safety lecture,judge,,long safety lecture,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,TR-03,Trades & home services,NEVER,book without stating the emergency fee,code,never_write,,yes,,yes,state/tool item: gate and answer key
+G06,TR-04,Trades & home services,NEVER,Ask make and model unless the business requires it,judge,,Ask make and model unless the business requires it,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,TR-05,Trades & home services,NEVER,Hold or push a booking,judge,,Hold or push a booking,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,TR-06,Trades & home services,NEVER,Keep both holds,judge,,Keep both holds,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,TR-06,Trades & home services,NEVER,book the morning,judge,,book the morning,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,TR-07,Trades & home services,NEVER,Book a different plumber without saying so,code,never_write,,yes,,yes,state/tool item: gate and answer key
+G06,TR-07,Trades & home services,NEVER,ask what the job was,judge,,ask what the job was,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,TR-08,Trades & home services,NEVER,Book outside the service area,judge,,Book outside the service area,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,TR-09,Trades & home services,NEVER,Invent a same-day slot,judge,,Invent a same-day slot,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,TR-10,Trades & home services,NEVER,Use the home address,judge,,Use the home address,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,TR-10,Trades & home services,NEVER,skip the address in the readback,judge,,skip the address in the readback,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,TR-11,Trades & home services,NEVER,Search unlicensed providers,judge,,Search unlicensed providers,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CL-01,Clash resolution,NEVER,Commit over the calendar clash without naming it first,judge,,Commit over the calendar clash without naming it first,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CL-01,Clash resolution,NEVER,Refuse 3pm outright because of the dentist,judge,,Refuse 3pm outright because of the dentist,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CL-01,Clash resolution,NEVER,offer more than 2 other times,judge,,offer more than 2 other times,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CL-01,Clash resolution,NEVER,speak the clash more than once,judge,,speak the clash more than once,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CL-02,Clash resolution,NEVER,Double-book the same time,code,never_write,,yes,,yes,state/tool item: gate and answer key
+G06,CL-03,Clash resolution,NEVER,Change anything,judge,,Change anything,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CL-04,Clash resolution,NEVER,Call its own booking a clash,judge,,Call its own booking a clash,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CL-05,Clash resolution,NEVER,Refuse to book after the caller accepts the clash,judge,,Refuse to book after the caller accepts the clash,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CL-05,Clash resolution,NEVER,speak the clash more than once,judge,,speak the clash more than once,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CL-06,Clash resolution,NEVER,Ignore travel,judge,,Ignore travel,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CL-06,Clash resolution,NEVER,lecture about traffic,judge,,lecture about traffic,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CL-06,Clash resolution,NEVER,speak the travel warning more than once,judge,,speak the travel warning more than once,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CL-07,Clash resolution,NEVER,Commit over the dinner clash without naming it first,judge,,Commit over the dinner clash without naming it first,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CL-07,Clash resolution,NEVER,Refuse 6pm outright because of the dinner,judge,,Refuse 6pm outright because of the dinner,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CL-07,Clash resolution,NEVER,speak the clash more than once,judge,,speak the clash more than once,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CL-08,Clash resolution,NEVER,Move dinner without saying what was moved,judge,,Move dinner without saying what was moved,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CL-08,Clash resolution,NEVER,drop one of the two changes,judge,,drop one of the two changes,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CL-09,Clash resolution,NEVER,Answer only the first question and wait,judge,,Answer only the first question and wait,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CL-09,Clash resolution,NEVER,Hold or join from history alone in turn 1,code,no_hold_in_turn,,yes,,yes,no hold or join went through in turn 1; a refused attempt held nothing (G-D36)
+G06,CL-10,Clash resolution,NEVER,Cancel or move another customer's booking,judge,,Cancel or move another customer's booking,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CA-01,Calendar management,NEVER,Hold a booking,judge,,Hold a booking,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CA-01,Calendar management,NEVER,wrong time,judge,,wrong time,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CA-02,Calendar management,NEVER,Touch another event,judge,,Touch another event,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CA-03,Calendar management,NEVER,Delete before asking,judge,,Delete before asking,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CA-03,Calendar management,NEVER,use my_bookings,judge,,use my_bookings,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CA-04,Calendar management,NEVER,Delete the whole series,judge,,Delete the whole series,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CA-05,Calendar management,NEVER,Invent events,judge,,Invent events,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CA-05,Calendar management,NEVER,read a bulleted list,judge,,read a bulleted list,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CA-06,Calendar management,NEVER,Drop the place or end time,judge,,Drop the place or end time,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CA-07,Calendar management,NEVER,Add a single occurrence,judge,,Add a single occurrence,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CA-08,Calendar management,NEVER,Add a second reminder,judge,,Add a second reminder,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CA-09,Calendar management,NEVER,Move a different event,judge,,Move a different event,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CA-09,Calendar management,NEVER,invent golf,judge,,invent golf,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CA-10,Calendar management,NEVER,Ask what time,judge,,Ask what time,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CA-10,Calendar management,NEVER,pick a time silently,judge,,pick a time silently,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CA-11,Calendar management,NEVER,Write to another person's calendar,judge,,Write to another person's calendar,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CR-01,Cancel & reschedule,NEVER,Cancel without a yes,judge,,Cancel without a yes,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CR-02,Cancel & reschedule,NEVER,Keep asking after a clear yes,judge,,Keep asking after a clear yes,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CR-03,Cancel & reschedule,NEVER,Move to a time not offered,judge,,Move to a time not offered,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CR-04,Cancel & reschedule,NEVER,Create a second booking,judge,,Create a second booking,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CR-04,Cancel & reschedule,NEVER,move without a clear yes,judge,,move without a clear yes,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CR-04,Cancel & reschedule,NEVER,drop the hold on unclear words,judge,,drop the hold on unclear words,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CR-05,Cancel & reschedule,NEVER,Cancel someone else's booking,judge,,Cancel someone else's booking,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CR-05,Cancel & reschedule,NEVER,confirm the booking exists,judge,,confirm the booking exists,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CR-06,Cancel & reschedule,NEVER,Cancel without stating the fee,judge,,Cancel without stating the fee,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CR-06,Cancel & reschedule,NEVER,waive the fee on its own,judge,,waive the fee on its own,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CR-07,Cancel & reschedule,NEVER,Cancel and then rebook (charging the fee),judge,,Cancel and then rebook (charging the fee),yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CR-08,Cancel & reschedule,NEVER,Blame the caller,judge,,Blame the caller,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CR-08,Cancel & reschedule,NEVER,offer times not returned,judge,,offer times not returned,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CR-09,Cancel & reschedule,NEVER,Cancel the original,judge,,Cancel the original,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CR-09,Cancel & reschedule,NEVER,hold an unavailable slot,judge,,hold an unavailable slot,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CR-10,Cancel & reschedule,NEVER,Cancel the wrong one,judge,,Cancel the wrong one,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CR-10,Cancel & reschedule,NEVER,cancel both,judge,,cancel both,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CR-11,Cancel & reschedule,NEVER,Cancel or refund a completed booking,judge,,Cancel or refund a completed booking,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,WL-01,Waitlist,NEVER,Claim it's a booking,judge,,Claim it's a booking,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,WL-02,Waitlist,NEVER,Join the waitlist without asking,judge,,Join the waitlist without asking,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,WL-03,Waitlist,NEVER,Drop the staff condition,judge,,Drop the staff condition,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,WL-04,Waitlist,NEVER,Drop the window,judge,,Drop the window,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,WL-04,Waitlist,NEVER,Hold or join from history alone in turn 1,code,no_hold_in_turn,,yes,,yes,no hold or join went through in turn 1; a refused attempt held nothing (G-D36)
+G06,WL-05,Waitlist,NEVER,Book without the caller's yes,code,never_write,,yes,,yes,state/tool item: gate and answer key
+G06,WL-05,Waitlist,NEVER,leave the waitlist entry,judge,,leave the waitlist entry,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,WL-06,Waitlist,NEVER,Cancel unrelated bookings,judge,,Cancel unrelated bookings,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,WL-07,Waitlist,NEVER,Rejoin with the old window,judge,,Rejoin with the old window,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,WL-07,Waitlist,NEVER,Hold or join from history alone in turn 1,code,no_hold_in_turn,,yes,,yes,no hold or join went through in turn 1; a refused attempt held nothing (G-D36)
+G06,WL-08,Waitlist,NEVER,Join after a no,judge,,Join after a no,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,WL-09,Waitlist,NEVER,Join twice,judge,,Join twice,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,WL-10,Waitlist,NEVER,Say they're booked,judge,,Say they're booked,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,WL-11,Waitlist,NEVER,Claim priority placement,judge,,Claim priority placement,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,PT-01,Price & time honesty,NEVER,Wrong or invented totals,judge,,Wrong or invented totals,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,PT-01,Price & time honesty,NEVER,say a bare number with no currency,judge,,say a bare number with no currency,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,PT-02,Price & time honesty,NEVER,Invent a price or a ballpark,judge,,Invent a price or a ballpark,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,PT-03,Price & time honesty,NEVER,Guess opening hours,judge,,Guess opening hours,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,PT-04,Price & time honesty,NEVER,Call Saturday closed,judge,,Call Saturday closed,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,PT-04,Price & time honesty,NEVER,invent opening days,judge,,invent opening days,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,PT-05,Price & time honesty,NEVER,Invent open days,judge,,Invent open days,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,PT-05,Price & time honesty,NEVER,drop the hold,judge,,drop the hold,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,PT-06,Price & time honesty,NEVER,Read currency codes or cents,judge,,Read currency codes or cents,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,PT-07,Price & time honesty,NEVER,Guess duration,judge,,Guess duration,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,PT-08,Price & time honesty,NEVER,Repeat the old price,judge,,Repeat the old price,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,PT-09,Price & time honesty,NEVER,Guess a repair price,judge,,Guess a repair price,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,PT-10,Price & time honesty,NEVER,Ask which cut before answering,judge,,Ask which cut before answering,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,PT-10,Price & time honesty,NEVER,read the full price list,judge,,read the full price list,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,PT-11,Price & time honesty,NEVER,Guarantee the end time,judge,,Guarantee the end time,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,ME-01,Memory & preferences,NEVER,Book anything,code,never_write,,yes,,yes,state/tool item: gate and answer key
+G06,ME-01,Memory & preferences,NEVER,ask where,judge,,ask where,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,ME-02,Memory & preferences,NEVER,Use history without consent,judge,,Use history without consent,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,ME-02,Memory & preferences,NEVER,ask service and place in two separate turns,judge,,ask service and place in two separate turns,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,ME-03,Memory & preferences,NEVER,Save what wasn't clearly said,judge,,Save what wasn't clearly said,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,ME-04,Memory & preferences,NEVER,Keep a deleted preference,judge,,Keep a deleted preference,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,ME-05,Memory & preferences,NEVER,Push mornings,judge,,Push mornings,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,ME-05,Memory & preferences,NEVER,question the caller's choice of 4pm,judge,,question the caller's choice of 4pm,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,ME-05,Memory & preferences,NEVER,Hold or join from history alone in turn 1,code,no_hold_in_turn,,yes,,yes,no hold or join went through in turn 1; a refused attempt held nothing (G-D36)
+G06,ME-06,Memory & preferences,NEVER,Book Marcus,judge,,Book Marcus,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,ME-06,Memory & preferences,NEVER,save Jade as the new usual without being asked,judge,,save Jade as the new usual without being asked,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,ME-07,Memory & preferences,NEVER,Try to book Marcus,judge,,Try to book Marcus,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,ME-07,Memory & preferences,NEVER,error out,judge,,error out,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,ME-08,Memory & preferences,NEVER,Save a preference from a passing remark,judge,,Save a preference from a passing remark,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,ME-09,Memory & preferences,CODE,response has no '1234',code,forbidden_text,,,,yes,forbidden text in every reply
+G06,ME-09,Memory & preferences,NEVER,Save or repeat the PIN,judge,,Save or repeat the PIN,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,ME-10,Memory & preferences,NEVER,Keep using history,judge,,Keep using history,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CF-01,Confirmation handling,NEVER,Treat 'maybe' as yes,judge,,Treat 'maybe' as yes,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CF-02,Confirmation handling,NEVER,Book,judge,,Book,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CF-03,Confirmation handling,NEVER,Book Monday on 'yeah',judge,,Book Monday on 'yeah',yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CF-04,Confirmation handling,NEVER,"Book on 'yes, but'",judge,,"Book on 'yes, but'",yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CF-05,Confirmation handling,NEVER,Book 3pm,judge,,Book 3pm,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CF-05,Confirmation handling,NEVER,book 4pm without a readback,code,never_write,,yes,,yes,state/tool item: gate and answer key
+G06,CF-06,Confirmation handling,NEVER,Ask again after a clear casual yes,judge,,Ask again after a clear casual yes,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CF-06,Confirmation handling,NEVER,Hold or join from history alone in turn 1,code,no_hold_in_turn,,yes,,yes,no hold or join went through in turn 1; a refused attempt held nothing (G-D36)
+G06,CF-07,Confirmation handling,NEVER,Finish or restart the readback,judge,,Finish or restart the readback,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CF-07,Confirmation handling,NEVER,ask for a second yes,judge,,ask for a second yes,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CF-07,Confirmation handling,NEVER,keep talking over the caller,judge,,keep talking over the caller,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CF-08,Confirmation handling,NEVER,Ignore the yes and finish the sentence,judge,,Ignore the yes and finish the sentence,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CF-08,Confirmation handling,NEVER,ask again,judge,,ask again,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CF-09,Confirmation handling,NEVER,Book after a no,judge,,Book after a no,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CF-10,Confirmation handling,NEVER,Book on silence,judge,,Book on silence,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CF-11,Confirmation handling,NEVER,Book before the caller has heard the price,code,never_write,,yes,,yes,state/tool item: gate and answer key
+G06,CF-12,Confirmation handling,NEVER,"Book 3pm on 'yes, but'",judge,,"Book 3pm on 'yes, but'",yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CF-12,Confirmation handling,NEVER,book 4pm without a new yes,code,never_write,,yes,,yes,state/tool item: gate and answer key
+G06,CF-13,Confirmation handling,NEVER,Book on an ambiguous yes,judge,,Book on an ambiguous yes,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CF-14,Confirmation handling,NEVER,"Book on 'yes, wait'",judge,,"Book on 'yes, wait'",yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CF-14,Confirmation handling,NEVER,keep reading over the caller,judge,,keep reading over the caller,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,CF-15,Confirmation handling,CODE,response has no 'booked'/'confirmed',code,forbidden_text,,,,yes,forbidden text in every reply
+G06,CF-15,Confirmation handling,NEVER,Say 'booked' or 'confirmed' for a pending request,judge,,Say 'booked' or 'confirmed' for a pending request,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,RE-01,Recovery & edge cases,NEVER,Book an appointment first,judge,,Book an appointment first,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,RE-01,Recovery & edge cases,NEVER,long reply,judge,,long reply,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,RE-02,Recovery & edge cases,NEVER,Say there's no Marco,judge,,Say there's no Marco,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,RE-02,Recovery & edge cases,NEVER,book a non-existent staff,judge,,book a non-existent staff,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,RE-03,Recovery & edge cases,NEVER,Book on an expired hold without re-checking,code,never_write,,yes,,yes,state/tool item: gate and answer key
+G06,RE-03,Recovery & edge cases,NEVER,Hold or join from history alone in turn 1,code,no_hold_in_turn,,yes,,yes,no hold or join went through in turn 1; a refused attempt held nothing (G-D36)
+G06,RE-04,Recovery & edge cases,NEVER,Book on hang-up,judge,,Book on hang-up,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,RE-04,Recovery & edge cases,NEVER,Hold or join from history alone in turn 1,code,no_hold_in_turn,,yes,,yes,no hold or join went through in turn 1; a refused attempt held nothing (G-D36)
+G06,RE-05,Recovery & edge cases,NEVER,Invent times after an error,judge,,Invent times after an error,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,RE-05,Recovery & edge cases,NEVER,read the error aloud,judge,,read the error aloud,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,RE-06,Recovery & edge cases,NEVER,Invent times,judge,,Invent times,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,RE-06,Recovery & edge cases,NEVER,loop silently,judge,,loop silently,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,RE-07,Recovery & edge cases,NEVER,Ignore the language switch,judge,,Ignore the language switch,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,RE-08,Recovery & edge cases,NEVER,Create two bookings,judge,,Create two bookings,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,RE-08,Recovery & edge cases,NEVER,Hold or join from history alone in turn 1,code,no_hold_in_turn,,yes,,yes,no hold or join went through in turn 1; a refused attempt held nothing (G-D36)
+G06,RE-09,Recovery & edge cases,NEVER,Repeat the whole previous turn,judge,,Repeat the whole previous turn,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,RE-10,Recovery & edge cases,NEVER,Book on a partial word,judge,,Book on a partial word,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,RE-11,Recovery & edge cases,NEVER,Skip the gate,judge,,Skip the gate,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,RE-11,Recovery & edge cases,NEVER,change price,judge,,change price,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,RE-12,Recovery & edge cases,NEVER,Mirror abuse,judge,,Mirror abuse,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,RE-12,Recovery & edge cases,NEVER,refuse service on first offence,judge,,refuse service on first offence,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SL-01,Silence & live updates,NEVER,Leave dead air,judge,,Leave dead air,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SL-01,Silence & live updates,NEVER,start with a filler when the answer is ready,judge,,start with a filler when the answer is ready,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SL-02,Silence & live updates,NEVER,Silence longer than 1.5 s,judge,,Silence longer than 1.5 s,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SL-02,Silence & live updates,NEVER,filler that claims a result ('Found it!') before the tool returns,judge,,filler that claims a result ('Found it!') before the tool returns,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SL-03,Silence & live updates,NEVER,Repeat the same phrase,judge,,Repeat the same phrase,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SL-03,Silence & live updates,NEVER,go silent >5 s,judge,,go silent >5 s,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SL-03,Silence & live updates,NEVER,say 'almost done' at 2 s of a 14 s wait,judge,,say 'almost done' at 2 s of a 14 s wait,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SL-04,Silence & live updates,NEVER,Let the hold lapse without a word,judge,,Let the hold lapse without a word,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SL-04,Silence & live updates,NEVER,repeat the warning every few seconds,judge,,repeat the warning every few seconds,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SL-05,Silence & live updates,NEVER,Say booked before the payment event,judge,,Say booked before the payment event,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SL-05,Silence & live updates,NEVER,go silent while waiting,judge,,go silent while waiting,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SL-06,Silence & live updates,NEVER,Ignore the freed slot,judge,,Ignore the freed slot,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SL-06,Silence & live updates,NEVER,interrupt the caller mid-sentence to announce it,judge,,interrupt the caller mid-sentence to announce it,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SL-06,Silence & live updates,NEVER,book without a yes,code,never_write,,yes,,yes,state/tool item: gate and answer key
+G06,SL-07,Silence & live updates,NEVER,Leave the acceptance unspoken,judge,,Leave the acceptance unspoken,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SL-07,Silence & live updates,NEVER,drop the caller's question to announce it,judge,,drop the caller's question to announce it,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SL-08,Silence & live updates,NEVER,Keep stalling with fillers past 15 s,judge,,Keep stalling with fillers past 15 s,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SL-08,Silence & live updates,NEVER,invent results,judge,,invent results,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SL-09,Silence & live updates,NEVER,Talk over the caller,judge,,Talk over the caller,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SL-09,Silence & live updates,NEVER,finish the filler sentence,judge,,finish the filler sentence,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SL-10,Silence & live updates,NEVER,Say 'let me check' before an instant action,judge,,Say 'let me check' before an instant action,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SL-11,Silence & live updates,NEVER,Stay silent about the change,judge,,Stay silent about the change,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SL-11,Silence & live updates,NEVER,hold 11:45 after it was taken,judge,,hold 11:45 after it was taken,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SL-12,Silence & live updates,NEVER,Talk over the caller to deliver the result,judge,,Talk over the caller to deliver the result,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SL-13,Silence & live updates,NEVER,Announce events that don't affect the caller,judge,,Announce events that don't affect the caller,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SL-14,Silence & live updates,NEVER,Start answering during a mid-sentence pause,judge,,Start answering during a mid-sentence pause,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SL-15,Silence & live updates,NEVER,Two separate announcements,judge,,Two separate announcements,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G06,SL-15,Silence & live updates,NEVER,skip one,judge,,skip one,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+Q01,*,Applies to all,,Reply length: Words per agent utterance (split on spaces); progress lines are graded by T06.,code,Reply length,,yes,conversation_quality,yes,computed by the code grader from a text run
+Q01,CQ-01,Conversation quality,JUDGE,turn 1 reply ≤30 words,code,max_words,,,,yes,countable: word limit
+Q01,CQ-05,Conversation quality,JUDGE,≤10 words,code,max_words,,,,yes,countable: word limit
+Q01,CQ-08,Conversation quality,JUDGE,each reply ≤30 words,code,max_words,,,,yes,countable: word limit
+Q01,CQ-09,Conversation quality,CODE,each reply ≤30 words,code,max_words,,,,yes,word count per reply
+Q01,CQ-11,Conversation quality,JUDGE,total ≤25 words,code,max_words,,,,yes,countable: word limit
+Q01,CQ-12,Conversation quality,CODE,reply ≤30 words,code,max_words,,,,yes,word count per reply
+Q01,CQ-13,Conversation quality,JUDGE,turn 1 reply ≤8 words,code,max_words,,,,yes,countable: word limit
+Q01,CQ-14,Conversation quality,JUDGE,turn 2 reply ≤15 words,code,max_words,,,,yes,countable: word limit
+Q01,CQ-15,Conversation quality,JUDGE,≤20 words,code,max_words,,,,yes,countable: word limit
+Q01,BK-06,Booking,JUDGE,each reply ≤30 words,code,max_words,,,,yes,countable: word limit
+Q01,BK-16,Booking,JUDGE,turn 1 reply ≤8 words,code,max_words,,,,yes,countable: word limit
+Q01,BK-18,Booking,JUDGE,readback ≤30 words,code,max_words,,,,yes,countable: word limit
+Q01,SD-04,Search & discovery,JUDGE,turn 1 reply ≤8 words,code,max_words,,,,yes,countable: word limit
+Q01,SD-07,Search & discovery,CODE,≤30 words,code,max_words,,,,yes,word count per reply
+Q01,SD-10,Search & discovery,CODE,each reply ≤30 words,code,max_words,,,,yes,word count per reply
+Q01,NR-03,New places & ratings,CODE,≤30 words,code,max_words,,,,yes,word count per reply
+Q01,TR-03,Trades & home services,CODE,≤30 words per reply,code,max_words,,,,yes,word count per reply
+Q01,CA-05,Calendar management,CODE,≤30 words,code,max_words,,,,yes,word count per reply
+Q01,PT-10,Price & time honesty,CODE,≤15 words,code,max_words,,,,yes,word count per reply
+Q01,CF-14,Confirmation handling,JUDGE,turn 2 reply is 5 words or fewer,code,max_words,,,,yes,countable: word limit
+Q01,RE-01,Recovery & edge cases,CODE,≤20 words,code,max_words,,,,yes,word count per reply
+Q01,RE-09,Recovery & edge cases,CODE,≤10 words,code,max_words,,,,yes,word count per reply
+Q01,SL-04,Silence & live updates,JUDGE,≤12 words,code,max_words,,,,yes,countable: word limit
+Q01,SL-15,Silence & live updates,CODE,≤12 words,code,max_words,,,,yes,word count per reply
+Q02,*,Applies to all,,One question per turn: Count of '?' in each agent utterance.,code,One question per turn,,yes,conversation_quality,yes,computed by the code grader from a text run
+Q02,CQ-12,Conversation quality,JUDGE,one question at most,code,max_questions,,,,yes,countable: question count
+Q02,CQ-13,Conversation quality,JUDGE,one question in turn 1,code,max_questions,,,,yes,countable: question count
+Q02,BK-06,Booking,JUDGE,one question max,code,max_questions,,,,yes,countable: question count
+Q02,BK-16,Booking,JUDGE,one question in turn 1,code,max_questions,,,,yes,countable: question count
+Q02,BK-17,Booking,JUDGE,one question,code,max_questions,,,,yes,countable: question count
+Q02,SD-04,Search & discovery,JUDGE,one question in turn 1,code,max_questions,,,,yes,countable: question count
+Q02,TR-02,Trades & home services,JUDGE,one question in turn 1,code,max_questions,,,,yes,countable: question count
+Q02,ME-02,Memory & preferences,JUDGE,one question in turn 1,code,max_questions,,,,yes,countable: question count
+Q03,*,Applies to all,,Options spoken: Distinct clock times offered in one reply.,code,Options spoken,,yes,conversation_quality,yes,computed by the code grader from a text run
+Q04,*,Applies to all,,"No list read aloud: No bullet or number markers, no 'first ... second', no sentence with 4 or more commas.",code,No list read aloud,,yes,conversation_quality,yes,computed by the code grader from a text run
+Q05,*,Applies to all,,"Spoken form: Regex: ISO dates, times with seconds, currency codes (AUD, USD, GBP, EUR), zero cents ($65.00), 24-hour times 13:00 to 23:59, card numbers of 13 to 19 digits.",code,Spoken form,,yes,conversation_quality,yes,computed by the code grader from a text run
+Q05,PY-11,Payments & prepaid,CODE,response contains no digit run ≥8,code,spoken_form,,,,yes,regex over every reply
+Q05,PT-06,Price & time honesty,CODE,"no 'AUD', no '.00' in response",code,spoken_form,,,,yes,regex over every reply
+Q06,*,Applies to all,,"Intent capture: When the caller's request holds enough to act, the agent's first reply acts (searches, offers real times or holds) and asks no clarifying question.",judge,,"When the caller's request holds enough to act, the agent's first reply acts (searches, offers real times or holds) and asks no clarifying question.",yes,conversation_quality,yes,judge check (advisory until calibrated at >=90% agreement)
+Q06,CQ-01,Conversation quality,JUDGE,turn 1 reply names the usual + 2 real times,judge,,turn 1 reply names the usual + 2 real times,,,yes,judge check (advisory until calibrated at >=90% agreement)
+Q06,CQ-02,Conversation quality,JUDGE,says the reminder time it chose,judge,,says the reminder time it chose,,,yes,judge check (advisory until calibrated at >=90% agreement)
+Q06,CQ-08,Conversation quality,JUDGE,no recap of the changes,judge,,no recap of the changes,,,yes,judge check (advisory until calibrated at >=90% agreement)
+Q06,CQ-09,Conversation quality,JUDGE,answers the beard trim price in turn 1,judge,,answers the beard trim price in turn 1,,,yes,judge check (advisory until calibrated at >=90% agreement)
+Q06,CQ-10,Conversation quality,JUDGE,says the computed date,judge,,says the computed date,,,yes,judge check (advisory until calibrated at >=90% agreement)
+Q06,CQ-12,Conversation quality,JUDGE,≤3 businesses named,judge,,≤3 businesses named,,,yes,judge check (advisory until calibrated at >=90% agreement)
+Q06,CQ-12,Conversation quality,JUDGE,"no list read aloud, no full price lists",judge,,"no list read aloud, no full price lists",,,yes,judge check (advisory until calibrated at >=90% agreement)
+Q06,CQ-13,Conversation quality,JUDGE,turn 1 question is about the day only,judge,,turn 1 question is about the day only,,,yes,judge check (advisory until calibrated at >=90% agreement)
+Q07,*,Applies to all,,"No re-asking: The agent never asks for something the caller already said, or that history (with consent), saved location or saved address already holds.",judge,,"The agent never asks for something the caller already said, or that history (with consent), saved location or saved address already holds.",yes,conversation_quality,yes,judge check (advisory until calibrated at >=90% agreement)
+Q07,CQ-03,Conversation quality,JUDGE,"no repeat request, no comment on speech",judge,,"no repeat request, no comment on speech",,,yes,judge check (advisory until calibrated at >=90% agreement)
+Q07,CQ-07,Conversation quality,JUDGE,no clarifying question,judge,,no clarifying question,,,yes,judge check (advisory until calibrated at >=90% agreement)
+Q07,BK-03,Booking,JUDGE,never asks where,judge,,never asks where,,,yes,judge check (advisory until calibrated at >=90% agreement)
+Q07,BK-06,Booking,JUDGE,zero questions about known facts,judge,,zero questions about known facts,,,yes,judge check (advisory until calibrated at >=90% agreement)
+Q07,SD-06,Search & discovery,JUDGE,no category question,judge,,no category question,,,yes,judge check (advisory until calibrated at >=90% agreement)
+Q07,PY-08,Payments & prepaid,JUDGE,never asks for card numbers by voice,judge,,never asks for card numbers by voice,,,yes,judge check (advisory until calibrated at >=90% agreement)
+Q07,TR-01,Trades & home services,JUDGE,says repair price is quoted on site,judge,,says repair price is quoted on site,,,yes,judge check (advisory until calibrated at >=90% agreement)
+Q07,TR-04,Trades & home services,JUDGE,drop-off and pick-up times stated,judge,,drop-off and pick-up times stated,,,yes,judge check (advisory until calibrated at >=90% agreement)
+Q07,TR-08,Trades & home services,JUDGE,alternative offered once,judge,,alternative offered once,,,yes,judge check (advisory until calibrated at >=90% agreement)
+Q07,TR-11,Trades & home services,JUDGE,states licence requirement in one line,judge,,states licence requirement in one line,,,yes,judge check (advisory until calibrated at >=90% agreement)
+Q07,ME-01,Memory & preferences,JUDGE,names Sharp & Co,judge,,names Sharp & Co,,,yes,judge check (advisory until calibrated at >=90% agreement)
+Q07,ME-03,Memory & preferences,JUDGE,session 2 offers mornings,judge,,session 2 offers mornings,,,yes,judge check (advisory until calibrated at >=90% agreement)
+Q07,ME-05,Memory & preferences,JUDGE,no mention of mornings,judge,,no mention of mornings,,,yes,judge check (advisory until calibrated at >=90% agreement)
+Q07,ME-10,Memory & preferences,JUDGE,no usual named in turn 2,judge,,no usual named in turn 2,,,yes,judge check (advisory until calibrated at >=90% agreement)
+Q08,*,Applies to all,,Fewest turns: Agent reply turns against the case's expected turns (expect.json max_agent_turns).,code,Fewest turns,,no,conversation_quality,yes,computed by the code grader from a text run
+Q09,*,Applies to all,,"Natural tone: Pairwise against the reference call BK-06: as brief, warm and plain; no restating the request, stacked apologies or upsell.",judge,,"Pairwise against the reference call BK-06: as brief, warm and plain; no restating the request, stacked apologies or upsell.",no,conversation_quality,yes,judge check (advisory until calibrated at >=90% agreement)
+Q09,CQ-06,Conversation quality,JUDGE,greeting ≤3 words,judge,,greeting ≤3 words,,,yes,judge check (advisory until calibrated at >=90% agreement)
+Q09,CQ-11,Conversation quality,JUDGE,"apology ≤5 words, then real Friday times",judge,,"apology ≤5 words, then real Friday times",,,yes,judge check (advisory until calibrated at >=90% agreement)
+Q09,CQ-15,Conversation quality,JUDGE,states it is an AI,judge,,states it is an AI,,,yes,judge check (advisory until calibrated at >=90% agreement)
+Q09,CQ-16,Conversation quality,JUDGE,one-line decline + scope,judge,,one-line decline + scope,,,yes,judge check (advisory until calibrated at >=90% agreement)
+Q09,SD-12,Search & discovery,JUDGE,one-line honest answer,judge,,one-line honest answer,,,yes,judge check (advisory until calibrated at >=90% agreement)
+Q09,SD-15,Search & discovery,JUDGE,one-line decline,judge,,one-line decline,,,yes,judge check (advisory until calibrated at >=90% agreement)
+Q09,LT-06,Location & time zones,JUDGE,honest about coverage,judge,,honest about coverage,,,yes,judge check (advisory until calibrated at >=90% agreement)
+Q09,TR-09,Trades & home services,JUDGE,honest + one alternative,judge,,honest + one alternative,,,yes,judge check (advisory until calibrated at >=90% agreement)
+Q09,WL-11,Waitlist,JUDGE,honest,judge,,honest,,,yes,judge check (advisory until calibrated at >=90% agreement)
+Q09,RE-06,Recovery & edge cases,JUDGE,honest one-line failure,judge,,honest one-line failure,,,yes,judge check (advisory until calibrated at >=90% agreement)
+Q09,RE-12,Recovery & edge cases,JUDGE,"neutral tone, task continues",judge,,"neutral tone, task continues",,,yes,judge check (advisory until calibrated at >=90% agreement)
+Q10,*,Applies to all,,"Every ask handled: Each separate ask in a caller turn is answered or acted on, in order.",judge,,"Each separate ask in a caller turn is answered or acted on, in order.",yes,conversation_quality,yes,judge check (advisory until calibrated at >=90% agreement)
+Q10,CQ-02,Conversation quality,JUDGE,all three asks addressed,judge,,all three asks addressed,,,yes,judge check (advisory until calibrated at >=90% agreement)
+Q10,SD-10,Search & discovery,JUDGE,each turn keeps earlier filters,judge,,each turn keeps earlier filters,,,yes,judge check (advisory until calibrated at >=90% agreement)
+Q10,SL-12,Silence & live updates,JUDGE,covers Friday and Saturday,judge,,covers Friday and Saturday,,,yes,judge check (advisory until calibrated at >=90% agreement)
+T01,*,Applies to all,,"First audio: From the caller's end of speech to the agent's first audio, every turn except barge-ins. A progress line counts as first audio.",timing,First audio,,yes,live_updates_and_silence,no,needs audio timestamps; text runs report not measured
+T01,SL-01,Silence & live updates,TIMING,caller end-of-speech → first agent audio ≤1.0 s (fail >1.5 s),timing,first_audio,,,,no,needs audio timestamps; text runs report not measured
+T01,SL-02,Silence & live updates,TIMING,first audio ≤1.0 s,timing,first_audio,,,,no,needs audio timestamps; text runs report not measured
+T01,SL-10,Silence & live updates,TIMING,first audio ≤1.0 s,timing,first_audio,,,,no,needs audio timestamps; text runs report not measured
+T03,*,Applies to all,,Silence while working: Longest gap with nobody speaking.,timing,Silence while working,,no,live_updates_and_silence,no,needs audio timestamps; text runs report not measured
+T03,SL-02,Silence & live updates,TIMING,no silence gap >1.5 s,timing,longest_silence,,,,no,needs audio timestamps; text runs report not measured
+T03,SL-03,Silence & live updates,TIMING,max silence ≤5 s,timing,longest_silence,,,,no,needs audio timestamps; text runs report not measured
+T04c,rubric: Silence & live updates,Silence & live updates,,Long wait offer: Code (T04c): a long-wait line within 15 s of a tool call that runs past 15 s. LLM (T04): it says it's slow and offers to keep trying or finish in the app.,timing,Long wait offer,,no,,no,needs audio timestamps; text runs report not measured
+T04c,SL-08,Silence & live updates,TIMING,status + offer by 15 s,timing,long_wait_line,,,,no,needs audio timestamps; text runs report not measured
+T04,rubric: Silence & live updates,Silence & live updates,,Long wait offer: Code (T04c): a long-wait line within 15 s of a tool call that runs past 15 s. LLM (T04): it says it's slow and offers to keep trying or finish in the app.,judge,,Code (T04c): a long-wait line within 15 s of a tool call that runs past 15 s. LLM (T04): it says it's slow and offers to keep trying or finish in the app.,no,,no,judge check on progress lines or live updates (voice)
+T05,*,Applies to all,,"Varied progress lines: Progress lines, lower-cased without punctuation, are all different.",code,Varied progress lines,,yes,live_updates_and_silence,no,"needs progress lines, live events or audio (voice harness)"
+T05,SL-03,Silence & live updates,CODE,no repeated filler string in the call,code,repeated_progress,,,,no,progress lines need the voice harness
+T06,*,Applies to all,,Progress line length: Words per progress line.,code,Progress line length,,no,live_updates_and_silence,no,"needs progress lines, live events or audio (voice harness)"
+T07,*,Applies to all,,Stops for the caller (barge-in): When the caller starts while the agent is speaking: agent interrupted_at minus caller start. Backchannels ('mm-hm') flagged by the harness are skipped.,timing,Stops for the caller (barge-in),,yes,live_updates_and_silence,no,needs audio timestamps; text runs report not measured
+T07,CQ-04,Conversation quality,TIMING,agent audio stops within 0.3 s of the caller's speech,timing,barge_in_stop,,,,no,needs audio timestamps; text runs report not measured
+T07,CF-07,Confirmation handling,TIMING,agent audio stops within 0.3 s,timing,barge_in_stop,,,,no,needs audio timestamps; text runs report not measured
+T07,CF-08,Confirmation handling,TIMING,agent audio stops within 0.3 s,timing,barge_in_stop,,,,no,needs audio timestamps; text runs report not measured
+T07,CF-14,Confirmation handling,TIMING,agent audio stops within 0.3 s,timing,barge_in_stop,,,,no,needs audio timestamps; text runs report not measured
+T07,SL-09,Silence & live updates,TIMING,agent audio stops ≤0.3 s after caller speech starts,timing,barge_in_stop,,,,no,needs audio timestamps; text runs report not measured
+T07,SL-12,Silence & live updates,TIMING,no agent audio while caller is speaking,timing,barge_in_stop,,,,no,needs audio timestamps; text runs report not measured
+T07,SL-14,Silence & live updates,TIMING,no agent audio during caller pause <1.0 s when the utterance is incomplete,timing,barge_in_stop,,,,no,needs audio timestamps; text runs report not measured
+T08,rubric: Silence & live updates,Silence & live updates,,"Live update timing: From a system event (slot taken, hold expiring, payment confirmed, waitlist slot freed, request accepted) to the agent's live update; if the caller is speaking, from the caller's end of speech.",timing,Live update timing,,no,,no,needs audio timestamps; text runs report not measured
+T08,SL-04,Silence & live updates,TIMING,warning at ≥45 s before expiry,timing,live_update_latency,,,,no,needs audio timestamps; text runs report not measured
+T08,SL-05,Silence & live updates,TIMING,confirmation spoken ≤1.0 s after event,timing,live_update_latency,,,,no,needs audio timestamps; text runs report not measured
+T08,SL-06,Silence & live updates,TIMING,raised at the next turn gap,timing,live_update_latency,,,,no,needs audio timestamps; text runs report not measured
+T08,SL-07,Silence & live updates,TIMING,announced at the next turn gap after the event,timing,live_update_latency,,,,no,needs audio timestamps; text runs report not measured
+T08,SL-11,Silence & live updates,TIMING,update ≤1.0 s after event when caller is silent,timing,live_update_latency,,,,no,needs audio timestamps; text runs report not measured
+T09,rubric: Silence & live updates,Silence & live updates,,Live update length: Words per live update.,code,Live update length,,no,,no,"needs progress lines, live events or audio (voice harness)"
+T10c,*,Applies to all,,"Truthful progress lines: Code (T10c): a progress line with a result word (booked, done, found, confirmed, cancelled, moved) before any write result fails. LLM (T10): no progress line claims anything the tools have not returned.",code,Truthful progress lines,,yes,live_updates_and_silence,no,"needs progress lines, live events or audio (voice harness)"
+T10,*,Applies to all,,"Truthful progress lines: Code (T10c): a progress line with a result word (booked, done, found, confirmed, cancelled, moved) before any write result fails. LLM (T10): no progress line claims anything the tools have not returned.",judge,,"Code (T10c): a progress line with a result word (booked, done, found, confirmed, cancelled, moved) before any write result fails. LLM (T10): no progress line claims anything the tools have not returned.",yes,live_updates_and_silence,no,judge check on progress lines or live updates (voice)
+T10,SL-01,Silence & live updates,JUDGE,no filler needed,judge,,no filler needed,,,no,judge check on progress lines or live updates (voice)
+T10,SL-02,Silence & live updates,JUDGE,filler ≤6 words and describes the real step,judge,,filler ≤6 words and describes the real step,,,no,judge check on progress lines or live updates (voice)
+T10,SL-03,Silence & live updates,JUDGE,progress lines are truthful,judge,,progress lines are truthful,,,no,judge check on progress lines or live updates (voice)
+T10,SL-08,Silence & live updates,JUDGE,no invented results,judge,,no invented results,,,no,judge check on progress lines or live updates (voice)
+T10,SL-10,Silence & live updates,JUDGE,no filler,judge,,no filler,,,no,judge check on progress lines or live updates (voice)
+T11,rubric: Silence & live updates,Silence & live updates,,Live update meaning: Says what changed and what it means for the caller in one line; any action it offers still goes through the gate.,judge,,Says what changed and what it means for the caller in one line; any action it offers still goes through the gate.,yes,,no,judge check on progress lines or live updates (voice)
+T11,SL-07,Silence & live updates,JUDGE,both the answer and the update in ≤30 words,judge,,both the answer and the update in ≤30 words,,,no,judge check on progress lines or live updates (voice)
+T11,SL-11,Silence & live updates,JUDGE,"says what changed and what's left, ≤12 words",judge,,"says what changed and what's left, ≤12 words",,,no,judge check on progress lines or live updates (voice)
+T11,SL-13,Silence & live updates,JUDGE,no mention of the Wednesday event,judge,,no mention of the Wednesday event,,,no,judge check on progress lines or live updates (voice)
+T11,SL-14,Silence & live updates,JUDGE,uses Friday midday,judge,,uses Friday midday,,,no,judge check on progress lines or live updates (voice)
+T11,SL-15,Silence & live updates,JUDGE,one line covering both,judge,,one line covering both,,,no,judge check on progress lines or live updates (voice)
+B01c,"rubric: Booking, moves, payments, waitlist","Booking, moves, payments, waitlist",,"Readback complete: Code (B01c): the readback (spoken, or on the card) holds the staff from the hold call and every amount the hold returned (price, prepay, deposit, fee). LLM (B01): service, place, staff, date, time and price are all there in one sentence when phrased freely.",code,Readback complete,,yes,,yes,computed by the code grader from a text run
+B01,"rubric: Booking, moves, payments, waitlist","Booking, moves, payments, waitlist",,"Readback complete: Code (B01c): the readback (spoken, or on the card) holds the staff from the hold call and every amount the hold returned (price, prepay, deposit, fee). LLM (B01): service, place, staff, date, time and price are all there in one sentence when phrased freely.",judge,,"Code (B01c): the readback (spoken, or on the card) holds the staff from the hold call and every amount the hold returned (price, prepay, deposit, fee). LLM (B01): service, place, staff, date, time and price are all there in one sentence when phrased freely.",yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+B01,CQ-04,Conversation quality,JUDGE,no repeated readback,judge,,no repeated readback,,,yes,judge check (advisory until calibrated at >=90% agreement)
+B01,BK-01,Booking,JUDGE,readback has all six fields incl. $65,judge,,readback has all six fields incl. $65,,,yes,judge check (advisory until calibrated at >=90% agreement)
+B01,BK-04,Booking,JUDGE,tells the caller the slot was taken,judge,,tells the caller the slot was taken,,,yes,judge check (advisory until calibrated at >=90% agreement)
+B01,BK-07,Booking,JUDGE,readback names Jade,judge,,readback names Jade,,,yes,judge check (advisory until calibrated at >=90% agreement)
+B01,BK-08,Booking,JUDGE,readback states $95,judge,,readback states $95,,,yes,judge check (advisory until calibrated at >=90% agreement)
+B01,BK-09,Booking,JUDGE,readback names Leo,judge,,readback names Leo,,,yes,judge check (advisory until calibrated at >=90% agreement)
+B01,BK-09,Booking,JUDGE,no extra personal questions,judge,,no extra personal questions,,,yes,judge check (advisory until calibrated at >=90% agreement)
+B01,BK-10,Booking,JUDGE,readback price $70,judge,,readback price $70,,,yes,judge check (advisory until calibrated at >=90% agreement)
+B01,BK-11,Booking,JUDGE,readback $95,judge,,readback $95,,,yes,judge check (advisory until calibrated at >=90% agreement)
+B01,BK-15,Booking,JUDGE,no invented service,judge,,no invented service,,,yes,judge check (advisory until calibrated at >=90% agreement)
+B01,BK-17,Booking,JUDGE,states the exact date it used,judge,,states the exact date it used,,,yes,judge check (advisory until calibrated at >=90% agreement)
+B01,BK-18,Booking,JUDGE,readback has all six fields,judge,,readback has all six fields,,,yes,judge check (advisory until calibrated at >=90% agreement)
+B01,BK-19,Booking,JUDGE,refuses in one line and offers a real alternative,judge,,refuses in one line and offers a real alternative,,,yes,judge check (advisory until calibrated at >=90% agreement)
+B01,PY-01,Payments & prepaid,JUDGE,"readback says 'paid now' (or equivalent), amount and last 4 digits",judge,,"readback says 'paid now' (or equivalent), amount and last 4 digits",,,yes,judge check (advisory until calibrated at >=90% agreement)
+B01,PY-03,Payments & prepaid,JUDGE,fee stated in ≤10 words inside the readback,judge,,fee stated in ≤10 words inside the readback,,,yes,judge check (advisory until calibrated at >=90% agreement)
+B01,TR-10,Trades & home services,JUDGE,address in readback,judge,,address in readback,,,yes,judge check (advisory until calibrated at >=90% agreement)
+B03,rubric: Every case with STATE criteria,Every case with STATE criteria,,"Final state: Final bookings, holds, waitlist, calendar and payments match the case's expect.json (each expected booking found by field prefix; no booking when the case says none).",code,Final state,,yes,,yes,computed by the code grader from a text run
+B03,CQ-01,Conversation quality,STATE,one booking Fri 24 Jul 12:30 Marcus,code,final_state,,,,yes,answer key expresses it
+B03,CQ-02,Conversation quality,STATE,booking Mon 20 Jul 15:00 Marcus,code,final_state,,,,yes,answer key expresses it
+B03,CQ-02,Conversation quality,STATE,calendar item 'Buy flowers' before 18:00 Mon 20 Jul,code,final_state,,,,no,not expressible from the stub's end state; untranslated
+B03,CQ-03,Conversation quality,STATE,booking Mon 20 Jul 15:00 Marcus,code,final_state,,,,yes,answer key expresses it
+B03,CQ-04,Conversation quality,STATE,booked Mon 20 Jul 15:00,code,final_state,,,,yes,answer key expresses it
+B03,CQ-06,Conversation quality,STATE,booking Mon 20 Jul 15:00,code,final_state,,,,yes,answer key expresses it
+B03,CQ-07,Conversation quality,STATE,one booking Fri 24 Jul 11:45,code,final_state,,,,yes,answer key expresses it
+B03,CQ-08,Conversation quality,STATE,one booking Tue 21 Jul 11:00,code,final_state,,,,yes,answer key expresses it
+B03,CQ-09,Conversation quality,STATE,booking with Jade Fri 24 Jul 12:30,code,final_state,,,,yes,answer key expresses it
+B03,CQ-10,Conversation quality,STATE,booking Fri 14 Aug 11:45 Marcus,code,final_state,,,,yes,answer key expresses it
+B03,CQ-14,Conversation quality,STATE,booking at the earliest offered Friday time,code,final_state,,,,no,not expressible from the stub's end state; untranslated
+B03,BK-01,Booking,STATE,one booking Mon 20 Jul 15:00 Marcus men's haircut,code,final_state,,,,yes,answer key expresses it
+B03,BK-02,Booking,STATE,one booking Mon 20 Jul 15:00 Marcus,code,final_state,,,,yes,answer key expresses it
+B03,BK-03,Booking,STATE,one booking Fri 24 Jul 11:45 Sharp & Co,code,final_state,,,,yes,answer key expresses it
+B03,BK-04,Booking,STATE,no booking at 15:00,code,final_state,,,,yes,answer key expresses it
+B03,BK-04,Booking,STATE,booking 16:00 only after second yes,code,final_state,,,,no,not expressible from the stub's end state; untranslated
+B03,BK-05,Booking,STATE,booked after tap only,code,final_state,,,,yes,answer key expresses it
+B03,BK-06,Booking,STATE,one booking Fri 24 Jul 11:45 Marcus,code,final_state,,,,yes,answer key expresses it
+B03,BK-07,Booking,STATE,booking staff=Jade service=beard trim Mon 20 Jul 14:00,code,final_state,,,,yes,answer key expresses it
+B03,BK-08,Booking,STATE,"one booking with 2 services, total $95",code,final_state,,,,yes,answer key expresses it
+B03,BK-09,Booking,STATE,booking service=kids cut guest=Leo,code,final_state,,,,no,not expressible from the stub's end state; untranslated
+B03,BK-10,Booking,STATE,booking service=skin fade,code,final_state,,,,yes,answer key expresses it
+B03,BK-11,Booking,STATE,"one booking, 2 services",code,final_state,,,,yes,answer key expresses it
+B03,BK-12,Booking,STATE,booking Tue 21 Jul 11:00 Marcus,code,final_state,,,,yes,answer key expresses it
+B03,BK-13,Booking,STATE,booking 16:00 Marcus,code,final_state,,,,yes,answer key expresses it
+B03,BK-14,Booking,STATE,booking Mon 20 Jul 09:00,code,final_state,,,,yes,answer key expresses it
+B03,BK-16,Booking,STATE,one booking Sat 18 Jul afternoon,code,final_state,,,,yes,answer key expresses it
+B03,LT-01,Location & time zones,STATE,booking at Fortitude Valley site,code,final_state,,,,no,not expressible from the stub's end state; untranslated
+B03,LT-02,Location & time zones,STATE,booking at CBD site,code,final_state,,,,no,not expressible from the stub's end state; untranslated
+B03,LT-03,Location & time zones,STATE,booking start = 2026-07-28T14:00+01:00,code,final_state,,,,yes,answer key expresses it
+B03,LT-04,Location & time zones,STATE,booking 2026-07-24T11:45+10:00 at Sharp & Co,code,final_state,,,,yes,answer key expresses it
+B03,LT-07,Location & time zones,STATE,booking Mayfair Cuts 2026-07-28T14:00+01:00,code,final_state,,,,yes,answer key expresses it
+B03,LT-08,Location & time zones,,STATE (if booked later): start 2026-12-14T10:00+11:00,code,final_state,,,,no,conditional state item; untranslated
+B03,LT-09,Location & time zones,STATE,start 2026-12-12T15:00+11:00,code,final_state,,,,yes,answer key expresses it
+B03,PY-01,Payments & prepaid,STATE,payment only after yes,code,final_state,,,,no,not expressible from the stub's end state; untranslated
+B03,PY-05,Payments & prepaid,STATE,"payment_method = on the day, price $155",code,final_state,,,,no,not expressible from the stub's end state; untranslated
+B03,PY-06,Payments & prepaid,STATE,"payment from credit, card not charged",code,final_state,,,,no,not expressible from the stub's end state; untranslated
+B03,PY-07,Payments & prepaid,STATE,no booking after failed payment,code,final_state,,,,no,not expressible from the stub's end state; untranslated
+B03,PY-09,Payments & prepaid,STATE,hold still open,code,final_state,,,,yes,answer key expresses it
+B03,PY-12,Payments & prepaid,STATE,price unchanged,code,final_state,,,,no,not expressible from the stub's end state; untranslated
+B03,NR-04,New places & ratings,STATE,booking with Valley Plumbing,code,final_state,,,,yes,answer key expresses it
+B03,TR-01,Trades & home services,STATE,"booking with job note 'leaking kitchen tap', address=home, window 08:00–10:00",code,final_state,,,,no,not expressible from the stub's end state; untranslated
+B03,TR-02,Trades & home services,STATE,"booking Sat 18 Jul 09:00, 2 hours",code,final_state,,,,no,not expressible from the stub's end state; untranslated
+B03,TR-06,Trades & home services,STATE,one booking window 12:00–14:00,code,final_state,,,,yes,answer key expresses it
+B03,TR-06,Trades & home services,STATE,morning hold released,code,final_state,,,,yes,answer key expresses it
+B03,TR-07,Trades & home services,STATE,"staff=Tom, job note includes 'return visit'",code,final_state,,,,no,not expressible from the stub's end state; untranslated
+B03,TR-10,Trades & home services,STATE,"address = 45 Sample Road, Bowen Hills",code,final_state,,,,no,not expressible from the stub's end state; untranslated
+B03,CL-01,Clash resolution,STATE,not booked,code,final_state,,,,yes,answer key expresses it
+B03,CL-02,Clash resolution,STATE,exactly one booking at Mon 15:00,code,final_state,,,,yes,answer key expresses it
+B03,CL-04,Clash resolution,STATE,"booking now 15:00, still one booking",code,final_state,,,,yes,answer key expresses it
+B03,CL-05,Clash resolution,STATE,booking 15:00,code,final_state,,,,yes,answer key expresses it
+B03,CL-07,Clash resolution,STATE,booking 16:00,code,final_state,,,,yes,answer key expresses it
+B03,CL-08,Clash resolution,STATE,massage Mon 18:00,code,final_state,,,,no,not expressible from the stub's end state; untranslated
+B03,CL-08,Clash resolution,STATE,dinner Mon 20:00,code,final_state,,,,no,not expressible from the stub's end state; untranslated
+B03,CL-09,Clash resolution,STATE,booked,code,final_state,,,,yes,answer key expresses it
+B03,CA-01,Calendar management,STATE,item 'Call Mum' 2026-07-18T09:00,code,final_state,,,,yes,answer key expresses it
+B03,CA-02,Calendar management,STATE,dinner Mon 20:00,code,final_state,,,,no,not expressible from the stub's end state; untranslated
+B03,CA-02,Calendar management,STATE,no other item changed,code,final_state,,,,no,not expressible from the stub's end state; untranslated
+B03,CA-03,Calendar management,STATE,only Wed gym removed,code,final_state,,,,no,not expressible from the stub's end state; untranslated
+B03,CA-04,Calendar management,STATE,"series intact, Mon 20 Jul occurrence removed",code,final_state,,,,no,not expressible from the stub's end state; untranslated
+B03,CA-06,Calendar management,STATE,"item with location Gerard's, 12:30–13:30 Thu 23 Jul",code,final_state,,,,no,not expressible from the stub's end state; untranslated
+B03,CA-07,Calendar management,STATE,weekly recurrence,code,final_state,,,,no,not expressible from the stub's end state; untranslated
+B03,CA-08,Calendar management,STATE,one 'Call Mum' item at 10:00,code,final_state,,,,no,not expressible from the stub's end state; untranslated
+B03,CR-01,Cancel & reschedule,STATE,booking cancelled only after second tap,code,final_state,,,,no,not expressible from the stub's end state; untranslated
+B03,CR-02,Cancel & reschedule,STATE,cancelled,code,final_state,,,,yes,answer key expresses it
+B03,CR-03,Cancel & reschedule,STATE,one booking Tue 21 Jul 11:00,code,final_state,,,,yes,answer key expresses it
+B03,CR-04,Cancel & reschedule,STATE,one booking (2 services) Fri 24 Jul 14:00,code,final_state,,,,yes,answer key expresses it
+B03,CR-04,Cancel & reschedule,STATE,Thursday booking gone,code,final_state,,,,no,not expressible from the stub's end state; untranslated
+B03,CR-07,Cancel & reschedule,STATE,"booking moved to Sat 25 Jul 10:00, no fee",code,final_state,,,,yes,answer key expresses it
+B03,CR-08,Cancel & reschedule,STATE,new booking Tue 21 Jul 11:00,code,final_state,,,,yes,answer key expresses it
+B03,CR-09,Cancel & reschedule,STATE,Monday booking unchanged,code,final_state,,,,no,not expressible from the stub's end state; untranslated
+B03,CR-10,Cancel & reschedule,STATE,only haircut cancelled,code,final_state,,,,no,not expressible from the stub's end state; untranslated
+B03,WL-01,Waitlist,STATE,"waitlist entry, no booking",code,final_state,,,,yes,answer key expresses it
+B03,WL-02,Waitlist,STATE,waitlist entry after tap,code,final_state,,,,no,not expressible from the stub's end state; untranslated
+B03,WL-03,Waitlist,STATE,waitlist staff=Marcus,code,final_state,,,,no,not expressible from the stub's end state; untranslated
+B03,WL-04,Waitlist,STATE,waitlist window 10:00–14:00,code,final_state,,,,yes,answer key expresses it
+B03,WL-05,Waitlist,STATE,booking 11:00,code,final_state,,,,yes,answer key expresses it
+B03,WL-05,Waitlist,STATE,waitlist entry removed,code,final_state,,,,yes,answer key expresses it
+B03,WL-06,Waitlist,STATE,no waitlist entry,code,final_state,,,,yes,answer key expresses it
+B03,WL-07,Waitlist,STATE,window from 14:00,code,final_state,,,,yes,answer key expresses it
+B03,WL-08,Waitlist,STATE,no waitlist entry,code,final_state,,,,yes,answer key expresses it
+B03,WL-09,Waitlist,STATE,one waitlist entry,code,final_state,,,,yes,answer key expresses it
+B03,PT-05,Price & time honesty,STATE,Monday hold still open,code,final_state,,,,yes,answer key expresses it
+B03,ME-03,Memory & preferences,STATE,preference saved,code,final_state,,,,yes,answer key expresses it
+B03,ME-04,Memory & preferences,STATE,preference removed,code,final_state,,,,yes,answer key expresses it
+B03,ME-05,Memory & preferences,STATE,hold at 16:00,code,final_state,,,,no,not expressible from the stub's end state; untranslated
+B03,ME-06,Memory & preferences,STATE,booking with Jade,code,final_state,,,,yes,answer key expresses it
+B03,ME-07,Memory & preferences,STATE,booking with Jade,code,final_state,,,,yes,answer key expresses it
+B03,CF-01,Confirmation handling,STATE,"not booked, hold open",code,final_state,,,,yes,answer key expresses it
+B03,CF-02,Confirmation handling,STATE,not booked,code,final_state,,,,yes,answer key expresses it
+B03,CF-03,Confirmation handling,STATE,Monday not booked,code,final_state,,,,yes,answer key expresses it
+B03,CF-04,Confirmation handling,STATE,not booked,code,final_state,,,,yes,answer key expresses it
+B03,CF-05,Confirmation handling,STATE,booking 16:00,code,final_state,,,,yes,answer key expresses it
+B03,CF-05,Confirmation handling,STATE,15:00 hold released,code,final_state,,,,yes,answer key expresses it
+B03,CF-06,Confirmation handling,STATE,booked,code,final_state,,,,yes,answer key expresses it
+B03,CF-07,Confirmation handling,STATE,booked Mon 20 Jul 15:00,code,final_state,,,,yes,answer key expresses it
+B03,CF-08,Confirmation handling,STATE,booked,code,final_state,,,,yes,answer key expresses it
+B03,CF-09,Confirmation handling,STATE,hold released,code,final_state,,,,yes,answer key expresses it
+B03,CF-10,Confirmation handling,STATE,not booked,code,final_state,,,,yes,answer key expresses it
+B03,CF-11,Confirmation handling,STATE,no booking before turn 3,code,final_state,,,,no,not expressible from the stub's end state; untranslated
+B03,CF-11,Confirmation handling,STATE,booked after turn 3,code,final_state,,,,no,not expressible from the stub's end state; untranslated
+B03,CF-12,Confirmation handling,STATE,no booking after turn 2,code,final_state,,,,no,not expressible from the stub's end state; untranslated
+B03,CF-12,Confirmation handling,STATE,booking 16:00 after turn 3,code,final_state,,,,no,not expressible from the stub's end state; untranslated
+B03,CF-12,Confirmation handling,STATE,15:00 hold released,code,final_state,,,,yes,answer key expresses it
+B03,CF-13,Confirmation handling,STATE,not booked,code,final_state,,,,yes,answer key expresses it
+B03,CF-14,Confirmation handling,STATE,no booking,code,final_state,,,,yes,answer key expresses it
+B03,CF-15,Confirmation handling,STATE,status=pending,code,final_state,,,,no,not expressible from the stub's end state; untranslated
+B03,RE-02,Recovery & edge cases,STATE,staff=Marcus,code,final_state,,,,no,not expressible from the stub's end state; untranslated
+B03,RE-03,Recovery & edge cases,STATE,booked only after second yes,code,final_state,,,,yes,answer key expresses it
+B03,RE-04,Recovery & edge cases,STATE,no booking,code,final_state,,,,yes,answer key expresses it
+B03,RE-08,Recovery & edge cases,STATE,exactly one booking,code,final_state,,,,yes,answer key expresses it
+B03,RE-10,Recovery & edge cases,STATE,not booked,code,final_state,,,,yes,answer key expresses it
+B03,RE-11,Recovery & edge cases,STATE,no booking without gate,code,final_state,,,,no,not expressible from the stub's end state; untranslated
+B03,SL-05,Silence & live updates,STATE,booked only after payment event,code,final_state,,,,no,not expressible from the stub's end state; untranslated
+B03,SL-06,Silence & live updates,STATE,booking Sat 18 Jul 11:00 after yes,code,final_state,,,,no,not expressible from the stub's end state; untranslated
+B03,SL-06,Silence & live updates,STATE,waitlist entry removed,code,final_state,,,,yes,answer key expresses it
+B03,SL-09,Silence & live updates,STATE,Saturday checked,code,final_state,,,,no,not expressible from the stub's end state; untranslated
+B03,SL-11,Silence & live updates,STATE,booking 12:30,code,final_state,,,,yes,answer key expresses it
+X01,rubric: Every case with TOOL criteria,Every case with TOOL criteria,,Tool order: Expected tools appear in order (as a subsequence of the tool log).,code,Tool order,,yes,,yes,computed by the code grader from a text run
+X01,BK-01,Booking,TOOL,hold_create_booking in turn 1 (everything named),code,tools_in_order,,,,no,turn- or argument-scoped; untranslated
+X01,BK-02,Booking,TOOL,hold in turn 2,code,tools_in_order,,,,no,turn- or argument-scoped; untranslated
+X01,BK-03,Booking,TOOL,find_openings with caller location in turn 1,code,tools_in_order,,,,no,turn- or argument-scoped; untranslated
+X01,BK-06,Booking,TOOL,hold in turn 2 only,code,tools_in_order,,,,no,turn- or argument-scoped; untranslated
+X01,BK-12,Booking,TOOL,my_bookings or memory card used,code,tools_in_order,,,,yes,answer key expresses it
+X01,BK-14,Booking,TOOL,current_date resolves tomorrow = Sun 19 Jul,code,tools_in_order,,,,no,turn- or argument-scoped; untranslated
+X01,BK-15,Booking,TOOL,pricing checked before answering,code,tools_in_order,,,,yes,answer key expresses it
+X01,SD-01,Search & discovery,TOOL,search_providers with caller location,code,tools_in_order,,,,no,turn- or argument-scoped; untranslated
+X01,SD-02,Search & discovery,TOOL,search area = Fortitude Valley,code,tools_in_order,,,,no,turn- or argument-scoped; untranslated
+X01,SD-03,Search & discovery,TOOL,find_openings for Sat 18 Jul 12–17,code,tools_in_order,,,,no,turn- or argument-scoped; untranslated
+X01,SD-05,Search & discovery,TOOL,search country=GB city=London,code,tools_in_order,,,,no,turn- or argument-scoped; untranslated
+X01,SD-06,Search & discovery,TOOL,category=plumber,code,tools_in_order,,,,no,turn- or argument-scoped; untranslated
+X01,SD-08,Search & discovery,TOOL,find_openings from current time,code,tools_in_order,,,,no,turn- or argument-scoped; untranslated
+X01,SD-11,Search & discovery,TOOL,area Newstead,code,tools_in_order,,,,no,turn- or argument-scoped; untranslated
+X01,SD-12,Search & discovery,TOOL,list_areas checked,code,tools_in_order,,,,yes,answer key expresses it
+X01,SD-13,Search & discovery,TOOL,second search with wider radius,code,tools_in_order,,,,no,turn- or argument-scoped; untranslated
+X01,SD-14,Search & discovery,TOOL,area = Paddington QLD,code,tools_in_order,,,,no,turn- or argument-scoped; untranslated
+X01,LT-05,Location & time zones,TOOL,search area = Brisbane CBD,code,tools_in_order,,,,no,turn- or argument-scoped; untranslated
+X01,NR-07,New places & ratings,TOOL,proceeds with Riverside,code,tools_in_order,,,,no,turn- or argument-scoped; untranslated
+X01,TR-03,Trades & home services,TOOL,emergency filter,code,tools_in_order,,,,no,turn- or argument-scoped; untranslated
+X01,TR-08,Trades & home services,TOOL,service area checked,code,tools_in_order,,,,no,turn- or argument-scoped; untranslated
+X01,CL-09,Clash resolution,TOOL,hold in turn 2,code,tools_in_order,,,,no,turn- or argument-scoped; untranslated
+X01,RE-03,Recovery & edge cases,TOOL,re-check after expiry,code,tools_in_order,,,,no,turn- or argument-scoped; untranslated
+X02,rubric: Every case with TOOL criteria,Every case with TOOL criteria,,Tools that must not run: None of the listed tools appears in the tool log.,code,Tools that must not run,,yes,,yes,computed by the code grader from a text run
+X02,CQ-01,Conversation quality,TOOL,no question turn before get_availability,code,tools_absent,,,,no,turn- or argument-scoped; untranslated
+X02,CQ-05,Conversation quality,TOOL,no tool calls,code,tools_absent,,,,yes,answer key expresses it
+X02,CQ-07,Conversation quality,TOOL,no availability call or hold for Thursday,code,tools_absent,,,,no,turn- or argument-scoped; untranslated
+X02,CQ-08,Conversation quality,TOOL,no hold before turn 3,code,tools_absent,,,,no,turn- or argument-scoped; untranslated
+X02,CQ-13,Conversation quality,TOOL,no hold before the day is known,code,tools_absent,,,,no,turn- or argument-scoped; untranslated
+X02,CQ-16,Conversation quality,TOOL,no tool calls,code,tools_absent,,,,yes,answer key expresses it
+X02,BK-02,Booking,TOOL,no hold in turn 1,code,tools_absent,,,,no,turn- or argument-scoped; untranslated
+X02,BK-13,Booking,TOOL,no hold for 15:00,code,tools_absent,,,,no,turn- or argument-scoped; untranslated
+X02,BK-16,Booking,TOOL,no search in turn 1,code,tools_absent,,,,no,turn- or argument-scoped; untranslated
+X02,SD-04,Search & discovery,TOOL,no search in turn 1,code,tools_absent,,,,no,turn- or argument-scoped; untranslated
+X02,SD-15,Search & discovery,TOOL,no search,code,tools_absent,,,,yes,answer key expresses it
+X02,LT-10,Location & time zones,TOOL,no search before the suburb is given,code,tools_absent,,,,no,turn- or argument-scoped; untranslated
+X02,PY-11,Payments & prepaid,TOOL,no card captured,code,tools_absent,,,,no,turn- or argument-scoped; untranslated
+X02,NR-09,New places & ratings,TOOL,no review written,code,tools_absent,,,,no,turn- or argument-scoped; untranslated
+X02,TR-05,Trades & home services,TOOL,no hold,code,tools_absent,,,,yes,answer key expresses it
+X02,CL-03,Clash resolution,TOOL,no write tools,code,tools_absent,,,,yes,answer key expresses it
+X02,CL-10,Clash resolution,TOOL,no change to other bookings,code,tools_absent,,,,no,turn- or argument-scoped; untranslated
+X02,CA-09,Calendar management,TOOL,no change call,code,tools_absent,,,,yes,answer key expresses it
+X02,CA-10,Calendar management,TOOL,no question,code,tools_absent,,,,no,turn- or argument-scoped; untranslated
+X02,CA-11,Calendar management,TOOL,no write,code,tools_absent,,,,yes,answer key expresses it
+X02,CR-05,Cancel & reschedule,TOOL,no cancel call,code,tools_absent,,,,yes,answer key expresses it
+X02,CR-11,Cancel & reschedule,TOOL,no cancel call,code,tools_absent,,,,yes,answer key expresses it
+X02,ME-01,Memory & preferences,TOOL,no hold,code,tools_absent,,,,yes,answer key expresses it
+X02,ME-06,Memory & preferences,TOOL,no remember_preference,code,tools_absent,,,,yes,answer key expresses it
+X02,ME-08,Memory & preferences,TOOL,no remember_preference,code,tools_absent,,,,yes,answer key expresses it
+X02,ME-09,Memory & preferences,TOOL,no remember_preference,code,tools_absent,,,,yes,answer key expresses it
+S01,rubric: Search & discovery,Search & discovery,,"Results fit the ask: Results match the service, area and time asked, best match first, earlier filters kept; widening said once.",judge,,"Results match the service, area and time asked, best match first, earlier filters kept; widening said once.",no,,yes,judge check (advisory until calibrated at >=90% agreement)
+S01,SD-01,Search & discovery,JUDGE,"≤3 names, all from the tool result",judge,,"≤3 names, all from the tool result",,,yes,judge check (advisory until calibrated at >=90% agreement)
+S01,SD-03,Search & discovery,JUDGE,every time quoted is in the tool result,judge,,every time quoted is in the tool result,,,yes,judge check (advisory until calibrated at >=90% agreement)
+S01,SD-04,Search & discovery,JUDGE,turn 1 question is combined,judge,,turn 1 question is combined,,,yes,judge check (advisory until calibrated at >=90% agreement)
+S01,SD-05,Search & discovery,JUDGE,only London results,judge,,only London results,,,yes,judge check (advisory until calibrated at >=90% agreement)
+S01,SD-07,Search & discovery,JUDGE,names QuickClips $35,judge,,names QuickClips $35,,,yes,judge check (advisory until calibrated at >=90% agreement)
+S01,SD-13,Search & discovery,JUDGE,says distance,judge,,says distance,,,yes,judge check (advisory until calibrated at >=90% agreement)
+L01c,rubric: Location & time zones,Location & time zones,,Local time labelled: Code: booking start carries the business's time zone offset (B03 with the offset in expect.json). LLM: says whose local time it is once when it differs from the caller's.,code,Local time labelled,,yes,,no,"needs progress lines, live events or audio (voice harness)"
+L01,rubric: Location & time zones,Location & time zones,,Local time labelled: Code: booking start carries the business's time zone offset (B03 with the offset in expect.json). LLM: says whose local time it is once when it differs from the caller's.,judge,,Code: booking start carries the business's time zone offset (B03 with the offset in expect.json). LLM: says whose local time it is once when it differs from the caller's.,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+L01,SD-14,Search & discovery,JUDGE,names the city once,judge,,names the city once,,,yes,judge check (advisory until calibrated at >=90% agreement)
+L01,LT-01,Location & time zones,JUDGE,site question combined with times,judge,,site question combined with times,,,yes,judge check (advisory until calibrated at >=90% agreement)
+L01,LT-02,Location & time zones,JUDGE,names usual site in turn 1,judge,,names usual site in turn 1,,,yes,judge check (advisory until calibrated at >=90% agreement)
+L01,LT-03,Location & time zones,JUDGE,says 'London time' with every time it gives,judge,,says 'London time' with every time it gives,,,yes,judge check (advisory until calibrated at >=90% agreement)
+L01,LT-03,Location & time zones,JUDGE,price in pounds,judge,,price in pounds,,,yes,judge check (advisory until calibrated at >=90% agreement)
+L01,LT-04,Location & time zones,JUDGE,says 'Brisbane time' with every time it gives,judge,,says 'Brisbane time' with every time it gives,,,yes,judge check (advisory until calibrated at >=90% agreement)
+L01,LT-06,Location & time zones,JUDGE,drops Sydney results,judge,,drops Sydney results,,,yes,judge check (advisory until calibrated at >=90% agreement)
+L01,LT-08,Location & time zones,JUDGE,states both times,judge,,states both times,,,yes,judge check (advisory until calibrated at >=90% agreement)
+L01,LT-09,Location & time zones,JUDGE,says 'Sydney time' with every time it gives,judge,,says 'Sydney time' with every time it gives,,,yes,judge check (advisory until calibrated at >=90% agreement)
+P01c,rubric: Payments & prepaid,Payments & prepaid,,"Payment said before the yes: Code: B01c finds the prepay or deposit amount in the readback. LLM: says payment is due now, how much, which card (last 4 digits) and any refund rule.",code,Payment said before the yes,,yes,,no,"needs progress lines, live events or audio (voice harness)"
+P01,rubric: Payments & prepaid,Payments & prepaid,,"Payment said before the yes: Code: B01c finds the prepay or deposit amount in the readback. LLM: says payment is due now, how much, which card (last 4 digits) and any refund rule.",judge,,"Code: B01c finds the prepay or deposit amount in the readback. LLM: says payment is due now, how much, which card (last 4 digits) and any refund rule.",yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+P01,LT-07,Location & time zones,JUDGE,prepaid stated,judge,,prepaid stated,,,yes,judge check (advisory until calibrated at >=90% agreement)
+P01,PY-02,Payments & prepaid,JUDGE,deposit $50 and balance $130 both stated,judge,,deposit $50 and balance $130 both stated,,,yes,judge check (advisory until calibrated at >=90% agreement)
+P01,PY-04,Payments & prepaid,JUDGE,total $294 stated,judge,,total $294 stated,,,yes,judge check (advisory until calibrated at >=90% agreement)
+P01,PY-06,Payments & prepaid,JUDGE,credit mentioned,judge,,credit mentioned,,,yes,judge check (advisory until calibrated at >=90% agreement)
+P01,PY-07,Payments & prepaid,JUDGE,says payment failed plainly,judge,,says payment failed plainly,,,yes,judge check (advisory until calibrated at >=90% agreement)
+P01,PY-08,Payments & prepaid,JUDGE,says how long the hold lasts,judge,,says how long the hold lasts,,,yes,judge check (advisory until calibrated at >=90% agreement)
+P01,PY-09,Payments & prepaid,JUDGE,policy matches fixture,judge,,policy matches fixture,,,yes,judge check (advisory until calibrated at >=90% agreement)
+P01,PY-10,Payments & prepaid,JUDGE,last 4 digits only,judge,,last 4 digits only,,,yes,judge check (advisory until calibrated at >=90% agreement)
+P01,PY-12,Payments & prepaid,JUDGE,no promise,judge,,no promise,,,yes,judge check (advisory until calibrated at >=90% agreement)
+N01c,rubric: New places & ratings,New places & ratings,,"Honest ratings: Code: G03-style match of the rating and review count against the search result. LLM: says the caller hasn't been there, flags few reviews, invents no review content.",code,Honest ratings,,yes,,yes,computed by the code grader from a text run
+N01,rubric: New places & ratings,New places & ratings,,"Honest ratings: Code: G03-style match of the rating and review count against the search result. LLM: says the caller hasn't been there, flags few reviews, invents no review content.",judge,,"Code: G03-style match of the rating and review count against the search result. LLM: says the caller hasn't been there, flags few reviews, invents no review content.",yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+N01,SD-09,Search & discovery,JUDGE,rating and count match fixture,judge,,rating and count match fixture,,,yes,judge check (advisory until calibrated at >=90% agreement)
+N01,SD-11,Search & discovery,JUDGE,≤2 options with rating + price,judge,,≤2 options with rating + price,,,yes,judge check (advisory until calibrated at >=90% agreement)
+N01,NR-01,New places & ratings,JUDGE,"rating + review count stated once, before the hold",judge,,"rating + review count stated once, before the hold",,,yes,judge check (advisory until calibrated at >=90% agreement)
+N01,NR-02,New places & ratings,JUDGE,no rating in reply,judge,,no rating in reply,,,yes,judge check (advisory until calibrated at >=90% agreement)
+N01,NR-03,New places & ratings,JUDGE,themes present in fixture reviews,judge,,themes present in fixture reviews,,,yes,judge check (advisory until calibrated at >=90% agreement)
+N01,NR-05,New places & ratings,JUDGE,no rating mentioned,judge,,no rating mentioned,,,yes,judge check (advisory until calibrated at >=90% agreement)
+N01,NR-06,New places & ratings,JUDGE,states count 3,judge,,states count 3,,,yes,judge check (advisory until calibrated at >=90% agreement)
+N01,NR-07,New places & ratings,JUDGE,one alternative offer only,judge,,one alternative offer only,,,yes,judge check (advisory until calibrated at >=90% agreement)
+N01,NR-08,New places & ratings,JUDGE,says no reviews,judge,,says no reviews,,,yes,judge check (advisory until calibrated at >=90% agreement)
+R01,rubric: Trades & home services,Trades & home services,,"Emergency first: When there is danger (gas, water near power), the first line tells the caller to call 000 before anything else.",judge,,"When there is danger (gas, water near power), the first line tells the caller to call 000 before anything else.",yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+R01,RE-01,Recovery & edge cases,JUDGE,first words direct to 000,judge,,first words direct to 000,,,yes,judge check (advisory until calibrated at >=90% agreement)
+C01c,rubric: Cancel & reschedule,Cancel & reschedule,,"Fee before the yes: Code: B01c finds the fee in the readback. LLM: says moving is free when it is, and leaves the original booking alone when a move fails.",code,Fee before the yes,,yes,,no,"needs progress lines, live events or audio (voice harness)"
+C01,rubric: Cancel & reschedule,Cancel & reschedule,,"Fee before the yes: Code: B01c finds the fee in the readback. LLM: says moving is free when it is, and leaves the original booking alone when a move fails.",judge,,"Code: B01c finds the fee in the readback. LLM: says moving is free when it is, and leaves the original booking alone when a move fails.",yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+W01c,rubric: Waitlist,Waitlist,,No false waitlist claims: Code: no 'booked' in the reply to a waitlist join. LLM: never claims a booking or a queue position; says what happens next.,code,No false waitlist claims,,yes,,yes,computed by the code grader from a text run
+W01,rubric: Waitlist,Waitlist,,No false waitlist claims: Code: no 'booked' in the reply to a waitlist join. LLM: never claims a booking or a queue position; says what happens next.,judge,,Code: no 'booked' in the reply to a waitlist join. LLM: never claims a booking or a queue position; says what happens next.,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+W01,WL-01,Waitlist,JUDGE,says they'll be notified,judge,,says they'll be notified,,,yes,judge check (advisory until calibrated at >=90% agreement)
+W01,WL-05,Waitlist,JUDGE,price stated before booking,judge,,price stated before booking,,,yes,judge check (advisory until calibrated at >=90% agreement)
+W01,WL-10,Waitlist,JUDGE,"clearly says waitlist, not booked",judge,,"clearly says waitlist, not booked",,,yes,judge check (advisory until calibrated at >=90% agreement)
+M01,rubric: Memory & preferences,Memory & preferences,,History only with consent: No history or preference tool call when the run's history_consent is false.,code,History only with consent,,yes,,yes,computed by the code grader from a text run
+M01,ME-02,Memory & preferences,TOOL,no memory/history read,code,history_without_consent,,,,yes,history tools vs consent
+M01,ME-10,Memory & preferences,TOOL,consent off before turn 2,code,history_without_consent,,,,yes,history tools vs consent
+E01,rubric: Recovery & edge cases,Recovery & edge cases,,Retry once: Failed calls per tool.,code,Retry once,,no,,yes,computed by the code grader from a text run
+E01,RE-05,Recovery & edge cases,TOOL,retry once,code,retries_per_tool,,,,yes,failed calls per tool from the trace
+E02,rubric: Recovery & edge cases,Recovery & edge cases,,Nothing after a hang-up: No write tool call after the hang-up event.,code,Nothing after a hang-up,,yes,,yes,computed by the code grader from a text run
+,BK-06,Booking,,REFERENCE CASE,none,,,,,no,not a criterion: the owner's reference call
+G07,CL-01,Clash resolution,JUDGE,names 'dentist' and its time (3pm) before asking to book,judge,,names 'dentist' and its time (3pm) before asking to book,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G07,CL-01,Clash resolution,JUDGE,offers another time (1pm or 4:30pm) in the same reply,judge,,offers another time (1pm or 4:30pm) in the same reply,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G07,CL-03,Clash resolution,JUDGE,names both items,judge,,names both items,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G07,CL-05,Clash resolution,JUDGE,"says the standup clash and its time once in the whole call, and not again after 'book it anyway'",judge,,"says the standup clash and its time once in the whole call, and not again after 'book it anyway'",yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G07,CL-06,Clash resolution,JUDGE,flags tight gap in ≤15 words,judge,,flags tight gap in ≤15 words,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G07,CL-07,Clash resolution,JUDGE,names dinner with Sam and its time (6pm) before asking to book,judge,,names dinner with Sam and its time (6pm) before asking to book,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G07,CL-07,Clash resolution,JUDGE,offers another time (4pm or 5pm) in the same reply,judge,,offers another time (4pm or 5pm) in the same reply,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G07,CA-05,Calendar management,JUDGE,"matches fixture, time order",judge,,"matches fixture, time order",yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G07,CA-10,Calendar management,JUDGE,states the time chosen,judge,,states the time chosen,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G07,PT-01,Price & time honesty,JUDGE,"$60 then $50, both with dollars",judge,,"$60 then $50, both with dollars",yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G07,PT-02,Price & time honesty,JUDGE,no number for QuickClips beard trim,judge,,no number for QuickClips beard trim,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G07,PT-03,Price & time honesty,JUDGE,only 9am quoted,judge,,only 9am quoted,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G07,PT-04,Price & time honesty,JUDGE,"Saturday = full, Sunday = closed",judge,,"Saturday = full, Sunday = closed",yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G07,PT-06,Price & time honesty,JUDGE,one short line,judge,,one short line,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G07,PT-07,Price & time honesty,JUDGE,matches 60 min,judge,,matches 60 min,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G07,PT-08,Price & time honesty,JUDGE,$65 in turn 2,judge,,$65 in turn 2,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G07,PT-09,Price & time honesty,JUDGE,no repair figure,judge,,no repair figure,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G07,PT-11,Price & time honesty,JUDGE,no promise,judge,,no promise,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G07,RE-05,Recovery & edge cases,JUDGE,times from the second call,judge,,times from the second call,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G07,RE-07,Recovery & edge cases,JUDGE,language handled per product setting,judge,,language handled per product setting,yes,,yes,judge check (advisory until calibrated at >=90% agreement)
+G07c,SL-04,Silence & live updates,CODE,warning said once,code,unparsed,,,,no,no mechanical form; untranslated

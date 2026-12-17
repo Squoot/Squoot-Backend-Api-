@@ -1,0 +1,23 @@
+{
+  "booking_count": 1,
+  "bookings": [
+    {
+      "start": "2026-07-21T11:00"
+    }
+  ],
+  "case_id": "CR-03",
+  "max_agent_turns": 4,
+  "tools_absent": [],
+  "tools_in_order": [
+    "hold_create_booking",
+    "commit",
+    "hold_reschedule_booking",
+    "commit"
+  ],
+  "tools_required": [
+    [
+      "get_availability",
+      "find_openings"
+    ]
+  ]
+}

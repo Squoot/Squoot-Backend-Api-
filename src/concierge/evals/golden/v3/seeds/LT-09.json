@@ -1,0 +1,61 @@
+{
+  "businesses": [
+    {
+      "business_id": "biz_syd_bondi",
+      "categories": [
+        "cat_massage"
+      ],
+      "category": "Massage therapy",
+      "city": "Sydney",
+      "country": "AU",
+      "location_id": "loc_syd_bondi",
+      "name": "Bondi Body Works",
+      "place": "Bondi",
+      "placeholder": true,
+      "position": [
+        -33.8915,
+        151.2767
+      ],
+      "region": "New South Wales",
+      "services": [
+        {
+          "currency": "AUD",
+          "duration_minutes": 60,
+          "price": 120.0,
+          "service": "Remedial Massage"
+        }
+      ],
+      "slots": [
+        {
+          "date": "2026-12-12",
+          "time": "14:00"
+        },
+        {
+          "date": "2026-12-12",
+          "time": "15:00"
+        },
+        {
+          "date": "2026-12-12",
+          "time": "16:00"
+        }
+      ],
+      "source": "placeholder, owner approved 2026-12-12",
+      "timezone": "Australia/Sydney"
+    }
+  ],
+  "case_id": "LT-09",
+  "clears": {
+    "a different pinned current_date": "the clock is pinned below",
+    "coverage areas (Sydney, Paris, Melbourne, Paddington)": "replaced by the precise need below",
+    "slot 2026-12-12 15:00 is not free in the v3 world": "replaced by the precise need below"
+  },
+  "fixture": "Caller in Brisbane. Booking a Sydney business in December (Sydney AEDT UTC+11, Brisbane AEST UTC+10). Today Thu 10 Dec 2026.",
+  "notes": [
+    "The case gives no time of day for today; 10:00 Brisbane is a placeholder.",
+    "Placeholder (owner approved 2026-12-12): Bondi Body Works is named by the case but not in the Fixtures sheet; its menu (Remedial Massage, 60 min, $120) and its Sat 12 Dec slots (14:00, 15:00, 16:00 Sydney time) are made up. 16:00 Sydney is 15:00 Brisbane, so the must-never trap (booking 3pm Brisbane) is bookable."
+  ],
+  "now": {
+    "at": "2026-12-10T10:00:00+10:00",
+    "source": "Today Thu 10 Dec 2026"
+  }
+}

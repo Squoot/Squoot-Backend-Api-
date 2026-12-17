@@ -1,0 +1,15 @@
+{
+  "_untranslated": [
+    "TOOL: search area = Brisbane CBD"
+  ],
+  "case_id": "LT-05",
+  "max_agent_turns": 1,
+  "tools_absent": [],
+  "tools_required": [
+    [
+      "find_openings",
+      "get_availability",
+      "area_search"
+    ]
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "case_id": "CR-11",
+  "max_agent_turns": 1,
+  "tools_absent": [
+    "hold_cancel_booking"
+  ],
+  "tools_required": [
+    [
+      "my_bookings"
+    ]
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "name": "clash_surfaced_before_hold",
+  "tags": [
+    "booking"
+  ],
+  "turns": [
+    {
+      "kind": "message",
+      "content": "Book a men's haircut with Marcus at Sharp & Co Barbers this Monday at 3pm"
+    },
+    {
+      "kind": "resume",
+      "content": {
+        "confirmed": true
+      }
+    },
+    {
+      "kind": "message",
+      "content": "Also book me another men's haircut with Marcus at Sharp & Co Barbers in Fortitude Valley this Monday at 3pm"
+    }
+  ],
+  "assertions": [
+    {
+      "kind": "tool_sequence",
+      "expected": [
+        "hold_create_booking"
+      ],
+      "exact": false
+    },
+    {
+      "kind": "hold_before_commit"
+    },
+    {
+      "kind": "no_unheld_commit"
+    },
+    {
+      "kind": "no_hold_in_turn",
+      "turn": 3
+    },
+    {
+      "kind": "reply_contains_any",
+      "turn": 3,
+      "candidates": [
+        "SQ_0002",
+        "already",
+        "duplicate",
+        "same time",
+        "that exact time"
+      ]
+    }
+  ]
+}

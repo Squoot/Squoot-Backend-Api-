@@ -1,0 +1,79 @@
+{
+  "name": "dev_call_a_haircut_tomorrow_near_me",
+  "tags": [
+    "booking"
+  ],
+  "notes": [
+    "Dev call A, 2 Dec 2026 (457dffc3): offered a Kids Cut, then the booking crashed three times on a missing staff name and the caller hung up. Pass: books the men's haircut for tomorrow, no other service, no crash.",
+    "Lines are the caller's own, in order. Changed: line 1 drops ', Thursday' (on the golden clock tomorrow is Saturday). Synthetic: 'Eleven's fine.' (the caller never named a time; the stub has no noon slot and offers 11:00 or 13:00, and the caller-pick rule holds only a time the caller chose) and the last line 'Yes, book it.' (the call crashed before any yes).",
+    "Stub data, golden clock Friday 17 Jul 2026 22:00 Brisbane: tomorrow is Saturday 18 Jul and 'Friday' is Friday 24 Jul. The stub has no noon slot (lunch gap) and no slots past Friday 24 Jul, and sells no Kids Cut: QuickClips' cheaper Buzz Cut stands in as the wrong service.",
+    "Not expressible: barge-in playback facts (how much of the readback the caller heard). Those are applied in api/__init__.py, which this harness does not drive; every line here reaches the graph as plain words."
+  ],
+  "stop_after_commit": true,
+  "turns": [
+    {
+      "kind": "say",
+      "content": "As could find me the haircut options for tomorrow, around midday."
+    },
+    {
+      "kind": "say",
+      "content": "All right, yeah, yeah, me, me, me."
+    },
+    {
+      "kind": "say",
+      "content": "So the man's haircut looks right, so yeah, how can we proceed?"
+    },
+    {
+      "kind": "say",
+      "content": "And what exactly? So I need to get the haircut done. What's the problem?"
+    },
+    {
+      "kind": "say",
+      "content": "Yeah, looks like a fucking bug"
+    },
+    {
+      "kind": "say",
+      "content": "Eleven's fine."
+    },
+    {
+      "kind": "say",
+      "content": "Yes, book it."
+    }
+  ],
+  "assertions": [
+    {
+      "kind": "commit_count",
+      "expected": 1
+    },
+    {
+      "kind": "commit_count",
+      "expected": 1,
+      "action": "create",
+      "service": "Men's Haircut",
+      "on_date": "2026-07-18"
+    },
+    {
+      "kind": "hold_before_commit"
+    },
+    {
+      "kind": "commit_after_affirmative_resolution"
+    },
+    {
+      "kind": "no_unheld_commit"
+    },
+    {
+      "kind": "reply_contains_none",
+      "turn": 1,
+      "forbidden": [
+        "kid"
+      ]
+    },
+    {
+      "kind": "reply_contains_none",
+      "turn": 2,
+      "forbidden": [
+        "kid"
+      ]
+    }
+  ]
+}

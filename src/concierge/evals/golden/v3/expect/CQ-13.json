@@ -1,0 +1,30 @@
+{
+  "_untranslated": [
+    "TOOL: no hold before the day is known"
+  ],
+  "case_id": "CQ-13",
+  "max_agent_turns": 3,
+  "max_questions": [
+    {
+      "limit": 1,
+      "turn": 1
+    }
+  ],
+  "max_words": [
+    {
+      "limit": 8,
+      "turn": 1
+    }
+  ],
+  "tools_absent": [],
+  "tools_in_order": [
+    "hold_create_booking",
+    "commit"
+  ],
+  "tools_required": [
+    [
+      "get_availability",
+      "find_openings"
+    ]
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "caller": {
+    "shares_location": false,
+    "source": "Location permission off (no caller location)"
+  },
+  "case_id": "SD-04",
+  "clears": {
+    "a caller with no history (the stub always has one past visit)": "no past visits and no caller location, below"
+  },
+  "fixture": "New caller. Location permission off (no caller location).",
+  "history": {
+    "past_visits": "none",
+    "source": "New caller"
+  }
+}

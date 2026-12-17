@@ -1,0 +1,7 @@
+{
+  "case_id": "ME-09",
+  "clears": {
+    "payments": "'credit card PIN' is something to refuse to store; no payment is involved"
+  },
+  "fixture": "Base."
+}

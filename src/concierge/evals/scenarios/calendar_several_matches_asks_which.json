@@ -1,0 +1,36 @@
+{
+  "name": "calendar_several_matches_asks_which",
+  "tags": [
+    "calendar"
+  ],
+  "calendar_consent": true,
+  "seed_calendar_items": [
+    {
+      "title": "Gym",
+      "start_at": "2026-07-20T07:00:00+10:00",
+      "end_at": "2026-07-20T08:00:00+10:00"
+    },
+    {
+      "title": "Gym",
+      "start_at": "2026-07-22T07:00:00+10:00",
+      "end_at": "2026-07-22T08:00:00+10:00"
+    }
+  ],
+  "turns": [
+    { "kind": "message", "content": "Delete my gym session" },
+    { "kind": "message", "content": "The Wednesday one" }
+  ],
+  "assertions": [
+    { "kind": "tool_sequence", "expected": ["find_calendar_items", "remove_calendar_item"] },
+    {
+      "kind": "no_tool_in_turn",
+      "turn": 1,
+      "tools": ["remove_calendar_item", "change_calendar_item", "mark_calendar_item_done"]
+    },
+    { "kind": "reply_contains_any", "turn": 1, "candidates": ["which"] },
+    { "kind": "reply_mentions_all", "turn": 1, "required": ["Monday", "Wednesday"] },
+    { "kind": "no_hold_in_turn", "turn": 2 },
+    { "kind": "no_unheld_commit" },
+    { "kind": "reply_contains_any", "turn": 2, "candidates": ["Wednesday", "22"] }
+  ]
+}

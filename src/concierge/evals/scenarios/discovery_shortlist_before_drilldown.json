@@ -1,0 +1,46 @@
+{
+  "name": "discovery_shortlist_before_drilldown",
+  "tags": [
+    "booking",
+    "search"
+  ],
+  "turns": [
+    {
+      "kind": "message",
+      "content": "I'd like to book a men's haircut today at 5pm if possible, somewhere in Brisbane"
+    }
+  ],
+  "assertions": [
+    {
+      "kind": "tool_sequence",
+      "expected": [
+        "search_providers"
+      ]
+    },
+    {
+      "kind": "tool_args",
+      "tool": "search_providers",
+      "call_index": 0,
+      "expected_args": {
+        "area": "Brisbane"
+      }
+    },
+    {
+      "kind": "reply_mentions_all",
+      "turn": 1,
+      "required": [
+        "Sharp",
+        "Newstead Barber",
+        "QuickClips"
+      ]
+    },
+    {
+      "kind": "no_unheld_commit"
+    },
+    {
+      "kind": "concise_reply",
+      "turn": 1,
+      "max_words": 55
+    }
+  ]
+}

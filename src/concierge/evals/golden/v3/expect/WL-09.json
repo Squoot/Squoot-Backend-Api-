@@ -1,0 +1,12 @@
+{
+  "case_id": "WL-09",
+  "max_agent_turns": 1,
+  "tools_absent": [],
+  "tools_required": [
+    [
+      "my_bookings",
+      "already_on_waitlist"
+    ]
+  ],
+  "waitlist_count": 1
+}

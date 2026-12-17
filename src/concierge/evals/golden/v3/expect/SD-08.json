@@ -1,0 +1,14 @@
+{
+  "_untranslated": [
+    "TOOL: find_openings from current time"
+  ],
+  "case_id": "SD-08",
+  "max_agent_turns": 1,
+  "tools_absent": [],
+  "tools_required": [
+    [
+      "find_openings",
+      "get_availability"
+    ]
+  ]
+}

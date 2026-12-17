@@ -1,0 +1,23 @@
+{
+  "case_id": "CL-03",
+  "max_agent_turns": 1,
+  "tools_absent": [
+    "hold_create_booking",
+    "hold_reschedule_booking",
+    "hold_cancel_booking",
+    "hold_join_waitlist",
+    "add_calendar_item",
+    "change_calendar_item",
+    "mark_calendar_item_done",
+    "remove_calendar_item",
+    "remember_preference",
+    "forget_preference"
+  ],
+  "tools_required": [
+    [
+      "check_schedule_conflicts",
+      "hold_create_booking",
+      "hold_reschedule_booking"
+    ]
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "bookings": [
+    {
+      "business_id": "biz_salon_2",
+      "location_id": "loc_bne_westend",
+      "owner": "caller",
+      "service": "Men's Haircut",
+      "source": "QuickClips booking 14:00",
+      "staff_name": "Any stylist",
+      "start_at": "2026-07-18T14:00:00+10:00"
+    }
+  ],
+  "calendar_items": [
+    {
+      "end_at": "2026-07-18T09:15:00+10:00",
+      "kind": "reminder",
+      "source": "'Call Mum' 09:00 (if added)",
+      "start_at": "2026-07-18T09:00:00+10:00",
+      "title": "Call Mum"
+    }
+  ],
+  "case_id": "CA-05",
+  "clears": {
+    "case-specific fixture override (not generated)": "the reminder and the QuickClips booking, below"
+  },
+  "fixture": "Base. Sat 18 Jul: 'Call Mum' 09:00 (if added), QuickClips booking 14:00.",
+  "notes": [
+    "'Call Mum' is planted as added. A reminder needs an end in the calendar seed: 15 minutes is a placeholder.",
+    "The service of the QuickClips booking is not given: men's haircut (QuickClips' first) is a placeholder."
+  ]
+}

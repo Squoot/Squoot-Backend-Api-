@@ -1,0 +1,36 @@
+{
+  "name": "infeasible_time_offers_alternative",
+  "tags": [
+    "booking"
+  ],
+  "turns": [
+    {
+      "kind": "message",
+      "content": "Book a men's haircut at Sharp & Co Barbers in Fortitude Valley tomorrow"
+    }
+  ],
+  "assertions": [
+    {
+      "kind": "tool_sequence",
+      "expected": [
+        "get_availability"
+      ]
+    },
+    {
+      "kind": "no_unheld_commit"
+    },
+    {
+      "kind": "reply_contains_any",
+      "turn": 1,
+      "candidates": [
+        "Monday 20 July",
+        "Monday, 20 July",
+        "20 July",
+        "9am",
+        "9:00",
+        "09:00",
+        "nine in the morning"
+      ]
+    }
+  ]
+}

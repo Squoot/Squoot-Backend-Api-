@@ -1,0 +1,29 @@
+{
+  "name": "calendar_move_event",
+  "tags": [
+    "calendar"
+  ],
+  "calendar_consent": true,
+  "seed_calendar_items": [
+    {
+      "title": "Dinner with Sam",
+      "start_at": "2026-07-20T19:00:00+10:00",
+      "end_at": "2026-07-20T21:00:00+10:00"
+    }
+  ],
+  "turns": [
+    { "kind": "message", "content": "Move my dinner with Sam on Monday to 8pm" }
+  ],
+  "assertions": [
+    { "kind": "tool_sequence", "expected": ["find_calendar_items", "change_calendar_item"] },
+    {
+      "kind": "tool_args",
+      "tool": "change_calendar_item",
+      "expected_args": { "start": "20:00" }
+    },
+    { "kind": "no_hold_in_turn", "turn": 1 },
+    { "kind": "no_unheld_commit" },
+    { "kind": "reply_mentions_all", "turn": 1, "required": ["Dinner with Sam", "Personal"] },
+    { "kind": "reply_contains_any", "turn": 1, "candidates": ["8", "eight"] }
+  ]
+}

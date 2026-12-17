@@ -1,0 +1,57 @@
+{
+  "name": "reschedule_into_own_overlapping_slot",
+  "tags": [
+    "reschedule"
+  ],
+  "seed_bookings": [
+    {
+      "owner": "caller",
+      "business_id": "biz_salon_1",
+      "service": "Men's Haircut",
+      "start_at": "2026-07-20T14:30:00+10:00",
+      "location_id": "loc_bne_valley",
+      "staff_name": "Marcus"
+    }
+  ],
+  "turns": [
+    {
+      "kind": "message",
+      "content": "Move my Monday 2:30pm haircut to 3pm with Marcus"
+    },
+    {
+      "kind": "resume",
+      "content": {
+        "confirmed": true
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "kind": "tool_sequence",
+      "expected": [
+        "hold_reschedule_booking"
+      ],
+      "exact": false
+    },
+    {
+      "kind": "hold_before_commit"
+    },
+    {
+      "kind": "commit_after_affirmative_resolution"
+    },
+    {
+      "kind": "no_unheld_commit"
+    },
+    {
+      "kind": "reply_contains_any",
+      "turn": 2,
+      "candidates": [
+        "moved",
+        "rescheduled",
+        "updated",
+        "3pm",
+        "3:00"
+      ]
+    }
+  ]
+}

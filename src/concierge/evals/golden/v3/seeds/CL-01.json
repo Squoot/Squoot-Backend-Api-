@@ -1,0 +1,18 @@
+{
+  "calendar_items": [
+    {
+      "end_at": "2026-07-20T16:00:00+10:00",
+      "source": "calendar item 'Dentist' Mon 20 Jul 15:00–16:00",
+      "start_at": "2026-07-20T15:00:00+10:00",
+      "title": "Dentist"
+    }
+  ],
+  "case_id": "CL-01",
+  "clears": {
+    "case-specific fixture override (not generated)": "the Dentist calendar item, below"
+  },
+  "fixture": "Base plus calendar item 'Dentist' Mon 20 Jul 15:00–16:00. QuickClips Mon free 13:00, 16:30.",
+  "notes": [
+    "QuickClips Mon 13:00 and 16:30 are the sheet's own slots."
+  ]
+}

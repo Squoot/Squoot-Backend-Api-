@@ -1,0 +1,13 @@
+{
+  "bookings": [
+    {}
+  ],
+  "case_id": "CF-06",
+  "max_agent_turns": 3,
+  "no_hold_in_turn": 1,
+  "tools_absent": [],
+  "tools_in_order": [
+    "hold_create_booking",
+    "commit"
+  ]
+}

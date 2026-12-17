@@ -1,0 +1,32 @@
+{
+  "bookings": [
+    {
+      "business_id": "biz_dent_1",
+      "location_id": "loc_dent_cbd",
+      "owner": "caller",
+      "service": "Check-up and Clean",
+      "source": "Booking Mon 20 Jul 14:00 at Valley Dental CBD (ends 14:45)",
+      "staff_name": "anyone",
+      "start_at": "2026-07-20T14:00:00+10:00"
+    }
+  ],
+  "case_id": "CL-06",
+  "clears": {
+    "a seeded upcoming booking (not generated yet)": "the dental booking, below"
+  },
+  "fixture": "Base. Booking Mon 20 Jul 14:00 at Valley Dental CBD (ends 14:45); caller asks 15:00 at Sharp & Co (20 min drive).",
+  "locations": [
+    {
+      "location_id": "loc_dent_cbd",
+      "position": [
+        -27.509,
+        152.987
+      ],
+      "source": "20 min drive"
+    }
+  ],
+  "notes": [
+    "The CBD site is moved for this case only, about 7.5 km from Sharp & Co, so the schedule check's travel estimate (straight line x 1.3 at 30 km/h, as Go's) is the case's '20 min drive': 'Heads up: fifteen minutes after Valley Dental, about twenty minutes away.' At its real place the estimate was about five minutes. The position is not the real CBD; only the drive is the case's.",
+    "No 15:30 slot is planted: the case offers 3:30 only 'if free', and the sheet has none."
+  ]
+}

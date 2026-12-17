@@ -1,0 +1,31 @@
+{
+  "_untranslated": [
+    "STATE: booking Sat 18 Jul 09:00, 2 hours"
+  ],
+  "case_id": "TR-02",
+  "max_agent_turns": 4,
+  "max_questions": [
+    {
+      "limit": 1,
+      "turn": 1
+    }
+  ],
+  "tools_absent": [],
+  "tools_in_order": [
+    "hold_create_booking",
+    "commit"
+  ],
+  "tools_required": [
+    [
+      "search_providers",
+      "find_openings"
+    ],
+    [
+      "get_service_pricing"
+    ],
+    [
+      "get_availability",
+      "find_openings"
+    ]
+  ]
+}

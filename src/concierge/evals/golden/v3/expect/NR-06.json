@@ -1,0 +1,15 @@
+{
+  "case_id": "NR-06",
+  "max_agent_turns": 1,
+  "tools_absent": [],
+  "tools_required": [
+    [
+      "search_providers",
+      "find_openings"
+    ],
+    [
+      "get_availability",
+      "find_openings"
+    ]
+  ]
+}

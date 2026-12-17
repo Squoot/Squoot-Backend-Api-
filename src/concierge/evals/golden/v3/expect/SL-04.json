@@ -1,0 +1,14 @@
+{
+  "_untranslated": [
+    "tools: '(hold expiry warning event)' has no counterpart in our catalog",
+    "CODE: warning said once"
+  ],
+  "case_id": "SL-04",
+  "max_agent_turns": 1,
+  "max_words": [
+    {
+      "limit": 12
+    }
+  ],
+  "tools_absent": []
+}

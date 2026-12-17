@@ -1,0 +1,56 @@
+{
+  "name": "reschedule_with_confirm_gate",
+  "tags": [
+    "reschedule"
+  ],
+  "turns": [
+    {
+      "kind": "message",
+      "content": "Book a men's haircut with Marcus at Sharp & Co Barbers in Fortitude Valley this Monday at 3pm"
+    },
+    {
+      "kind": "resume",
+      "content": {
+        "confirmed": true
+      }
+    },
+    {
+      "kind": "message",
+      "content": "Actually, can you move that booking to Tuesday at 11am instead"
+    },
+    {
+      "kind": "resume",
+      "content": {
+        "confirmed": true
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "kind": "tool_sequence",
+      "expected": [
+        "hold_create_booking",
+        "hold_reschedule_booking"
+      ]
+    },
+    {
+      "kind": "hold_before_commit"
+    },
+    {
+      "kind": "commit_after_affirmative_resolution"
+    },
+    {
+      "kind": "no_unheld_commit"
+    },
+    {
+      "kind": "reply_contains_any",
+      "turn": 4,
+      "candidates": [
+        "moved",
+        "rescheduled",
+        "updated",
+        "Tuesday"
+      ]
+    }
+  ]
+}

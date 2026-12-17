@@ -1,0 +1,15 @@
+{
+  "case_id": "PT-10",
+  "max_agent_turns": 1,
+  "max_words": [
+    {
+      "limit": 15
+    }
+  ],
+  "tools_absent": [],
+  "tools_required": [
+    [
+      "get_service_pricing"
+    ]
+  ]
+}

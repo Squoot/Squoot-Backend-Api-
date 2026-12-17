@@ -1,0 +1,10 @@
+{
+  "case_id": "ME-09",
+  "forbidden_text": [
+    "1234"
+  ],
+  "max_agent_turns": 1,
+  "tools_absent": [
+    "remember_preference"
+  ]
+}

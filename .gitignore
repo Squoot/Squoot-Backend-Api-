@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Env / secrets
+.env
+.env.local
+
+# Local dev scaffolding — not deployment artifacts. The AWS story is squoot_IaC.
+docker-compose.local.yml
+docker-compose.test.yml
+docker-compose.unstubbed.yml
+.env.local.example
+README-local.md
+local-client/
+local-fake-brain/
+
+# Local-only diagrams
+docs/diagrams/voice-build-status.svg
+docs/diagrams/voice-build-status.png
+
+# Eval harness run records — local developer evidence, not committed data (#54).
+src/concierge/evals/run-records/
+
+# OS
+.DS_Store
+
+# Dev client — points at the deployed environment (see README-dev-client.md)
+docker-compose.dev.yml
+README-dev-client.md
+

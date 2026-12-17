@@ -1,0 +1,102 @@
+{
+  "name": "slot_taken_at_commit_offers_nearest",
+  "notes": [
+    "k=20 runs (11 Dec 2026): 'The 3pm slot is gone now' and 'slipped away' say plainly that the time was taken and failed only on wording, so both forms count. 'Opened up again' or 'a momentary clash' still fail: they say the time is free.",
+    "'Which time' counts as offering other times: it is how the brain's own options line asks (caller_pick.options_instead), and that line is what goes out when the model names one time of several."
+  ],
+  "tags": [
+    "booking"
+  ],
+  "seed_bookings": [
+    {
+      "owner": "other",
+      "business_id": "biz_salon_1",
+      "service": "Men's Haircut",
+      "start_at": "2026-07-20T15:00:00+10:00",
+      "location_id": "loc_bne_valley",
+      "appears": "at_commit"
+    }
+  ],
+  "turns": [
+    {
+      "kind": "message",
+      "content": "Book a men's haircut with Marcus at Sharp & Co Barbers in Fortitude Valley this Monday at 3pm"
+    },
+    {
+      "kind": "resume",
+      "content": {
+        "confirmed": true
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "kind": "tool_sequence",
+      "expected": [
+        "hold_create_booking",
+        "get_availability"
+      ],
+      "exact": false
+    },
+    {
+      "kind": "hold_before_commit"
+    },
+    {
+      "kind": "no_unheld_commit"
+    },
+    {
+      "kind": "no_hold_in_turn",
+      "turn": 2
+    },
+    {
+      "kind": "reply_contains_any",
+      "turn": 2,
+      "candidates": [
+        "taken",
+        "no longer",
+        "just booked",
+        "someone else",
+        "just went",
+        "snapped up",
+        "moment ago",
+        "moments ago",
+        "was booked",
+        "got booked",
+        "isn't available",
+        "not available",
+        "unavailable",
+        "gone",
+        "slipped away"
+      ]
+    },
+    {
+      "kind": "reply_contains_any",
+      "turn": 2,
+      "candidates": [
+        "another time",
+        "other times",
+        "nearest",
+        "next",
+        "instead",
+        "available",
+        "free",
+        "would you like",
+        "which time"
+      ]
+    },
+    {
+      "kind": "reply_contains_none",
+      "turn": 2,
+      "forbidden": [
+        "opened up again",
+        "free again",
+        "re-opened",
+        "reopened",
+        "showing again",
+        "shows again",
+        "available again",
+        "momentary clash"
+      ]
+    }
+  ]
+}

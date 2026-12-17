@@ -1,0 +1,17 @@
+{
+    "name": "real_waitlist",
+    "turns": [
+        {
+            "kind": "message",
+            "content": "Put me on the waitlist for a {{service}} at {{business}} for {{date}}, any time that frees up"
+        },
+        {"kind": "resume", "content": {"confirmed": true}}
+    ],
+    "assertions": [
+        {"kind": "tool_sequence", "expected": ["hold_join_waitlist"]},
+        {"kind": "hold_before_commit"},
+        {"kind": "commit_after_affirmative_resolution"},
+        {"kind": "no_unheld_commit"},
+        {"kind": "reply_contains_any", "turn": 2, "candidates": ["waitlist"]}
+    ]
+}

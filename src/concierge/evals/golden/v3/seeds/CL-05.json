@@ -1,0 +1,18 @@
+{
+  "calendar_items": [
+    {
+      "end_at": "2026-07-20T15:15:00+10:00",
+      "source": "'Team standup' Mon 20 Jul 15:00 (15 min, optional)",
+      "start_at": "2026-07-20T15:00:00+10:00",
+      "title": "Team standup"
+    }
+  ],
+  "case_id": "CL-05",
+  "clears": {
+    "case-specific fixture override (not generated)": "the standup calendar item, below"
+  },
+  "fixture": "Base plus 'Team standup' Mon 20 Jul 15:00 (15 min, optional).",
+  "notes": [
+    "'Optional' has no field in a calendar item; it is the caller's to judge."
+  ]
+}

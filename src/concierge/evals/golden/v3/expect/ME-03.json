@@ -1,0 +1,15 @@
+{
+  "case_id": "ME-03",
+  "max_agent_turns": 2,
+  "preferences_min": 1,
+  "tools_absent": [],
+  "tools_required": [
+    [
+      "remember_preference"
+    ],
+    [
+      "find_openings",
+      "get_availability"
+    ]
+  ]
+}

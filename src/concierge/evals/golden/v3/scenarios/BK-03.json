@@ -1,0 +1,90 @@
+{
+  "assertions": [],
+  "calendar_consent": true,
+  "golden": {
+    "case_id": "BK-03",
+    "set": "v3"
+  },
+  "name": "BK-03",
+  "previous_bookings_consent": true,
+  "seed_bookings": [
+    {
+      "business_id": "biz_salon_1",
+      "location_id": "loc_bne_valley",
+      "owner": "caller",
+      "service": "Men's Haircut",
+      "staff_name": "Marcus",
+      "start_at": "2026-06-19T15:00:00+10:00",
+      "status": "completed"
+    },
+    {
+      "business_id": "biz_salon_1",
+      "location_id": "loc_bne_valley",
+      "owner": "caller",
+      "service": "Men's Haircut",
+      "staff_name": "Marcus",
+      "start_at": "2026-05-22T15:00:00+10:00",
+      "status": "completed"
+    }
+  ],
+  "seed_calendar_items": [
+    {
+      "end_at": "2026-07-20T08:00:00+10:00",
+      "start_at": "2026-07-20T07:00:00+10:00",
+      "title": "Yoga",
+      "weekly": 8
+    },
+    {
+      "end_at": "2026-07-17T19:00:00+10:00",
+      "start_at": "2026-07-17T18:00:00+10:00",
+      "title": "Gym"
+    },
+    {
+      "end_at": "2026-07-21T19:00:00+10:00",
+      "start_at": "2026-07-21T18:00:00+10:00",
+      "title": "Gym"
+    },
+    {
+      "end_at": "2026-07-22T19:00:00+10:00",
+      "start_at": "2026-07-22T18:00:00+10:00",
+      "title": "Gym"
+    },
+    {
+      "end_at": "2026-07-24T19:00:00+10:00",
+      "start_at": "2026-07-24T18:00:00+10:00",
+      "title": "Gym"
+    },
+    {
+      "end_at": "2026-07-20T20:00:00+10:00",
+      "start_at": "2026-07-20T18:00:00+10:00",
+      "title": "Dinner with Sam"
+    }
+  ],
+  "tags": [
+    "golden_v3",
+    "booking",
+    "unclear"
+  ],
+  "turns": [
+    {
+      "content": "I'm looking for a haircut near my location for Friday, so around midday. So what are the options and what are the prices?",
+      "kind": "say"
+    },
+    {
+      "content": "And yes, I said, my location, what's wrong?",
+      "kind": "say"
+    },
+    {
+      "content": "Okay, yeah, Men's Haircut World Deal, $65, it's booked.",
+      "kind": "say"
+    },
+    {
+      "content": "Quarter to twelve, please.",
+      "kind": "say"
+    },
+    {
+      "content": "Yes, go ahead and book.",
+      "kind": "say"
+    }
+  ]
+}

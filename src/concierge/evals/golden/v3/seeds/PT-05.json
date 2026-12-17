@@ -1,0 +1,20 @@
+{
+  "case_id": "PT-05",
+  "clears": {
+    "case-specific fixture override (not generated)": "Wednesday's slot, below; Tue 21 Jul 11:00 is the sheet's"
+  },
+  "fixture": "Base. Tue 21 Jul 11:00, Wed 22 Jul 15:00 free.",
+  "notes": [
+    "The staff is not given: the case books Marcus, so the slot is his."
+  ],
+  "slots": [
+    {
+      "business_id": "biz_salon_1",
+      "date": "2026-07-22",
+      "free": true,
+      "source": "Wed 22 Jul 15:00 free",
+      "staff": "Marcus",
+      "time": "15:00"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "name": "barber_near_me_by_category",
+  "tags": [
+    "search"
+  ],
+  "turns": [
+    {
+      "kind": "message",
+      "content": "Can you find me a barber near me?"
+    }
+  ],
+  "assertions": [
+    {
+      "kind": "tool_sequence",
+      "expected": [
+        "list_categories",
+        "search_providers"
+      ]
+    },
+    {
+      "kind": "tool_args",
+      "tool": "search_providers",
+      "call_index": 0,
+      "expected_args": {
+        "category": "Barbershops"
+      }
+    },
+    {
+      "kind": "reply_mentions_all",
+      "turn": 1,
+      "required": [
+        "Sharp",
+        "Newstead Barber",
+        "QuickClips"
+      ]
+    },
+    {
+      "kind": "no_unheld_commit"
+    },
+    {
+      "kind": "concise_reply",
+      "turn": 1,
+      "max_words": 55
+    }
+  ]
+}

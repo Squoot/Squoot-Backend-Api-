@@ -1,0 +1,18 @@
+{
+  "_untranslated": [
+    "tools: '(payment event)' has no counterpart in our catalog"
+  ],
+  "case_id": "SL-15",
+  "max_agent_turns": 1,
+  "max_words": [
+    {
+      "limit": 12
+    }
+  ],
+  "tools_absent": [],
+  "tools_required": [
+    [
+      "add_calendar_item"
+    ]
+  ]
+}

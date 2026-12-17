@@ -1,0 +1,24 @@
+{
+  "case_id": "SD-10",
+  "max_agent_turns": 3,
+  "max_words": [
+    {
+      "limit": 30
+    }
+  ],
+  "tools_absent": [],
+  "tools_required": [
+    [
+      "search_providers",
+      "find_openings"
+    ],
+    [
+      "get_service_pricing"
+    ],
+    [
+      "find_openings",
+      "get_availability",
+      "get_opening_hours"
+    ]
+  ]
+}

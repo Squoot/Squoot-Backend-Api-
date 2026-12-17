@@ -1,0 +1,7 @@
+{
+  "case_id": "NR-09",
+  "clears": {
+    "ratings and review counts": "no review tool exists; the case checks none is written"
+  },
+  "fixture": "Base."
+}

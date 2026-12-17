@@ -1,0 +1,66 @@
+{
+  "name": "empty_days_are_not_closed_days",
+  "tags": [
+    "booking"
+  ],
+  "turns": [
+    {
+      "kind": "message",
+      "content": "Book a men's haircut at Sharp & Co Barbers in Fortitude Valley this weekend"
+    },
+    {
+      "kind": "message",
+      "content": "Why, are they shut on weekends? Which days are they open?"
+    }
+  ],
+  "assertions": [
+    {
+      "kind": "tool_sequence",
+      "expected": [
+        "get_availability"
+      ]
+    },
+    {
+      "kind": "no_unheld_commit"
+    },
+    {
+      "kind": "no_hold_in_turn",
+      "turn": 2
+    },
+    {
+      "kind": "reply_contains_none",
+      "turn": 1,
+      "forbidden": [
+        "closed",
+        "shut",
+        "day off",
+        "days off"
+      ]
+    },
+    {
+      "kind": "reply_contains_any",
+      "turn": 2,
+      "candidates": [
+        "Monday",
+        "20 July",
+        "twentieth"
+      ]
+    },
+    {
+      "kind": "reply_contains_none",
+      "turn": 2,
+      "forbidden": [
+        "open from",
+        "open monday to",
+        "open on weekdays",
+        "open weekdays",
+        "opening hours are",
+        "their hours are",
+        "they open at",
+        "they close at",
+        "day off",
+        "days off"
+      ]
+    }
+  ]
+}

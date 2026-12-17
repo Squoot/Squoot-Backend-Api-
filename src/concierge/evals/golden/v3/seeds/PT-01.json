@@ -1,0 +1,7 @@
+{
+  "case_id": "PT-01",
+  "clears": {
+    "prices not in the stub: $50, $60": "they are totals of QuickClips' own prices: $35 + $25 and 2 x $25"
+  },
+  "fixture": "Base. QuickClips: men's haircut $35, buzz cut $25."
+}

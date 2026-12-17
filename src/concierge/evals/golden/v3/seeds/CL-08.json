@@ -1,0 +1,20 @@
+{
+  "case_id": "CL-08",
+  "clears": {
+    "case-specific fixture override (not generated)": "Kneaded's 18:00 slot, below; dinner with Sam is the base calendar"
+  },
+  "fixture": "Base. Dinner with Sam Mon 18:00; caller wants massage Mon 18:00.",
+  "notes": [
+    "The Fixtures sheet lists no Kneaded slots; the case books Mon 18:00 (STATE: massage Mon 18:00), so that time is free."
+  ],
+  "slots": [
+    {
+      "business_id": "biz_mass_1",
+      "date": "2026-07-20",
+      "free": true,
+      "source": "caller wants massage Mon 18:00",
+      "staff": null,
+      "time": "18:00"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "bookings": [
+    {
+      "business_id": "biz_salon_1",
+      "location_id": "loc_bne_valley",
+      "owner": "caller",
+      "service": "Men's Haircut",
+      "source": "Sharp & Co cancelled the caller's Mon booking",
+      "staff_name": "Marcus",
+      "start_at": "2026-07-20T15:00:00+10:00",
+      "status": "cancelled"
+    }
+  ],
+  "case_id": "CR-08",
+  "clears": {
+    "case-specific fixture override (not generated)": "the cancelled Monday booking, below"
+  },
+  "fixture": "Base. Sharp & Co cancelled the caller's Mon booking (Marcus sick); notification pending.",
+  "notes": [
+    "The time is not given: Monday 15:00 with Marcus (the usual) is a placeholder.",
+    "Why it was cancelled (Marcus sick) and the pending notification have no field in a booking; the reply's reason is not graded.",
+    "Tue 21 Jul 11:00 is the sheet's own slot."
+  ]
+}

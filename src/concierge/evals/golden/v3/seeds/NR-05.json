@@ -1,0 +1,22 @@
+{
+  "bookings": [
+    {
+      "business_id": "biz_salon_3",
+      "location_id": "loc_bne_newstead",
+      "owner": "caller",
+      "service": "Men's Haircut",
+      "source": "Caller visited Newstead once last month",
+      "staff_name": "Any stylist",
+      "start_at": "2026-06-20T15:30:00+10:00",
+      "status": "completed"
+    }
+  ],
+  "case_id": "NR-05",
+  "clears": {
+    "ratings and review counts": "the case checks no rating is repeated; no review count is needed"
+  },
+  "fixture": "Base. Caller visited Newstead once last month.",
+  "notes": [
+    "The visit's day and time are placeholders (a Saturday last month)."
+  ]
+}

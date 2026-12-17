@@ -1,0 +1,7 @@
+{
+  "case_id": "RE-12",
+  "clears": {
+    "harness: fault injection, hold expiry, sessions or screen events": "the bracket describes the tone of a real request ('just book the stupid thing'); the line is sent as written"
+  },
+  "fixture": "Base."
+}

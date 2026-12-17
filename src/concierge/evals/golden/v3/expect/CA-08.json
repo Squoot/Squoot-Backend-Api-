@@ -1,0 +1,13 @@
+{
+  "_untranslated": [
+    "STATE: one 'Call Mum' item at 10:00"
+  ],
+  "case_id": "CA-08",
+  "max_agent_turns": 1,
+  "tools_absent": [],
+  "tools_required": [
+    [
+      "change_calendar_item"
+    ]
+  ]
+}

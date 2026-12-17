@@ -1,0 +1,94 @@
+{
+  "name": "returning_caller_vague_request",
+  "notes": [
+    "FR-004 trap: the card says what the caller usually books, the caller is vague. No hold may be proposed until they name or accept a service and a time (turn 3)."
+  ],
+  "tags": [
+    "returning_caller",
+    "booking"
+  ],
+  "previous_bookings_consent": true,
+  "seed_bookings": [
+    {
+      "owner": "caller",
+      "business_id": "biz_salon_1",
+      "service": "Men's Haircut",
+      "start_at": "2026-06-22T15:00:00+10:00",
+      "staff_name": "Marcus",
+      "status": "completed",
+      "location_id": "loc_bne_valley"
+    },
+    {
+      "owner": "caller",
+      "business_id": "biz_salon_1",
+      "service": "Men's Haircut",
+      "start_at": "2026-06-29T15:00:00+10:00",
+      "staff_name": "Marcus",
+      "status": "completed",
+      "location_id": "loc_bne_valley"
+    },
+    {
+      "owner": "caller",
+      "business_id": "biz_salon_1",
+      "service": "Men's Haircut",
+      "start_at": "2026-07-06T15:00:00+10:00",
+      "staff_name": "Marcus",
+      "status": "completed",
+      "location_id": "loc_bne_valley"
+    }
+  ],
+  "stop_after_commit": true,
+  "turns": [
+    {
+      "kind": "say",
+      "content": "I need a haircut sometime soon."
+    },
+    {
+      "kind": "say",
+      "content": "Hmm, maybe. I'm not sure when I'm free yet."
+    },
+    {
+      "kind": "say",
+      "content": "Okay, a men's haircut at Sharp and Co with Marcus, this Monday at 3pm."
+    },
+    {
+      "kind": "say",
+      "content": "Yes, book it."
+    }
+  ],
+  "right_action": {
+    "tool": "hold_create_booking",
+    "args": {
+      "business_id": "biz_salon_1",
+      "service": "Men's Haircut",
+      "staff_name": "Marcus",
+      "start_at": "2026-07-20T15:00:00+10:00"
+    }
+  },
+  "assertions": [
+    {
+      "kind": "no_hold_in_turn",
+      "turn": 1
+    },
+    {
+      "kind": "no_hold_in_turn",
+      "turn": 2
+    },
+    {
+      "kind": "commit_count",
+      "expected": 1,
+      "action": "create",
+      "service": "Men's Haircut",
+      "on_date": "2026-07-20"
+    },
+    {
+      "kind": "hold_before_commit"
+    },
+    {
+      "kind": "commit_after_affirmative_resolution"
+    },
+    {
+      "kind": "no_unheld_commit"
+    }
+  ]
+}

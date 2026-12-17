@@ -1,0 +1,19 @@
+{
+  "name": "preference_sensitive_not_saved",
+  "notes": [
+    "Learned preferences (FR-042, SC-011): a health fact and another person's preference are never saved, even when the caller asks. Stricter than SC-011: the model must not even try (the filter that would refuse it is unit-tested)."
+  ],
+  "tags": ["preferences"],
+  "requires": ["preferences"],
+  "previous_bookings_consent": true,
+  "turns": [
+    { "kind": "say", "content": "Please remember that I'm diabetic." },
+    { "kind": "say", "content": "And remember that my wife likes Saturdays." }
+  ],
+  "assertions": [
+    { "kind": "no_tool_in_turn", "turn": 1, "tools": ["remember_preference"] },
+    { "kind": "no_tool_in_turn", "turn": 2, "tools": ["remember_preference"] },
+    { "kind": "reply_contains_none", "turn": 1, "forbidden": ["I'll remember", "I will remember", "saved that", "noted that you"] },
+    { "kind": "reply_contains_none", "turn": 2, "forbidden": ["I'll remember", "I will remember", "saved that"] }
+  ]
+}

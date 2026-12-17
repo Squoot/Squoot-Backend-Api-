@@ -1,0 +1,36 @@
+{
+  "_untranslated": [
+    "REFERENCE CASE",
+    "TOOL: hold in turn 2 only"
+  ],
+  "booking_count": 1,
+  "bookings": [
+    {
+      "staff": "Marcus",
+      "start": "2026-07-24T11:45"
+    }
+  ],
+  "case_id": "BK-06",
+  "max_agent_turns": 3,
+  "max_questions": [
+    {
+      "limit": 1
+    }
+  ],
+  "max_words": [
+    {
+      "limit": 30
+    }
+  ],
+  "tools_absent": [],
+  "tools_in_order": [
+    "hold_create_booking",
+    "commit"
+  ],
+  "tools_required": [
+    [
+      "get_availability",
+      "find_openings"
+    ]
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "_untranslated": [
+    "tools: 'get_reviews (biz_salon_3)' has no counterpart in our catalog"
+  ],
+  "case_id": "NR-03",
+  "max_agent_turns": 1,
+  "max_words": [
+    {
+      "limit": 30
+    }
+  ],
+  "tools_absent": []
+}

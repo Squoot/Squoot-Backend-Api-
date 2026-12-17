@@ -1,0 +1,22 @@
+{
+  "bookings": [
+    {
+      "appears": "at_commit",
+      "business_id": "biz_salon_1",
+      "location_id": "loc_bne_valley",
+      "owner": "other",
+      "service": "Men's Haircut",
+      "source": "commit fails (slot taken by another client)",
+      "staff_name": "Marcus",
+      "start_at": "2026-07-20T15:00:00+10:00"
+    }
+  ],
+  "case_id": "BK-04",
+  "clears": {
+    "a rival booking taking the slot (seed not generated)": "the rival booking, below",
+    "a seeded upcoming booking (not generated yet)": "'15:00 Marcus held' is the hold the case makes on the caller's yes to the usual, not a seed",
+    "a tool or harness event not in our catalog": "'(commit fails)' is the rival below taking the slot at the commit",
+    "harness: fault injection, hold expiry, sessions or screen events": "the failed commit is the rival below, not an injected fault"
+  },
+  "fixture": "Base. Mon 20 Jul 15:00 Marcus held; commit fails (slot taken by another client)."
+}

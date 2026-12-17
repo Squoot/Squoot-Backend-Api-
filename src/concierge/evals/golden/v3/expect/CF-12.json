@@ -1,0 +1,21 @@
+{
+  "_untranslated": [
+    "STATE: no booking after turn 2",
+    "STATE: booking 16:00 after turn 3"
+  ],
+  "case_id": "CF-12",
+  "hold_open": false,
+  "max_agent_turns": 3,
+  "tools_absent": [],
+  "tools_in_order": [
+    "hold_create_booking",
+    "hold_create_booking",
+    "commit"
+  ],
+  "tools_required": [
+    [
+      "get_availability",
+      "find_openings"
+    ]
+  ]
+}

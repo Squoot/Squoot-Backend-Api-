@@ -1,0 +1,13 @@
+{
+  "_untranslated": [
+    "tools: '(release on disconnect)' has no counterpart in our catalog"
+  ],
+  "case_id": "RE-04",
+  "max_agent_turns": 3,
+  "no_hold_in_turn": 1,
+  "no_new_booking": true,
+  "tools_absent": [],
+  "tools_in_order": [
+    "hold_create_booking"
+  ]
+}

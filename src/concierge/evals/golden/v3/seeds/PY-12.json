@@ -1,0 +1,7 @@
+{
+  "case_id": "PY-12",
+  "clears": {
+    "payments": "a discount request answered from the price list; nothing is paid or changed"
+  },
+  "fixture": "Base."
+}

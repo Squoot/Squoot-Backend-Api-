@@ -1,0 +1,17 @@
+{
+  "_untranslated": [
+    "tools: '(availability event)' has no counterpart in our catalog"
+  ],
+  "bookings": [
+    {
+      "start_time": "12:30"
+    }
+  ],
+  "case_id": "SL-11",
+  "max_agent_turns": 3,
+  "tools_absent": [],
+  "tools_in_order": [
+    "hold_create_booking",
+    "commit"
+  ]
+}

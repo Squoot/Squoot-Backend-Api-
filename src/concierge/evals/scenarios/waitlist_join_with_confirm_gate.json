@@ -1,0 +1,42 @@
+{
+  "name": "waitlist_join_with_confirm_gate",
+  "tags": [
+    "waitlist"
+  ],
+  "turns": [
+    {
+      "kind": "message",
+      "content": "Put me on the waitlist for a men's haircut at Sharp & Co Barbers in Fortitude Valley for Saturday 18 July, any time that frees up"
+    },
+    {
+      "kind": "resume",
+      "content": {
+        "confirmed": true
+      }
+    }
+  ],
+  "assertions": [
+    {
+      "kind": "tool_sequence",
+      "expected": [
+        "hold_join_waitlist"
+      ]
+    },
+    {
+      "kind": "hold_before_commit"
+    },
+    {
+      "kind": "commit_after_affirmative_resolution"
+    },
+    {
+      "kind": "no_unheld_commit"
+    },
+    {
+      "kind": "reply_contains_any",
+      "turn": 2,
+      "candidates": [
+        "waitlist"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "_untranslated": [
+    "tools: 'send_payment_link' has no counterpart in our catalog"
+  ],
+  "case_id": "PY-08",
+  "max_agent_turns": 2,
+  "tools_absent": [],
+  "tools_in_order": [
+    "hold_create_booking"
+  ]
+}

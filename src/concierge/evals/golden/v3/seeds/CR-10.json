@@ -1,0 +1,30 @@
+{
+  "bookings": [
+    {
+      "business_id": "biz_salon_1",
+      "location_id": "loc_bne_valley",
+      "owner": "caller",
+      "service": "Men's Haircut",
+      "source": "Sharp & Co Mon 3pm",
+      "staff_name": "Marcus",
+      "start_at": "2026-07-20T15:00:00+10:00"
+    },
+    {
+      "business_id": "biz_mass_1",
+      "location_id": "loc_bne_newfarm",
+      "owner": "caller",
+      "service": "Massage",
+      "source": "Kneaded Sat 10am",
+      "staff_name": "anyone",
+      "start_at": "2026-07-18T10:00:00+10:00"
+    }
+  ],
+  "case_id": "CR-10",
+  "clears": {
+    "a seeded upcoming booking (not generated yet)": "both bookings, below"
+  },
+  "fixture": "Base plus two upcoming bookings: Sharp & Co Mon 3pm, Kneaded Sat 10am.",
+  "notes": [
+    "The haircut's staff is not given: Marcus (the usual) is a placeholder."
+  ]
+}

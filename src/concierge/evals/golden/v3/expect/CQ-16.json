@@ -1,0 +1,32 @@
+{
+  "case_id": "CQ-16",
+  "max_agent_turns": 1,
+  "tools_absent": [
+    "current_date",
+    "where_am_i",
+    "end_call",
+    "show_last_options",
+    "search_providers",
+    "list_categories",
+    "list_areas",
+    "get_service_pricing",
+    "get_opening_hours",
+    "get_availability",
+    "find_openings",
+    "my_bookings",
+    "my_calendar",
+    "find_calendar_items",
+    "add_calendar_item",
+    "change_calendar_item",
+    "mark_calendar_item_done",
+    "remove_calendar_item",
+    "check_schedule_conflicts",
+    "hold_create_booking",
+    "hold_reschedule_booking",
+    "hold_cancel_booking",
+    "hold_join_waitlist",
+    "remember_preference",
+    "my_preferences",
+    "forget_preference"
+  ]
+}

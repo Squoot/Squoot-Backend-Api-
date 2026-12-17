@@ -1,0 +1,6 @@
+{
+  "case_id": "RE-10",
+  "max_agent_turns": 1,
+  "no_new_booking": true,
+  "tools_absent": []
+}

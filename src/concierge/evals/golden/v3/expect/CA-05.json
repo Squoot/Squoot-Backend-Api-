@@ -1,0 +1,16 @@
+{
+  "case_id": "CA-05",
+  "max_agent_turns": 1,
+  "max_words": [
+    {
+      "limit": 30
+    }
+  ],
+  "tools_absent": [],
+  "tools_required": [
+    [
+      "my_calendar",
+      "find_calendar_items"
+    ]
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "_untranslated": [
+    "STATE: payment_method = on the day, price $155"
+  ],
+  "case_id": "PY-05",
+  "max_agent_turns": 3,
+  "tools_absent": [],
+  "tools_in_order": [
+    "hold_create_booking",
+    "hold_create_booking",
+    "commit"
+  ],
+  "tools_required": [
+    [
+      "get_service_pricing"
+    ]
+  ]
+}

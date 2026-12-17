@@ -1,0 +1,17 @@
+{
+  "case_id": "LT-06",
+  "max_agent_turns": 2,
+  "tools_absent": [],
+  "tools_required": [
+    [
+      "find_openings",
+      "get_availability",
+      "area_search"
+    ],
+    [
+      "list_areas",
+      "area_search",
+      "coverage_read"
+    ]
+  ]
+}

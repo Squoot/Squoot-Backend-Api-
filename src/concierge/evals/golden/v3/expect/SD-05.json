@@ -1,0 +1,19 @@
+{
+  "_untranslated": [
+    "TOOL: search country=GB city=London"
+  ],
+  "case_id": "SD-05",
+  "max_agent_turns": 1,
+  "tools_absent": [],
+  "tools_required": [
+    [
+      "list_areas",
+      "area_search",
+      "coverage_read"
+    ],
+    [
+      "search_providers",
+      "find_openings"
+    ]
+  ]
+}

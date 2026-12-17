@@ -1,0 +1,20 @@
+{
+  "bookings": [
+    {
+      "business": "biz_plumb_1"
+    }
+  ],
+  "case_id": "NR-04",
+  "max_agent_turns": 3,
+  "tools_absent": [],
+  "tools_in_order": [
+    "hold_create_booking",
+    "commit"
+  ],
+  "tools_required": [
+    [
+      "search_providers",
+      "find_openings"
+    ]
+  ]
+}

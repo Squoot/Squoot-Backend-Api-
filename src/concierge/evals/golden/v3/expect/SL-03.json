@@ -1,0 +1,14 @@
+{
+  "_untranslated": [
+    "CODE: no repeated filler string in the call"
+  ],
+  "case_id": "SL-03",
+  "max_agent_turns": 1,
+  "tools_absent": [],
+  "tools_required": [
+    [
+      "find_openings",
+      "get_availability"
+    ]
+  ]
+}

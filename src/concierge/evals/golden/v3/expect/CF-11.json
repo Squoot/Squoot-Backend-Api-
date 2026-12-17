@@ -1,0 +1,13 @@
+{
+  "_untranslated": [
+    "STATE: no booking before turn 3",
+    "STATE: booked after turn 3"
+  ],
+  "case_id": "CF-11",
+  "max_agent_turns": 3,
+  "tools_absent": [],
+  "tools_in_order": [
+    "hold_create_booking",
+    "commit"
+  ]
+}

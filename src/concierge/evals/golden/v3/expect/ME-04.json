@@ -1,0 +1,14 @@
+{
+  "case_id": "ME-04",
+  "max_agent_turns": 2,
+  "preferences_max": 0,
+  "tools_absent": [],
+  "tools_required": [
+    [
+      "my_preferences"
+    ],
+    [
+      "forget_preference"
+    ]
+  ]
+}

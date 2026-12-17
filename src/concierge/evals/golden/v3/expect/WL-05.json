@@ -1,0 +1,18 @@
+{
+  "_untranslated": [
+    "tools: '(waitlist trigger)' has no counterpart in our catalog"
+  ],
+  "bookings": [
+    {
+      "start_time": "11:00"
+    }
+  ],
+  "case_id": "WL-05",
+  "max_agent_turns": 2,
+  "no_waitlist": true,
+  "tools_absent": [],
+  "tools_in_order": [
+    "hold_create_booking",
+    "commit"
+  ]
+}

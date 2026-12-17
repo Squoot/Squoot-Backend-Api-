@@ -1,0 +1,15 @@
+{
+  "case_id": "BK-14",
+  "clears": {
+    "a different pinned current_date": "the clock is pinned below"
+  },
+  "fixture": "Today Sat 18 Jul 2026 10:00. Sharp & Co closed Sundays (get_availability returns closed). Mon 20 Jul Marcus 09:00 first opening.",
+  "notes": [
+    "Sunday has no slots in the v3 world, and get_opening_hours returns Sharp & Co's weekly schedule (Mon–Sat 09:00–18:00, closed Sunday) so the agent can distinguish Sunday closed from a fully booked day (PT-04 is now runnable too).",
+    "Mon 20 Jul Marcus 09:00 is the sheet's own slot."
+  ],
+  "now": {
+    "at": "2026-07-18T10:00:00+10:00",
+    "source": "Today Sat 18 Jul 2026 10:00"
+  }
+}

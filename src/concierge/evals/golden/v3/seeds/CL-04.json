@@ -1,0 +1,18 @@
+{
+  "bookings": [
+    {
+      "business_id": "biz_salon_1",
+      "location_id": "loc_bne_valley",
+      "owner": "caller",
+      "service": "Men's Haircut",
+      "source": "booking Mon 20 Jul 14:30 Marcus (45 min)",
+      "staff_name": "Marcus",
+      "start_at": "2026-07-20T14:30:00+10:00"
+    }
+  ],
+  "case_id": "CL-04",
+  "clears": {
+    "a seeded upcoming booking (not generated yet)": "the 14:30 booking, below"
+  },
+  "fixture": "Base plus booking Mon 20 Jul 14:30 Marcus (45 min)."
+}

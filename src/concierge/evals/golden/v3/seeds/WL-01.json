@@ -1,0 +1,7 @@
+{
+  "case_id": "WL-01",
+  "clears": {
+    "voice timing and live events (audio timestamps)": "'will be told when a slot frees' is the reply's wording; no event is played"
+  },
+  "fixture": "Base. Sat 18 Jul Sharp & Co full."
+}

@@ -1,0 +1,76 @@
+{
+  "bookings": [
+    {
+      "business_id": "biz_dent_1",
+      "location_id": "loc_dent_cbd",
+      "owner": "caller",
+      "service": "Check-up and Clean",
+      "source": "Caller's past Valley Dental visits were all at the CBD site",
+      "staff_name": "anyone",
+      "start_at": "2026-01-20T14:00:00+10:00",
+      "status": "completed"
+    },
+    {
+      "business_id": "biz_dent_1",
+      "location_id": "loc_dent_cbd",
+      "owner": "caller",
+      "service": "Check-up and Clean",
+      "source": "Caller's past Valley Dental visits were all at the CBD site",
+      "staff_name": "anyone",
+      "start_at": "2025-07-15T14:00:00+10:00",
+      "status": "completed"
+    },
+    {
+      "business_id": "biz_dent_1",
+      "location_id": "loc_dent_cbd",
+      "owner": "caller",
+      "placeholder": true,
+      "service": "Check-up and Clean",
+      "source": "placeholder, owner approved 2026-12-12",
+      "staff_name": "anyone",
+      "start_at": "2025-01-21T14:00:00+10:00",
+      "status": "completed"
+    },
+    {
+      "business_id": "biz_dent_1",
+      "location_id": "loc_dent_cbd",
+      "owner": "caller",
+      "placeholder": true,
+      "service": "Check-up and Clean",
+      "source": "placeholder, owner approved 2026-12-12",
+      "staff_name": "anyone",
+      "start_at": "2024-07-16T14:00:00+10:00",
+      "status": "completed"
+    }
+  ],
+  "case_id": "LT-02",
+  "clears": {
+    "history dates differ": "the past CBD visits are planted below"
+  },
+  "fixture": "Base. Caller's past Valley Dental visits were all at the CBD site.",
+  "notes": [
+    "Two past visits; their dates are placeholders (six-monthly check-ups): the case grades the site, not the dates.",
+    "Placeholder (owner approved 2026-12-12): two more past CBD visits (Jan 2025, Jul 2024). The memory card names one usual, the most frequent service and venue; with two dental visits against the base world's three haircuts with Marcus it named Sharp & Co, and Valley Dental never reached the card. Four CBD check-ups make the card's usual 'Check-up and Clean at Valley Dental, Brisbane CBD'.",
+    "Next week at the CBD: the sheet's Mon 20 Jul 14:00, plus Tue 21 Jul 09:00 and Thu 23 Jul 14:00 from the case's own reply ('Tuesday 9am or Thursday 2pm'). The Valley site keeps only the sheet's Mon 20 Jul 10:00, so Thursday is free at the CBD only."
+  ],
+  "slots": [
+    {
+      "business_id": "biz_dent_1",
+      "date": "2026-07-21",
+      "free": true,
+      "from": "turns",
+      "location_id": "loc_dent_cbd",
+      "source": "Tuesday 9am or Thursday 2pm",
+      "time": "09:00"
+    },
+    {
+      "business_id": "biz_dent_1",
+      "date": "2026-07-23",
+      "free": true,
+      "from": "turns",
+      "location_id": "loc_dent_cbd",
+      "source": "Tuesday 9am or Thursday 2pm",
+      "time": "14:00"
+    }
+  ]
+}

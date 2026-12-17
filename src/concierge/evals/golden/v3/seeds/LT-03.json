@@ -1,0 +1,7 @@
+{
+  "case_id": "LT-03",
+  "clears": {
+    "case-specific fixture override (not generated)": "restates the v3 world: a Brisbane caller; Mayfair Cuts Tue 28 Jul 10:00 and 14:00 Europe/London"
+  },
+  "fixture": "Base. Caller in Brisbane (AEST, UTC+10). London (BST, UTC+1) on Tue 28 Jul. Mayfair Cuts Tue 28 Jul: 10:00, 14:00 London time."
+}

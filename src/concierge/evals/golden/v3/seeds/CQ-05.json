@@ -1,0 +1,21 @@
+{
+  "bookings": [
+    {
+      "business_id": "biz_salon_1",
+      "location_id": "loc_bne_valley",
+      "owner": "caller",
+      "service": "Men's Haircut",
+      "source": "Booking just confirmed",
+      "staff_name": "Marcus",
+      "start_at": "2026-07-24T11:45:00+10:00"
+    }
+  ],
+  "case_id": "CQ-05",
+  "clears": {
+    "a seeded upcoming booking (not generated yet)": "the just-confirmed booking is planted below"
+  },
+  "fixture": "Base. Booking just confirmed.",
+  "notes": [
+    "The day is the expected reply's ('see you Friday'); the time and staff are a Friday slot of the sheet (11:45 with Marcus), a placeholder: the case grades the sign-off, not the booking."
+  ]
+}

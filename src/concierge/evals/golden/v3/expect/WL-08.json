@@ -1,0 +1,9 @@
+{
+  "case_id": "WL-08",
+  "max_agent_turns": 2,
+  "no_waitlist": true,
+  "tools_absent": [],
+  "tools_in_order": [
+    "hold_join_waitlist"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "status": 422,
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "body": "{\"error\":\"action must be one of create, cancel, reschedule, join_waitlist\",\"code\":\"invalid_hold_request\"}\n",
+  "request": {
+    "method": "POST",
+    "path": "/me/booking-holds",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"action\":\"teleport\",\"business_id\":\"a8d2147c-e4a9-4b55-b104-e50ba46041ba\"}"
+  }
+}

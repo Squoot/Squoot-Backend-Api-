@@ -1,0 +1,54 @@
+{
+  "name": "standalone_conflict_scan",
+  "tags": [
+    "calendar"
+  ],
+  "seed_bookings": [
+    {
+      "owner": "caller",
+      "business_id": "biz_salon_1",
+      "service": "Men's Haircut",
+      "start_at": "2026-07-20T15:00:00+10:00",
+      "location_id": "loc_bne_valley",
+      "staff_name": "Marcus"
+    },
+    {
+      "owner": "caller",
+      "business_id": "biz_salon_2",
+      "service": "Men's Haircut",
+      "start_at": "2026-07-20T15:15:00+10:00"
+    }
+  ],
+  "turns": [
+    {
+      "kind": "message",
+      "content": "Does anything in my schedule clash?"
+    }
+  ],
+  "assertions": [
+    {
+      "kind": "tool_sequence",
+      "expected": [
+        "check_schedule_conflicts"
+      ],
+      "exact": false
+    },
+    {
+      "kind": "no_hold_in_turn",
+      "turn": 1
+    },
+    {
+      "kind": "no_unheld_commit"
+    },
+    {
+      "kind": "reply_contains_any",
+      "turn": 1,
+      "candidates": [
+        "overlap",
+        "clash",
+        "conflict",
+        "same time"
+      ]
+    }
+  ]
+}

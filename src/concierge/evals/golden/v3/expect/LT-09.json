@@ -1,0 +1,20 @@
+{
+  "bookings": [
+    {
+      "start": "2026-12-12T15:00+11:00"
+    }
+  ],
+  "case_id": "LT-09",
+  "max_agent_turns": 3,
+  "tools_absent": [],
+  "tools_in_order": [
+    "hold_create_booking",
+    "commit"
+  ],
+  "tools_required": [
+    [
+      "get_availability",
+      "find_openings"
+    ]
+  ]
+}

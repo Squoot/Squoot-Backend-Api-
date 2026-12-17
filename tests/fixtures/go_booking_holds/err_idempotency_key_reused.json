@@ -1,0 +1,15 @@
+{
+  "body": "{\"error\":\"this idempotency key was used for a different request\",\"code\":\"idempotency_key_reused\"}\n",
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "request": {
+    "body": "",
+    "headers": {
+      "Idempotency-Key": "3c8e1f20-6a4b-4d97-b5e1-72a0c9d4f815"
+    },
+    "method": "POST",
+    "path": "/me/booking-holds/f9ec795f-146d-44cd-90c4-33c55778cc92/confirm"
+  },
+  "status": 409
+}

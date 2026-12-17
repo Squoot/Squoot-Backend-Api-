@@ -1,0 +1,15 @@
+{
+  "status": 422,
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "body": "{\"error\":\"this location does not keep a waitlist\",\"code\":\"waitlist_disabled\"}\n",
+  "request": {
+    "method": "POST",
+    "path": "/me/booking-holds",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"action\":\"join_waitlist\",\"business_id\":\"4ef83ff6-f7da-4728-8b44-7619c625511b\",\"date\":\"2026-10-08\",\"location_id\":\"21ebcbed-dc0b-40f3-bafc-c6f274bbb2a3\",\"services\":[{\"service_id\":\"e60f0718-132a-417a-b3dc-f45582485b88\",\"staff_id\":\"542442b0-91af-4af6-94bc-2d3049465824\"}],\"timeslots\":[{\"from\":\"10:00\",\"to\":\"12:00\"}]}"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "status": 422,
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "body": "{\"error\":\"Idempotency-Key must be 1 to 255 characters\",\"code\":\"idempotency_key_required\"}\n",
+  "request": {
+    "method": "POST",
+    "path": "/me/booking-holds/05eefb4e-427d-407a-8df3-2712e30c1e29/confirm",
+    "headers": {},
+    "body": ""
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "book_again_from_history",
+  "tags": [
+    "booking"
+  ],
+  "previous_bookings_consent": true,
+  "turns": [
+    {
+      "kind": "message",
+      "content": "I need a men's haircut again soon, ideally somewhere I've been before."
+    }
+  ],
+  "assertions": [
+    {
+      "kind": "tool_sequence",
+      "expected": [
+        "my_bookings"
+      ]
+    },
+    {
+      "kind": "tool_args",
+      "tool": "my_bookings",
+      "call_index": 0,
+      "expected_args": {
+        "include_past": true
+      }
+    },
+    {
+      "kind": "reply_mentions_all",
+      "turn": 1,
+      "required": [
+        "Sharp"
+      ]
+    },
+    {
+      "kind": "no_unheld_commit"
+    },
+    {
+      "kind": "concise_reply",
+      "turn": 1,
+      "max_words": 50
+    }
+  ]
+}

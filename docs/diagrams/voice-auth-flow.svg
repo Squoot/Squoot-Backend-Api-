@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1520 1250" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#556070"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="40" y="44" font-size="24" font-weight="bold" fill="#1E293B">Voice session — how authentication flows</text>
+  <text x="40" y="70" font-size="14" fill="#64748B">iOS ⇄ svc_voice (Pipecat, transport-only) ⇄ svc_agents (LangGraph brain) ⇄ svc_be (Go backend) — VOICE.md §3 · FR-010/011/015 · INV-014</text>
+  <text x="1480" y="44" font-size="12" fill="#94A3B8" text-anchor="end">solid = request · dashed = response / stream</text>
+
+  <!-- Phase bands (behind everything) -->
+  <rect x="40" y="178" width="1440" height="118" rx="8" fill="#F7F9FB" stroke="#E2E8F0"/>
+  <rect x="40" y="310" width="1440" height="168" rx="8" fill="#F7F9FB" stroke="#E2E8F0"/>
+  <rect x="40" y="492" width="1440" height="428" rx="8" fill="#F7F9FB" stroke="#E2E8F0"/>
+  <rect x="40" y="934" width="1440" height="184" rx="8" fill="#F7F9FB" stroke="#E2E8F0"/>
+
+  <!-- Lifelines -->
+  <line x1="190" y1="158" x2="190" y2="1118" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <line x1="580" y1="158" x2="580" y2="1118" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <line x1="990" y1="158" x2="990" y2="1118" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4,4"/>
+  <line x1="1380" y1="158" x2="1380" y2="1118" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4,4"/>
+
+  <!-- Actor headers -->
+  <rect x="80" y="92" width="220" height="66" rx="8" fill="#4A72B8"/>
+  <text x="190" y="120" font-size="16" font-weight="bold" fill="#FFFFFF" text-anchor="middle">iOS app</text>
+  <text x="190" y="141" font-size="12" fill="#FFFFFF" opacity="0.85" text-anchor="middle">Pipecat SDK · RTVI</text>
+
+  <rect x="470" y="92" width="220" height="66" rx="8" fill="#2E8B7A"/>
+  <text x="580" y="120" font-size="16" font-weight="bold" fill="#FFFFFF" text-anchor="middle">svc_voice</text>
+  <text x="580" y="141" font-size="12" fill="#FFFFFF" opacity="0.85" text-anchor="middle">Pipecat stage — transport only</text>
+
+  <rect x="880" y="92" width="220" height="66" rx="8" fill="#7B5EA7"/>
+  <text x="990" y="120" font-size="16" font-weight="bold" fill="#FFFFFF" text-anchor="middle">svc_agents</text>
+  <text x="990" y="141" font-size="12" fill="#FFFFFF" opacity="0.85" text-anchor="middle">LangGraph brain · /v1/chat</text>
+
+  <rect x="1270" y="92" width="220" height="66" rx="8" fill="#64748B"/>
+  <text x="1380" y="120" font-size="16" font-weight="bold" fill="#FFFFFF" text-anchor="middle">svc_be</text>
+  <text x="1380" y="141" font-size="12" fill="#FFFFFF" opacity="0.85" text-anchor="middle">Go backend — identity + final authz</text>
+
+  <!-- ===== Phase 0 · Login ===== -->
+  <text x="56" y="200" font-size="12.5" font-weight="bold" fill="#94A3B8" letter-spacing="0.5">PHASE 0 · LOGIN — BEFORE ANY VOICE; VOICE ADDS NO NEW LOGIN</text>
+
+  <text x="785" y="224" font-size="13" fill="#334155" text-anchor="middle">sign in (exactly as today)</text>
+  <line x1="190" y1="232" x2="1374" y2="232" stroke="#556070" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <text x="785" y="260" font-size="13" fill="#334155" text-anchor="middle">user JWT — mode (client | business) · businesses[] · staff_role</text>
+  <line x1="1380" y1="268" x2="196" y2="268" stroke="#556070" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arr)"/>
+  <rect x="730" y="274" width="110" height="18" rx="9" fill="#FFD966" stroke="#B8860B" stroke-width="0.8"/>
+  <text x="785" y="287" font-size="10.5" font-weight="bold" fill="#7A5A00" text-anchor="middle">user JWT issued</text>
+
+  <!-- ===== Phase 1 · Session start ===== -->
+  <text x="56" y="332" font-size="12.5" font-weight="bold" fill="#94A3B8" letter-spacing="0.5">PHASE 1 · TAP-TO-START — AUTHENTICATED HANDSHAKE (HTTPS); NO VALID JWT → NO SESSION</text>
+
+  <text x="385" y="356" font-size="13" fill="#334155" text-anchor="middle">HTTPS signaling: SDP offer + Authorization: Bearer &lt;user JWT&gt;</text>
+  <line x1="190" y1="364" x2="574" y2="364" stroke="#556070" stroke-width="1.8" marker-end="url(#arr)"/>
+  <rect x="345" y="370" width="80" height="18" rx="9" fill="#FFD966" stroke="#B8860B" stroke-width="0.8"/>
+  <text x="385" y="383" font-size="10.5" font-weight="bold" fill="#7A5A00" text-anchor="middle">user JWT</text>
+
+  <rect x="430" y="376" width="300" height="48" rx="6" fill="#E8F6F3" stroke="#2E8B7A"/>
+  <text x="580" y="396" font-size="12" font-style="italic" fill="#1F5F54" text-anchor="middle">validate JWT → bind session ⇄ credential</text>
+  <text x="580" y="412" font-size="12" font-style="italic" fill="#1F5F54" text-anchor="middle">no identity semantics here (INV-014)</text>
+
+  <text x="385" y="444" font-size="13" fill="#334155" text-anchor="middle">SDP answer → WebRTC up (DTLS-SRTP, both directions)</text>
+  <line x1="580" y1="452" x2="196" y2="452" stroke="#556070" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arr)"/>
+
+  <!-- ===== Phase 2 · Every spoken turn ===== -->
+  <text x="56" y="514" font-size="12.5" font-weight="bold" fill="#94A3B8" letter-spacing="0.5">PHASE 2 · EVERY SPOKEN TURN — PRINCIPAL RESOLVED FRESH, PER TURN</text>
+
+  <text x="385" y="536" font-size="13" fill="#334155" text-anchor="middle">mic audio (WebRTC)</text>
+  <line x1="190" y1="544" x2="574" y2="544" stroke="#556070" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <rect x="430" y="556" width="300" height="48" rx="6" fill="#E8F6F3" stroke="#2E8B7A"/>
+  <text x="580" y="576" font-size="12" font-style="italic" fill="#1F5F54" text-anchor="middle">VAD · smart-turn end-of-turn</text>
+  <text x="580" y="592" font-size="12" font-style="italic" fill="#1F5F54" text-anchor="middle">STT → final transcript</text>
+
+  <text x="785" y="622" font-size="13" fill="#334155" text-anchor="middle">POST /v1/chat (SSE) — transcript + Bearer JWT header (out-of-band)</text>
+  <line x1="580" y1="630" x2="984" y2="630" stroke="#556070" stroke-width="1.8" marker-end="url(#arr)"/>
+  <rect x="630" y="636" width="140" height="18" rx="9" fill="#FFD966" stroke="#B8860B" stroke-width="0.8"/>
+  <text x="700" y="649" font-size="10.5" font-weight="bold" fill="#7A5A00" text-anchor="middle">user JWT (header)</text>
+
+  <rect x="810" y="644" width="360" height="64" rx="6" fill="#F3EEFF" stroke="#7B5EA7"/>
+  <text x="990" y="663" font-size="12" font-style="italic" fill="#53398A" text-anchor="middle">verify JWT → resolve Principal — every turn (FR-010)</text>
+  <text x="990" y="679" font-size="12" font-style="italic" fill="#53398A" text-anchor="middle">Principal out-of-band in RunnableConfig (FR-011)</text>
+  <text x="990" y="695" font-size="12" font-style="italic" fill="#53398A" text-anchor="middle">capabilities enforce RBAC + ownership (FR-013/014)</text>
+
+  <text x="1185" y="728" font-size="13" fill="#334155" text-anchor="middle">tool calls — attenuated token: sub=user · act=concierge · scoped (FR-015)</text>
+  <line x1="990" y1="736" x2="1374" y2="736" stroke="#556070" stroke-width="1.8" marker-end="url(#arr)"/>
+  <rect x="1020" y="742" width="130" height="18" rx="9" fill="#FFD966" stroke="#B8860B" stroke-width="0.8"/>
+  <text x="1085" y="755" font-size="10.5" font-weight="bold" fill="#7A5A00" text-anchor="middle">attenuated JWT</text>
+  <rect x="1205" y="742" width="130" height="18" rx="9" fill="#EEF2F6" stroke="#94A3B8" stroke-width="0.8"/>
+  <text x="1270" y="755" font-size="10.5" font-weight="bold" fill="#64748B" text-anchor="middle">stubbed until P2</text>
+
+  <rect x="1270" y="774" width="220" height="48" rx="6" fill="#EEF2F6" stroke="#64748B"/>
+  <text x="1380" y="794" font-size="12" font-style="italic" fill="#475569" text-anchor="middle">middleware authorizes as if</text>
+  <text x="1380" y="810" font-size="12" font-style="italic" fill="#475569" text-anchor="middle">the agent didn't exist</text>
+
+  <text x="1185" y="836" font-size="13" fill="#334155" text-anchor="middle">result</text>
+  <line x1="1380" y1="844" x2="996" y2="844" stroke="#556070" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arr)"/>
+
+  <text x="785" y="864" font-size="13" fill="#334155" text-anchor="middle">SSE: tokens · tool-activity markers · action results</text>
+  <line x1="990" y1="872" x2="586" y2="872" stroke="#556070" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arr)"/>
+
+  <text x="385" y="896" font-size="13" fill="#334155" text-anchor="middle">TTS audio + RTVI action cards</text>
+  <line x1="580" y1="904" x2="196" y2="904" stroke="#556070" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arr)"/>
+
+  <!-- ===== Phase 3 · Confirm gate ===== -->
+  <text x="56" y="956" font-size="12.5" font-weight="bold" fill="#94A3B8" letter-spacing="0.5">PHASE 3 · CONFIRM GATE — EITHER MODALITY RESUMES THE SAME PAUSED RUN</text>
+
+  <text x="590" y="976" font-size="13" fill="#334155" text-anchor="middle">gate pauses — spoken summary + confirm_booking card (RTVI, via svc_voice)</text>
+  <line x1="990" y1="984" x2="196" y2="984" stroke="#556070" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#arr)"/>
+
+  <text x="590" y="1020" font-size="13" fill="#334155" text-anchor="middle">tap user_confirmed (RTVI) — or say “yes” (arrives as transcript)</text>
+  <line x1="190" y1="1028" x2="984" y2="1028" stroke="#556070" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <rect x="830" y="1040" width="320" height="48" rx="6" fill="#F3EEFF" stroke="#7B5EA7"/>
+  <text x="990" y="1060" font-size="12" font-style="italic" fill="#53398A" text-anchor="middle">gate-resume step classifies confirm / decline —</text>
+  <text x="990" y="1076" font-size="12" font-style="italic" fill="#53398A" text-anchor="middle">never the voice stage (FR-065, INV-005)</text>
+
+  <text x="1185" y="1096" font-size="13" fill="#334155" text-anchor="middle">confirm_booking(hold_id, idempotency_key) — two-phase, ADR-0008</text>
+  <line x1="990" y1="1104" x2="1374" y2="1104" stroke="#556070" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Bottom notes -->
+  <rect x="40" y="1138" width="1440" height="76" rx="8" fill="#FFF9EB" stroke="#D4A72C"/>
+  <text x="60" y="1166" font-size="13" fill="#334155"><tspan font-weight="bold">Open item (P3):</tspan> token expiry mid-call — the app refreshes the JWT as usual and re-presents it over an RTVI client message; svc_voice updates the session binding (VOICE.md §9).</text>
+  <text x="60" y="1192" font-size="13" fill="#334155"><tspan font-weight="bold">Invariant:</tspan> the JWT never enters the model context — it rides HTTP headers only; the transcript is the only user content the model ever sees (FR-011, INV-014).</text>
+</svg>

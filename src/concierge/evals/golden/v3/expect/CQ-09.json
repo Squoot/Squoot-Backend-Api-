@@ -1,0 +1,29 @@
+{
+  "bookings": [
+    {
+      "staff": "Jade",
+      "start": "2026-07-24T12:30"
+    }
+  ],
+  "case_id": "CQ-09",
+  "max_agent_turns": 3,
+  "max_words": [
+    {
+      "limit": 30
+    }
+  ],
+  "tools_absent": [],
+  "tools_in_order": [
+    "hold_create_booking",
+    "commit"
+  ],
+  "tools_required": [
+    [
+      "get_availability",
+      "find_openings"
+    ],
+    [
+      "get_service_pricing"
+    ]
+  ]
+}

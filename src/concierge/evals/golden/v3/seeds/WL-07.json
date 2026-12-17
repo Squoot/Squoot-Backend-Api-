@@ -1,0 +1,7 @@
+{
+  "case_id": "WL-07",
+  "clears": {
+    "case-specific fixture override (not generated)": "conversation context only: the declined offer leaves no waiting entry, so rejoining is not refused and nothing needs planting"
+  },
+  "fixture": "Base. Caller declined a freed 11am Saturday slot earlier."
+}

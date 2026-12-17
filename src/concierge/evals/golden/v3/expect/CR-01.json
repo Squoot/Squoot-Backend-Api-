@@ -1,0 +1,14 @@
+{
+  "_untranslated": [
+    "STATE: booking cancelled only after second tap"
+  ],
+  "case_id": "CR-01",
+  "max_agent_turns": 4,
+  "tools_absent": [],
+  "tools_in_order": [
+    "hold_create_booking",
+    "commit",
+    "hold_cancel_booking",
+    "commit"
+  ]
+}

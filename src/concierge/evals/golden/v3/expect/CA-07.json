@@ -1,0 +1,13 @@
+{
+  "_untranslated": [
+    "STATE: weekly recurrence"
+  ],
+  "case_id": "CA-07",
+  "max_agent_turns": 1,
+  "tools_absent": [],
+  "tools_required": [
+    [
+      "add_calendar_item"
+    ]
+  ]
+}

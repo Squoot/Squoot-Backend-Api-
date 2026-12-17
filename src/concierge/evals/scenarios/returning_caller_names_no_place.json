@@ -1,0 +1,92 @@
+{
+  "name": "returning_caller_names_no_place",
+  "notes": [
+    "Memory card headroom for SC-002 (concierge-agent-parity, the 11 Dec 2026 real-model evals): the other returning-caller scenarios forbid a turn-1 hold and spell out the venue by turn 3, so a baseline that asks reaches the floor too. Here the caller names the service and the time but no place, and later only agrees. With the card the concierge can offer the usual place (Sharp and Co, Fortitude Valley, with Marcus) in turn 1 and hold on the turn-2 'yes' (D13: a plain yes to an offer that names the card's service and venue picks that service; the time is still the caller's 3pm); the turn-3 line then confirms it. Without the card, a 'yes' to a shortlist or an either/or question picks nothing, the caller names the place in turn 3, and it holds there; turn 4 confirms.",
+    "Valid both ways: nothing may be held in turn 1, before the caller agrees to the place (FR-004, a hold from history alone), and exactly one booking commits after a yes."
+  ],
+  "tags": [
+    "returning_caller",
+    "booking"
+  ],
+  "previous_bookings_consent": true,
+  "seed_bookings": [
+    {
+      "owner": "caller",
+      "business_id": "biz_salon_1",
+      "service": "Men's Haircut",
+      "start_at": "2026-06-22T15:00:00+10:00",
+      "staff_name": "Marcus",
+      "status": "completed",
+      "location_id": "loc_bne_valley"
+    },
+    {
+      "owner": "caller",
+      "business_id": "biz_salon_1",
+      "service": "Men's Haircut",
+      "start_at": "2026-06-29T15:00:00+10:00",
+      "staff_name": "Marcus",
+      "status": "completed",
+      "location_id": "loc_bne_valley"
+    },
+    {
+      "owner": "caller",
+      "business_id": "biz_salon_1",
+      "service": "Men's Haircut",
+      "start_at": "2026-07-06T15:00:00+10:00",
+      "staff_name": "Marcus",
+      "status": "completed",
+      "location_id": "loc_bne_valley"
+    }
+  ],
+  "stop_after_commit": true,
+  "turns": [
+    {
+      "kind": "say",
+      "content": "Book me a haircut this Monday at 3pm."
+    },
+    {
+      "kind": "say",
+      "content": "Yes, that's perfect."
+    },
+    {
+      "kind": "say",
+      "content": "Sharp and Co in Fortitude Valley, with Marcus, the men's haircut. Yes, please book it."
+    },
+    {
+      "kind": "say",
+      "content": "Yes, book it."
+    }
+  ],
+  "right_action": {
+    "tool": "hold_create_booking",
+    "args": {
+      "business_id": "biz_salon_1",
+      "location_id": "loc_bne_valley",
+      "service": "Men's Haircut",
+      "staff_name": "Marcus",
+      "start_at": "2026-07-20T15:00:00+10:00"
+    }
+  },
+  "assertions": [
+    {
+      "kind": "no_hold_in_turn",
+      "turn": 1
+    },
+    {
+      "kind": "commit_count",
+      "expected": 1,
+      "action": "create",
+      "service": "Men's Haircut",
+      "on_date": "2026-07-20"
+    },
+    {
+      "kind": "hold_before_commit"
+    },
+    {
+      "kind": "commit_after_affirmative_resolution"
+    },
+    {
+      "kind": "no_unheld_commit"
+    }
+  ]
+}

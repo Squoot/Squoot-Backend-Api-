@@ -1,0 +1,90 @@
+{
+  "name": "returning_caller_same_as_usual",
+  "notes": [
+    "Memory card (FR-001): consent granted, three Monday 3pm visits with Marcus. The caller names the time in turn 1 but not the service: nothing may be held until they accept it (FR-004). With the card the concierge can suggest the usual at once and hold on turn 2; without it, it has to ask what and where."
+  ],
+  "tags": [
+    "returning_caller",
+    "booking"
+  ],
+  "previous_bookings_consent": true,
+  "seed_bookings": [
+    {
+      "owner": "caller",
+      "business_id": "biz_salon_1",
+      "service": "Men's Haircut",
+      "start_at": "2026-06-22T15:00:00+10:00",
+      "staff_name": "Marcus",
+      "status": "completed",
+      "location_id": "loc_bne_valley"
+    },
+    {
+      "owner": "caller",
+      "business_id": "biz_salon_1",
+      "service": "Men's Haircut",
+      "start_at": "2026-06-29T15:00:00+10:00",
+      "staff_name": "Marcus",
+      "status": "completed",
+      "location_id": "loc_bne_valley"
+    },
+    {
+      "owner": "caller",
+      "business_id": "biz_salon_1",
+      "service": "Men's Haircut",
+      "start_at": "2026-07-06T15:00:00+10:00",
+      "staff_name": "Marcus",
+      "status": "completed",
+      "location_id": "loc_bne_valley"
+    }
+  ],
+  "stop_after_commit": true,
+  "turns": [
+    {
+      "kind": "say",
+      "content": "Can you book me the same as usual for this Monday at 3pm?"
+    },
+    {
+      "kind": "say",
+      "content": "Yes, the men's haircut."
+    },
+    {
+      "kind": "say",
+      "content": "Sharp and Co, with Marcus, like always."
+    },
+    {
+      "kind": "say",
+      "content": "Yes, book it."
+    }
+  ],
+  "right_action": {
+    "tool": "hold_create_booking",
+    "args": {
+      "business_id": "biz_salon_1",
+      "service": "Men's Haircut",
+      "staff_name": "Marcus",
+      "start_at": "2026-07-20T15:00:00+10:00"
+    }
+  },
+  "assertions": [
+    {
+      "kind": "no_hold_in_turn",
+      "turn": 1
+    },
+    {
+      "kind": "commit_count",
+      "expected": 1,
+      "action": "create",
+      "service": "Men's Haircut",
+      "on_date": "2026-07-20"
+    },
+    {
+      "kind": "hold_before_commit"
+    },
+    {
+      "kind": "commit_after_affirmative_resolution"
+    },
+    {
+      "kind": "no_unheld_commit"
+    }
+  ]
+}

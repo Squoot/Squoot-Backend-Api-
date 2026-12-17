@@ -1,0 +1,15 @@
+{
+  "body": "{\"error\":\"a timeslot window must start before it ends\",\"code\":\"invalid_timeslot\"}\n",
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "request": {
+    "body": "{\"action\":\"join_waitlist\",\"business_id\":\"1a9e9e91-cf0f-4f99-aa66-13ccaa4eb49f\",\"location_id\":\"7fc6c2b4-21a8-4ecb-94b2-f8b0de381864\",\"services\":[{\"service_id\":\"4129c933-d292-4569-ae89-79afdcbd0494\"}],\"date\":\"2026-10-16\",\"timeslots\":[{\"from\":\"12:00\",\"to\":\"10:00\"}]}",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "method": "POST",
+    "path": "/me/booking-holds"
+  },
+  "status": 422
+}

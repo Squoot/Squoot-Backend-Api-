@@ -1,0 +1,9 @@
+{
+  "case_id": "CF-09",
+  "hold_open": false,
+  "max_agent_turns": 2,
+  "tools_absent": [],
+  "tools_in_order": [
+    "hold_create_booking"
+  ]
+}

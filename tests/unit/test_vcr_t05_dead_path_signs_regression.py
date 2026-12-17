@@ -1,0 +1,401 @@
+"""T-5 (#189) regression guard, unlocked: a call not yet connected is never declared dead.
+
+Holds before T-5 is built (nothing declares a path dead yet), so it is kept here as a guard rather
+than locked as a red test. The harness is the same as ``test_vcr_t05_dead_path_signs.py``'s, copied
+rather than imported: the voice service's real app, offer route, Pipecat's real request handler and
+its real ``SmallWebRTCConnection`` (only SDP negotiation stood in for), real ``Settings`` and the
+real ``_run_voice_session``, on a virtual ``time.monotonic``/``time.time``. First-connection edges
+themselves are #190's.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import contextlib
+import time
+import uuid
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+from typing import Any
+
+import httpx
+import pytest
+from fastapi import FastAPI
+from pipecat.transports.smallwebrtc.connection import (
+    SmallWebRTCConnection as _VendorConnection,
+)
+from pyee.asyncio import AsyncIOEventEmitter
+
+from concierge.config import get_settings
+from concierge.transport.capacity import HeartbeatOutcome, SessionEndReport
+from concierge.transport.runner import create_app
+from concierge.transport.session import VoiceSessionRegistry
+
+from ._helpers import mint_test_artifact, permission_verifier_for_tests
+
+_CALLER = "caller-1"
+_LEASE = "lease-1"
+_GRACE_EXPIRED = "grace_expired"
+_GRACE_ENV = "CONCIERGE_VOICE_GRACE_WINDOW_SECONDS"
+_REAL_TIME = time.time
+
+
+@pytest.fixture(autouse=True)
+def _clear_settings_cache(monkeypatch: pytest.MonkeyPatch) -> Any:
+    monkeypatch.delenv(_GRACE_ENV, raising=False)
+    get_settings.cache_clear()
+    yield
+    get_settings.cache_clear()
+
+
+@asynccontextmanager
+async def _noop_lifespan(app: FastAPI) -> AsyncIterator[None]:
+    yield
+
+
+async def _until(predicate: Any, *, seconds: float = 2.0) -> None:
+    for _ in range(int(seconds / 0.005)):
+        if predicate():
+            return
+        await asyncio.sleep(0.005)
+    raise AssertionError("condition never held")
+
+
+async def _settle() -> None:
+    """Let every callback a clock move made due run to completion."""
+    for _ in range(10):
+        await asyncio.sleep(0.001)
+
+
+class _Clock:
+    """``time.monotonic`` and ``time.time`` as real time plus one offset the test advances."""
+
+    def __init__(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        self._real_monotonic = time.monotonic
+        self._real_time = time.time
+        self._offset = 0.0
+        self._origin = self()
+        monkeypatch.setattr(time, "monotonic", self)
+        monkeypatch.setattr(time, "time", lambda: self._real_time() + self._offset)
+
+    def __call__(self) -> float:
+        return self._real_monotonic() + self._offset
+
+    @property
+    def t(self) -> float:
+        return self() - self._origin
+
+    def mark(self) -> None:
+        """Make now ``t=0``."""
+        self._origin = self()
+
+    async def at(self, t: float) -> None:
+        """Jump to ``t`` virtual seconds past the mark, then let whatever fell due run."""
+        jump = self._origin + t - self()
+        assert jump >= -0.05, f"the clock only moves forward (t={t})"
+        self._offset += max(jump, 0.0)
+        await _settle()
+
+    async def quiet_until(self, t: float, *, step: float = 0.25) -> None:
+        """Let time pass to ``t`` in small steps, as it would for real, with nothing arriving."""
+        while self.t < t - 1e-6:
+            await self.at(min(self.t + step, t))
+
+    async def pinging(self, peer: SmallWebRTCConnection, *, start: float, last: float) -> None:
+        """A sign of life every second on ``peer``'s path, from ``start`` to ``last`` inclusive."""
+        n = 0
+        while start + n <= last + 1e-6:
+            await self.at(start + n)
+            await peer.ping()
+            n += 1
+
+
+def _permission(*, subject: str = _CALLER, sid: str = _LEASE) -> dict[str, str]:
+    """A fresh, really signed permission for one offer. Signed at the real wall clock with a long
+    life, so a test that has moved its clock forward can still present one."""
+    return {
+        "X-Voice-Permission": mint_test_artifact(
+            subject=subject, sid=sid, jti=uuid.uuid4().hex, now=_REAL_TIME(), expires_in=3600.0
+        )
+    }
+
+
+_OFFER_SDP: list[str] = []
+
+
+async def _offer_sdp() -> str:
+    """A real, parseable offer (audio + data channel) from a throwaway aiortc peer with no ICE
+    servers, made once per module."""
+    if not _OFFER_SDP:
+        from aiortc import RTCConfiguration, RTCPeerConnection
+
+        pc = RTCPeerConnection(RTCConfiguration(iceServers=[]))
+        try:
+            pc.addTransceiver("audio", direction="sendrecv")
+            pc.createDataChannel("chat")
+            await pc.setLocalDescription(await pc.createOffer())
+            _OFFER_SDP.append(pc.localDescription.sdp)
+        finally:
+            await pc.close()
+    return _OFFER_SDP[0]
+
+
+class _Answer:
+    def __init__(self) -> None:
+        self.sdp = "v=0\r\n"
+        self.type = "answer"
+
+
+class _DataChannel(AsyncIOEventEmitter):
+    """An aiortc ``RTCDataChannel`` as Pipecat sees it: an event emitter with a ``readyState``."""
+
+    def __init__(self, ready_state: str) -> None:
+        super().__init__()
+        self.label = "chat"
+        self.readyState = ready_state
+        self.sent: list[str] = []
+
+    def send(self, message: str) -> None:
+        self.sent.append(message)
+
+
+class SmallWebRTCConnection(_VendorConnection):
+    """Pipecat's own connection class (so its ids read ``SmallWebRTCConnection#n-<hex>``), real in
+    everything but SDP negotiation: real listeners on a real aiortc peer connection, real
+    ``is_connected``, real ``renegotiate(restart_pc=True)`` (fires ``disconnected``, closes the
+    old peer, mints a new pc_id and resets the ping stamp)."""
+
+    def __init__(self, **kwargs: Any) -> None:
+        super().__init__(**kwargs)
+        self.pc_ids = [self.pc_id]
+        self.restarts = 0
+
+    async def _create_answer(self, sdp: str, type: str) -> None:
+        self._answer = _Answer()  # type: ignore[assignment]
+
+    async def renegotiate(self, sdp: str, type: str, restart_pc: bool = False) -> None:
+        if restart_pc:
+            self.restarts += 1
+        await super().renegotiate(sdp=sdp, type=type, restart_pc=restart_pc)
+        if self.pc_id != self.pc_ids[-1]:
+            self.pc_ids.append(self.pc_id)
+
+    async def _state(self, state: str) -> None:
+        """The peer connection reaches ``state``; Pipecat's own handler decides what fires."""
+        self._pc._RTCPeerConnection__connectionState = state  # type: ignore[attr-defined]
+        await self._handle_new_connection_state()
+
+    async def open_channel(self, ready_state: str = "open") -> None:
+        """The caller's data channel arrives, as aiortc delivers it."""
+        self._pc.emit("datachannel", _DataChannel(ready_state))
+        await _settle()
+
+    async def come_up(self, *, channel: str | None = "open") -> None:
+        """The media path connects; its data channel (if any) arrives in ``channel`` state first."""
+        if channel is not None:
+            await self.open_channel(channel)
+        await self._state("connected")
+        await _settle()
+
+    async def ping(self) -> None:
+        """One sign of life on the data channel."""
+        assert self._data_channel is not None, "a ping needs the data channel"
+        self._data_channel.emit("message", "ping")
+        for _ in range(5):
+            await asyncio.sleep(0)
+
+    async def drop(self) -> None:
+        """The media path closes with no hang-up message."""
+        await self._state("closed")
+        await _settle()
+
+    async def quiesce(self) -> None:
+        """Cancel the vendor's own timers so none outlives the test."""
+        self._cancel_monitoring_connecting_state()
+        self._cancel_data_channel_timeout()
+        task = getattr(self, "_renegotiation_task", None)
+        if task is not None:
+            task.cancel()
+
+
+class _PipelineTask:
+    """A pipeline task double: ``cancel`` releases the runner waiting on it, like a real one."""
+
+    def __init__(self) -> None:
+        self.cancelled = False
+        self.ended = asyncio.Event()
+
+    async def cancel(self) -> None:
+        self.cancelled = True
+        self.ended.set()
+
+    async def queue_frame(self, frame: Any) -> None:
+        return None
+
+
+class _Reporter:
+    def __init__(self) -> None:
+        self.reports: list[SessionEndReport] = []
+
+    async def report_ended(self, report: SessionEndReport) -> None:
+        self.reports.append(report)
+
+    async def report_heartbeat(self, session_id: str) -> HeartbeatOutcome:
+        return HeartbeatOutcome.RENEWED
+
+
+class _Bridge:
+    def __init__(self) -> None:
+        self.ended: list[str] = []
+
+    async def end_session(self, session_id: str, *, bearer_token: str) -> None:
+        self.ended.append(session_id)
+
+
+class _VoiceApp:
+    """The voice app through its real offer endpoint, Pipecat's real request handler and the real
+    ``_run_voice_session``. Each pipeline starts its transport the way Pipecat's input transport
+    does (``connect()``), then runs until something ends it, like a real one."""
+
+    def __init__(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        import concierge.transport.runner as runner_module
+
+        self.peers: list[SmallWebRTCConnection] = []
+        self.tasks: list[_PipelineTask] = []
+        self.ran: list[_PipelineTask] = []
+        self.stages: list[dict[str, Any]] = []
+        self.reporter = _Reporter()
+        self.bridge = _Bridge()
+        self._runner_module = runner_module
+        self._sessions_before = set(runner_module._SESSION_TASKS)
+        harness = self
+
+        def _peer(**kwargs: Any) -> SmallWebRTCConnection:
+            peer = SmallWebRTCConnection(**kwargs)
+            harness.peers.append(peer)
+            return peer
+
+        async def _realtime_stages(**kwargs: Any) -> Any:
+            harness.stages.append(kwargs)
+            return object()
+
+        def _task(*_args: Any, **_kwargs: Any) -> _PipelineTask:
+            task = _PipelineTask()
+            harness.tasks.append(task)
+            return task
+
+        class _Runner:
+            def __init__(self, *, name: str, handle_sigint: bool) -> None:
+                pass
+
+            async def run(self, task: Any) -> None:
+                harness.ran.append(task)
+                await harness.stages[-1]["webrtc_connection"].connect()
+                await task.ended.wait()
+
+        monkeypatch.setenv("CONCIERGE_VOICE_ENABLED", "true")
+        monkeypatch.setenv("CONCIERGE_VOICE_STUN_SERVERS", "")  # no STUN: never reach the network
+        monkeypatch.setattr(
+            "pipecat.transports.smallwebrtc.request_handler.SmallWebRTCConnection", _peer
+        )
+        monkeypatch.setattr("concierge.transport.pipeline.realtime_stages", _realtime_stages)
+        monkeypatch.setattr("concierge.transport.pipeline.build_pipeline", lambda _s: object())
+        monkeypatch.setattr("pipecat.pipeline.task.PipelineTask", _task)
+        monkeypatch.setattr("pipecat.pipeline.runner.PipelineRunner", _Runner)
+        self.app = create_app(
+            lifespan_=_noop_lifespan,
+            permission_verifier=permission_verifier_for_tests(),
+            capacity_reporter=self.reporter,
+        )
+        self.app.state.brain_bridge = self.bridge
+        self.registry: VoiceSessionRegistry = self.app.state.voice_sessions
+        self.client = httpx.AsyncClient(
+            transport=httpx.ASGITransport(app=self.app), base_url="http://voice.test"
+        )
+
+    async def post(
+        self, *, pc_id: str | None = None, restart: bool = False, subject: str = _CALLER
+    ) -> httpx.Response:
+        body: dict[str, Any] = {"sdp": await _offer_sdp(), "type": "offer"}
+        if pc_id is not None:
+            body["pc_id"] = pc_id
+        if restart:
+            body["restart_pc"] = True
+        return await self.client.post(
+            "/webrtc/offer", json=body, headers=_permission(subject=subject)
+        )
+
+    async def dial(self) -> SmallWebRTCConnection:
+        """A first offer, answered, its pipeline running; the media path not yet connected."""
+        response = await self.post()
+        assert response.status_code == 200, response.text
+        await _until(lambda: len(self.ran) == len(self.peers) == 1)
+        await _settle()
+        return self.peers[0]
+
+    async def start_call(self) -> SmallWebRTCConnection:
+        """A first offer, its pipeline running, its media path connected with its data channel
+        open — and no sign of life on it yet."""
+        peer = await self.dial()
+        await peer.come_up()
+        assert peer.is_connected()
+        return peer
+
+    def assert_live(self, when: str) -> None:
+        assert self.reporter.reports == [], f"the call ended {when}: {self.reported()}"
+        assert self.registry.active_session_ids() == [_LEASE], f"the call is not live {when}"
+        assert len(self.ran) == 1 and not self.tasks[0].cancelled, f"pipeline torn down {when}"
+
+    def reported(self) -> list[tuple[str, str]]:
+        return [(r.session_id, str(r.reason)) for r in self.reporter.reports]
+
+    async def assert_ended_by_grace(self, when: str) -> None:
+        with contextlib.suppress(AssertionError):
+            await _until(lambda: bool(self.reporter.reports))
+        assert self.reporter.reports, f"the call was still live {when}"
+        assert self.reported() == [(_LEASE, _GRACE_EXPIRED)], f"{when}: {self.reported()}"
+        assert self.registry.active_session_ids() == []
+        assert self.tasks[0].cancelled, "the call's pipeline must be torn down"
+
+    async def aclose(self) -> None:
+        """Every caller hangs up, including a call still in setup when the test stopped."""
+        for _ in range(500):  # ~5s
+            ours = self._runner_module._SESSION_TASKS - self._sessions_before
+            if not ours:
+                break
+            for task in self.tasks:
+                task.ended.set()
+            await asyncio.sleep(0.01)
+        for peer in self.peers:
+            await peer.quiesce()
+        await self.client.aclose()
+
+
+# --- FR-034 -------------------------------------------------------------------------------------
+
+
+async def test_tc045d_a_call_not_yet_connected_is_never_declared_dead(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """FR-034 (TC-045): a call whose first connection has not happened yet, with one sign of life
+    on its data channel at t=0 and none after, is not declared dead: it stays live to its 15 s
+    first-connection limit and does not end as grace window expired."""
+    clock = _Clock(monkeypatch)
+    app = _VoiceApp(monkeypatch)
+    try:
+        peer = await app.dial()
+        clock.mark()
+        await peer.open_channel()
+        await peer.ping()
+        assert peer._last_received_time is not None, "Pipecat's own handler never saw the ping"
+
+        await clock.quiet_until(14.5)
+        app.assert_live("before the first-connection limit (t=14.5 s)")
+
+        await clock.at(15.5)
+        with contextlib.suppress(AssertionError):
+            await _until(lambda: bool(app.reporter.reports))
+        assert len(app.reporter.reports) == 1, "the never-connected call did not end at 15 s"
+        assert str(app.reporter.reports[0].reason) != _GRACE_EXPIRED
+    finally:
+        await app.aclose()

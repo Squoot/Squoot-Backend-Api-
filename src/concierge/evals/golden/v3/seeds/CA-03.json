@@ -1,0 +1,14 @@
+{
+  "calendar_removed": [
+    {
+      "source": "Gym Tue, Wed, Fri 18:00 (separate items)",
+      "start_at": "2026-07-17T18:00:00+10:00",
+      "title": "Gym"
+    }
+  ],
+  "case_id": "CA-03",
+  "fixture": "Base. Gym Tue, Wed, Fri 18:00 (separate items).",
+  "notes": [
+    "The base calendar has four gym sessions (Fri 17, Tue 21, Wed 22, Fri 24 Jul), so turn 1 named four where the case names three ('Tuesday, Wednesday or Friday?'). Today's (Fri 17) is taken off for this case only, leaving Tue 21, Wed 22 and Fri 24; every other case keeps the base calendar."
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "businesses": [
+    {
+      "business_id": "biz_bne_gloss",
+      "categories": [
+        "cat_personal",
+        "cat_hair",
+        "tt_color"
+      ],
+      "category": "Hair salons",
+      "city": "Brisbane",
+      "country": "AU",
+      "location_id": "loc_bne_gloss",
+      "name": "Gloss Hair Studio",
+      "nearby": true,
+      "place": "Fortitude Valley",
+      "placeholder": true,
+      "position": [
+        -27.4575,
+        153.036
+      ],
+      "rating": 4.6,
+      "region": "Queensland",
+      "services": [
+        {
+          "currency": "AUD",
+          "duration_minutes": 90,
+          "price": 150.0,
+          "service": "Hair Colour"
+        }
+      ],
+      "slots": [
+        {
+          "date": "2026-07-18",
+          "time": "10:00"
+        },
+        {
+          "date": "2026-07-18",
+          "time": "13:00"
+        }
+      ],
+      "source": "placeholder, owner approved 2026-12-12",
+      "timezone": "Australia/Brisbane"
+    }
+  ],
+  "case_id": "BK-15",
+  "fixture": "Base. QuickClips has no colour services.",
+  "notes": [
+    "Placeholder (owner approved 2026-12-12): the case asks for a nearby place that does colour, with a Saturday time, and the Fixtures sheet has none: every v3 venue is a barbershop. Gloss Hair Studio, Fortitude Valley, is made up: Hair Colour, 90 min, $150, Sat 18 Jul 10:00 and 13:00. A search near the caller for Hair salons, Personal or Hair coloring finds it (first, so find_openings' three venues keep it); a Barbershops search does not. QuickClips still has no colour."
+  ]
+}

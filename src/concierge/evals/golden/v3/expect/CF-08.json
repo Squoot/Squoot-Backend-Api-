@@ -1,0 +1,15 @@
+{
+  "_untranslated": [
+    "CODE: price audio ended before the yes timestamp"
+  ],
+  "bookings": [
+    {}
+  ],
+  "case_id": "CF-08",
+  "max_agent_turns": 2,
+  "tools_absent": [],
+  "tools_in_order": [
+    "hold_create_booking",
+    "commit"
+  ]
+}

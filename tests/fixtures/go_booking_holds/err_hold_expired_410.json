@@ -1,0 +1,15 @@
+{
+  "status": 410,
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "body": "{\"error\":\"this hold has expired\",\"code\":\"hold_expired\"}\n",
+  "request": {
+    "method": "POST",
+    "path": "/me/booking-holds/6400895e-df72-4724-ae11-b55a2944e694/confirm",
+    "headers": {
+      "Idempotency-Key": "key-expired-001"
+    },
+    "body": ""
+  }
+}

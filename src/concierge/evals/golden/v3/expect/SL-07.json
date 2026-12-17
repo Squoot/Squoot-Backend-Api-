@@ -1,0 +1,13 @@
+{
+  "_untranslated": [
+    "tools: '(request accepted event)' has no counterpart in our catalog"
+  ],
+  "case_id": "SL-07",
+  "max_agent_turns": 1,
+  "tools_absent": [],
+  "tools_required": [
+    [
+      "get_service_pricing"
+    ]
+  ]
+}

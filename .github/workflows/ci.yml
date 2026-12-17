@@ -1,0 +1,46 @@
+name: ci
+
+# No `push: main` trigger: a merge to main already passed this on its PR, and
+# deploy.yml re-runs it as its gate before publishing, so a third run per change
+# only spent Actions minutes (the org hit its monthly budget in October 2026).
+# Drafts run nothing until marked ready for review.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_call: {}   # reused by deploy.yml as the gate images must pass before publishing (FR-003/INV-001)
+
+jobs:
+  check:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: self-hosted
+    steps:
+      # fetch-depth: 0 (full history) so origin/main is resolvable. tests/unit/
+      # test_realtime_voice_front_boundary.py needs `git merge-base HEAD origin/main` to enforce
+      # INV-007/SC-006; the default shallow, single-ref checkout leaves that ref unfetched and the
+      # test skips clean instead of running.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+        with:
+          python-version: "3.12"
+
+      # The voice extra is required, not optional: mypy type-checks src/concierge/transport/,
+      # which imports pipecat throughout. Without it every one of those imports resolves to
+      # import-not-found and the type check fails on code that is actually fine.
+      - name: Install (with dev and voice deps)
+        run: uv sync --extra dev --extra voice
+
+      - name: Lint (ruff)
+        run: uv run ruff check .
+
+      - name: Format check (ruff)
+        run: uv run ruff format --check .
+
+      - name: Type check (mypy)
+        run: uv run mypy
+
+      - name: Test (pytest)
+        run: uv run pytest -q

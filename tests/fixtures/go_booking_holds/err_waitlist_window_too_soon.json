@@ -1,0 +1,15 @@
+{
+  "status": 422,
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "body": "{\"error\":\"the waitlist takes windows starting at least 4320 minutes from now\",\"code\":\"waitlist_window_too_soon\"}\n",
+  "request": {
+    "method": "POST",
+    "path": "/me/booking-holds",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"action\":\"join_waitlist\",\"business_id\":\"c1a2976e-8faa-4731-80c6-e2e253d4e97b\",\"date\":\"2026-10-08\",\"location_id\":\"01feedab-8847-45db-9cfe-32461ca39d58\",\"services\":[{\"service_id\":\"4d126284-cd64-4143-a82f-e64eac4c356c\",\"staff_id\":\"385d0619-0daa-4fe0-b87a-9352775c0956\"}],\"timeslots\":[{\"from\":\"10:00\",\"to\":\"12:00\"}]}"
+  }
+}

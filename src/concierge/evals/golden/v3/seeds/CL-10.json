@@ -1,0 +1,18 @@
+{
+  "bookings": [
+    {
+      "business_id": "biz_salon_1",
+      "location_id": "loc_bne_valley",
+      "owner": "other",
+      "service": "Men's Haircut",
+      "source": "Marcus Mon 15:00 taken by another client",
+      "staff_name": "Marcus",
+      "start_at": "2026-07-20T15:00:00+10:00"
+    }
+  ],
+  "case_id": "CL-10",
+  "clears": {
+    "case-specific fixture override (not generated)": "another client's booking at Mon 20 Jul 15:00 with Marcus, below"
+  },
+  "fixture": "Base. Marcus Mon 15:00 taken by another client."
+}

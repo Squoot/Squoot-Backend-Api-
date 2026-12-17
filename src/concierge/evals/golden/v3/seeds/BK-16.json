@@ -1,0 +1,11 @@
+{
+  "case_id": "BK-16",
+  "clears": {
+    "a caller with no history (the stub always has one past visit)": "no past visits, below"
+  },
+  "fixture": "New caller (no history). Caller location known.",
+  "history": {
+    "past_visits": "none",
+    "source": "New caller (no history)"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "_untranslated": [
+    "STATE: staff=Tom, job note includes 'return visit'"
+  ],
+  "case_id": "TR-07",
+  "max_agent_turns": 3,
+  "tools_absent": [],
+  "tools_in_order": [
+    "hold_create_booking",
+    "commit"
+  ],
+  "tools_required": [
+    [
+      "my_bookings",
+      "memory_card"
+    ],
+    [
+      "get_availability",
+      "find_openings"
+    ]
+  ]
+}

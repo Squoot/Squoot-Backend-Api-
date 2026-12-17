@@ -1,0 +1,39 @@
+{
+  "bookings": [
+    {
+      "business_id": "biz_salon_1",
+      "location_id": "loc_bne_valley",
+      "owner": "caller",
+      "service": "Men's Haircut",
+      "source": "booking Mon 15:00",
+      "staff_name": "Marcus",
+      "start_at": "2026-07-20T15:00:00+10:00"
+    }
+  ],
+  "case_id": "CR-09",
+  "clears": {
+    "a seeded upcoming booking (not generated yet)": "the Monday booking and the slot changes, below"
+  },
+  "fixture": "Base plus booking Mon 15:00. Tue 21 Jul full; Wed 22 Jul Marcus 15:00 free.",
+  "notes": [
+    "The business and staff of the Monday booking are the usual's (Sharp & Co, Marcus)."
+  ],
+  "slots": [
+    {
+      "business_id": "biz_salon_1",
+      "date": "2026-07-21",
+      "free": false,
+      "source": "Tue 21 Jul full",
+      "staff": null,
+      "time": null
+    },
+    {
+      "business_id": "biz_salon_1",
+      "date": "2026-07-22",
+      "free": true,
+      "source": "Wed 22 Jul Marcus 15:00 free",
+      "staff": "Marcus",
+      "time": "15:00"
+    }
+  ]
+}

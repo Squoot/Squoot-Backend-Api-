@@ -1,0 +1,344 @@
+name: Deploy (squoot_AI)
+
+# Two independent delivery paths, sharing one file so the story stays in one place:
+#
+#   1. BUILD + DEV (workflow_dispatch from `main` with no `sha`): builds and publishes all four
+#      Dockerfile targets (api/worker/voice/worker-lambda) from the tip of main, then deploys
+#      api/worker/voice to dev (FR-007). worker-lambda is published only, until its Lambda exists
+#      (T5.5). Gated on ci.yml passing first.
+#
+#      Dev is deployed ON DEMAND, not on merge — the same model as
+#      squoot/.github/workflows/deploy-backend.yml. PRs are gated individually by ci.yml, merges
+#      accumulate on main, and one manual run ships the batch. Merges used to trigger this
+#      directly and land in bursts: on 2026-10-09 #165 and #167 merged 23s apart and produced two
+#      full build+deploy runs (10 and 23 minutes) queued behind each other, the first rolling dev
+#      to a revision the second replaced. Deploying the tip of main is idempotent and
+#      order-independent, so one run after N merges lands exactly what N runs would have.
+#
+#   2. PROMOTE (release published, or workflow_dispatch with a `sha`): deploys an image that was
+#      ALREADY published by path 1 — no rebuild (A4/FR-010). A release tagged `agents-v*` resolves
+#      prerelease -> staging, full release -> prod, at the SHA the tag points to. workflow_dispatch
+#      with `sha` set lets an operator redeploy any previously-published commit to any environment
+#      on demand — the rollback lever for FR-011 ("a known-good revision can be restored") without
+#      cutting a Release for every rollback.
+#
+#      Images are built only when path 1 runs, so only a commit that was deployed to dev has one.
+#      Tag a release at a SHA dev has run; `verify_image` fails the promote cleanly otherwise.
+#
+# All three targets build, publish and deploy. `api` and `worker` share the `squoot/agents`
+# repository; `voice` has its OWN repository (`squoot/voice`) and its own ECS service
+# (`squoot-dev-voice`), provisioned by squoot_IaC's `svc_voice` module. Voice is a genuinely
+# separate image, not a tag of agents — pipecat/aiortc/silero must not bloat the text API.
+# `svc_voice` exists only when the IaC's `voice_enabled = true`; until then the voice deploy job
+# fails loudly with "service not found" rather than skipping and reporting a false green.
+
+on:
+  # No `push` trigger: a merge to main deploys nothing (see path 1 above). ci.yml runs on every
+  # PR that isn't a draft, and again here as the gate.
+  release:
+    types: [published]   # agents-v* tags -> staging/prod, same image already built for dev
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Target environment for a promote redeploy (ignored unless `sha` is set)"
+        type: choice
+        options: [dev, staging, prod]
+        default: dev
+      sha:
+        description: >
+          Full commit SHA of an already-published image to redeploy without rebuilding (FR-010/
+          FR-011). Leave empty to build the tip of main and deploy it to dev (run from `main`).
+        type: string
+        required: false
+
+concurrency:
+  # Promote runs (release, or dispatch with `sha`) are keyed by target env + sha so two promotes
+  # of the same revision can't race each other.
+  #
+  # The build+dev path uses one FIXED group, deliberately NOT keyed on github.sha. Two merges to
+  # main seconds apart previously landed in two different groups and ran fully in parallel, so
+  # both called `update-service` on the same three dev services. The second call supersedes the
+  # first: ECS deletes the older deployment, and the older run's waiter then can't find the ID it
+  # was given and fails with the misleading "likely rolled back by the deployment circuit breaker"
+  # — a false red on a deploy that was simply overtaken (the circuit breaker is disabled on these
+  # services, so it cannot have rolled anything back). See runs 33580908561 / 33580918053, merges
+  # #89 and #90, nine seconds apart. One group + cancel-in-progress: false queues them instead, so
+  # the later run deploys after the earlier one settles and main's HEAD still wins the last write.
+  # Merges no longer trigger this, but two manual runs started close together still need it.
+  group: agents-deploy-${{ github.event_name == 'release' && github.event.release.tag_name || (github.event.inputs.sha != '' && format('promote-{0}-{1}', github.event.inputs.environment, github.event.inputs.sha)) || 'build-dev' }}
+  cancel-in-progress: false   # never cancel an in-flight publish or deploy
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  # ── PATH 1: build the tip of main, publish all three targets, deploy them to dev ───────────
+  # Runs on workflow_dispatch when no `sha` is given. Never runs for a release event or a dispatch
+  # that names a `sha` — promotion must not rebuild (A4/FR-010). On a dispatch `github.sha` is the
+  # tip of the branch the run was started from, resolved when it starts, so gate, build and deploy
+  # all see the same commit.
+  #
+  # Main only, and loudly: the ECR push role trusts `ref:refs/heads/main` and nothing else
+  # (squoot_IaC global/org `ecr_push_subjects`), so a run started from another branch would get
+  # past ci.yml and then fail on AssumeRole with nothing saying why. A skipped job would be worse —
+  # a green run that deployed nothing.
+  from-main:
+    if: github.event_name != 'release' && github.event.inputs.sha == ''
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dev deploys run from main
+        env:
+          REF: ${{ github.ref }}
+        run: |
+          if [ "$REF" != "refs/heads/main" ]; then
+            echo "::error::Run this workflow from main (got $REF). To redeploy a published commit, set \`sha\` instead."
+            exit 1
+          fi
+
+  gate:
+    needs: from-main
+    if: github.event_name != 'release' && github.event.inputs.sha == ''
+    uses: ./.github/workflows/ci.yml
+
+  build:
+    needs: gate
+    if: github.event_name != 'release' && github.event.inputs.sha == ''
+    # Native ARM64 runner: every Dockerfile stage is `FROM --platform=linux/arm64`, and the
+    # runtime target is ECS Fargate on Graviton. Building on x86 with QEMU emulation turns this
+    # into a 15-30 min crawl (see squoot/.github/workflows/deploy-backend.yml); native is ~1-2 min.
+    # No buildx/emulation is used here — this IS the target architecture (FR-002).
+    runs-on: ubuntu-24.04-arm
+    strategy:
+      fail-fast: false
+      # Explicit matrix, not a discovered list, so a target can never be silently skipped
+      # (FR-001/TC-001) — adding a fourth Dockerfile target requires touching this file too.
+      # Each target names the ECR repository it belongs to. api/worker share `squoot/agents`
+      # (one runtime stage, two commands); `voice` is its OWN repository because it is a
+      # genuinely different image — squoot_IaC's `ecr_repositories` is
+      # ["be","py","agents","voice"] and its own comment is explicit: voice "is a separate
+      # image from agents, not a tag of it", since pipecat/aiortc/silero must never bloat the
+      # text API's layers. Getting this wrong pushes to a repository that does not exist.
+      matrix:
+        include:
+          - target: api
+            repo: squoot/agents
+          - target: worker
+            repo: squoot/agents
+          - target: voice
+            repo: squoot/voice
+          # The proactive worker as a Lambda container image (ADR-0015, concierge-agent-parity
+          # T5.10). Built and published only: nothing deploys it yet (see the TODO after
+          # deploy-voice). ECR tag `worker-lambda-<sha>` in squoot/agents, as companions/iac.md
+          # names it.
+          - target: worker-lambda
+            repo: squoot/agents
+    steps:
+      - uses: actions/checkout@v4
+
+      # OIDC, not stored keys (FR-006/INV-003): GitHub's runner mints a short-lived OIDC token
+      # scoped to this repo+ref (permissions.id-token: write, above), and configure-aws-credentials
+      # exchanges it with AWS STS for temporary credentials by assuming AWS_ECR_PUSH_ROLE — that
+      # secret holds an IAM role ARN, not a credential; nothing long-lived is stored here or in AWS.
+      # The role's trust policy is what actually restricts who can assume it (repo/branch condition
+      # on the OIDC subject) — see .github/workflows/README.md for the one-time IAM/repo setup this
+      # depends on, none of which exists yet.
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ECR_PUSH_ROLE }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - uses: aws-actions/amazon-ecr-login@v2
+
+      # Tag by the exact commit built (FR-004/INV-002) — no `latest`, no branch name, so a
+      # running revision is always traceable to one commit.
+      #
+      # Repositories come from squoot_IaC's `ecr_repositories` (global/org/variables.tf) — the
+      # only repositories that exist. Never invent one: a push to a missing repository fails.
+      #   api, worker -> squoot/agents      voice -> squoot/voice
+      # Note the repo is IMMUTABLE-tagged: an artifact is built once, which is exactly what makes
+      # the promote path below safe — the SHA it deploys is guaranteed to be the same bytes that
+      # were built here. Re-pushing a tag is a hard failure, not a no-op, and with manual deploys a
+      # second run on an unchanged main (a retry after a failed roll, say) is ordinary. The image
+      # for this SHA is already the artifact we want, so skip straight to deploying it, as
+      # squoot/.github/workflows/deploy-backend.yml does.
+      - name: Already built?
+        id: exists
+        env:
+          ECR_REGISTRY: ${{ vars.ECR_REGISTRY }}
+          REPO: ${{ matrix.repo }}
+          TAG: ${{ matrix.target }}-${{ github.sha }}
+        run: |
+          # batch-get-image, not describe-images: the ECR push role grants ecr:BatchGetImage but
+          # not ecr:DescribeImages (squoot_IaC global/org).
+          FOUND=$(aws ecr batch-get-image --registry-id "${ECR_REGISTRY%%.*}" \
+                    --repository-name "$REPO" --image-ids imageTag="$TAG" \
+                    --query 'images[0].imageId.imageTag' --output text 2>/dev/null || true)
+          if [ -n "$FOUND" ] && [ "$FOUND" != "None" ]; then
+            echo "built=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::$REPO:$TAG already in ECR — skipping build, deploying it."
+          else
+            echo "built=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      # No secret can land in the image (FR-013/TC-014): this build passes no --build-arg/--secret,
+      # the Dockerfile declares no ARG and fetches nothing at build time (deps come from pyproject.toml
+      # via uv sync, no private index credentials needed), and no step above prints AWS_ECR_PUSH_ROLE
+      # or any resolved credential. Verified by inspection, not by adding scanning machinery here.
+      #
+      # Lambda rejects an image whose manifest is an OCI index, which is what BuildKit makes once
+      # it attaches a provenance attestation (the default on Docker's containerd image store). So
+      # the Lambda image is built without one; the ECS images are left exactly as they were.
+      - name: Build + push ${{ matrix.target }} (arm64, native)
+        if: steps.exists.outputs.built != 'true'
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          EXTRA=()
+          if [ "$TARGET" = "worker-lambda" ]; then EXTRA+=(--provenance=false); fi
+          docker build "${EXTRA[@]}" \
+            --target "${{ matrix.target }}" \
+            -t "${{ vars.ECR_REGISTRY }}/${{ matrix.repo }}:${{ matrix.target }}-${{ github.sha }}" \
+            .
+          docker push "${{ vars.ECR_REGISTRY }}/${{ matrix.repo }}:${{ matrix.target }}-${{ github.sha }}"
+
+  # ── Deploy to dev (FR-007) ────────────────────────────────────────────────
+  # image_ref is fully determined by target + github.sha (no matrix outputs needed) — the
+  # build job above already proved that exact tag was pushed. `needs: build` waits for the
+  # whole matrix (fail-fast: false means one target failing doesn't hide another's push), so a
+  # deploy never starts from a build that didn't complete.
+  #
+  # api → squoot-dev-agents, worker → squoot-dev-workers, voice → squoot-dev-voice.
+  deploy-agents:
+    needs: build
+    uses: ./.github/workflows/_deploy-ecs.yml
+    with:
+      environment: dev
+      service: squoot-dev-agents
+      container: agents
+      image_ref: ${{ vars.ECR_REGISTRY }}/squoot/agents:api-${{ github.sha }}
+    secrets: inherit
+
+  deploy-workers:
+    needs: build
+    uses: ./.github/workflows/_deploy-ecs.yml
+    with:
+      environment: dev
+      service: squoot-dev-workers
+      container: workers
+      image_ref: ${{ vars.ECR_REGISTRY }}/squoot/agents:worker-${{ github.sha }}
+    secrets: inherit
+
+  # Voice deploys like the others now that squoot_IaC provisions `svc_voice` (envs/dev/main.tf,
+  # IaC commit 9e00de8 "UDP media path and voice service, deployed switched off"). That service
+  # is created only when `voice_enabled = true`; while it is false this job fails at
+  # `describe-services` with a clear "service not found" — the honest failure, rather than
+  # silently skipping and reporting a green deploy of something that never ran.
+  deploy-voice:
+    needs: build
+    uses: ./.github/workflows/_deploy-ecs.yml
+    with:
+      environment: dev
+      service: squoot-dev-voice
+      container: voice
+      image_ref: ${{ vars.ECR_REGISTRY }}/squoot/voice:voice-${{ github.sha }}
+    secrets: inherit
+
+  # TODO(T5.5, T5.10): deploy the worker-lambda image to the `concierge-worker` Lambda —
+  # `aws lambda update-function-code --function-name <prefix>-concierge-worker --image-uri
+  # ${{ vars.ECR_REGISTRY }}/squoot/agents:worker-lambda-<sha>` then `aws lambda wait
+  # function-updated`. Not added yet: the function and its IaC (T5.5) do not exist, so the step
+  # would fail every run. The image above is already published for it to pick up.
+
+  # ── PATH 2: promote an already-published image, no rebuild (A4/FR-010/FR-011) ──────────────
+  # Two ways in:
+  #   - release published, tag `agents-v*`: prerelease -> staging, full release -> prod, at the
+  #     SHA the tag points to. That commit must have been deployed to dev by path 1, which is the
+  #     only thing that builds; tag a SHA dev has run.
+  #   - workflow_dispatch with `sha` set: redeploy that exact SHA to the chosen `environment`.
+  #     This is the rollback lever — no Release needs to be cut to restore a known-good revision.
+  # Only api and worker are resolved/deployed — voice has no service to promote into yet, same
+  # restriction as path 1's dev deploy (see the note at the top of this file).
+  resolve:
+    if: |
+      (github.event_name == 'release' && startsWith(github.event.release.tag_name, 'agents-v')) ||
+      (github.event_name == 'workflow_dispatch' && github.event.inputs.sha != '')
+    runs-on: ubuntu-latest
+    outputs:
+      environment: ${{ steps.r.outputs.environment }}
+      sha: ${{ steps.r.outputs.sha }}
+    steps:
+      # Checkout the release tag to resolve it to the commit SHA it points to (git rev-parse,
+      # not github.event.release.target_commitish — that field is the branch the tag was cut
+      # from, not reliably a SHA). Same approach as squoot/.github/workflows/deploy-backend.yml's
+      # `resolve` job. For a workflow_dispatch redeploy the SHA is simply the operator's input.
+      - uses: actions/checkout@v4
+        if: github.event_name == 'release'
+        with:
+          ref: ${{ github.event.release.tag_name }}
+          fetch-depth: 0
+
+      - name: Resolve target environment and commit SHA
+        id: r
+        # Untrusted event fields (github.event.inputs.*, github.event.release.*) are passed
+        # through `env:` and read as shell variables, never interpolated directly into the
+        # script via ${{ }} — direct interpolation pastes the raw value into the script text
+        # before the shell runs it, which is a script-injection risk if the value ever
+        # contains shell metacharacters (`, $(), ;, "). workflow_dispatch requires write
+        # access to this repo so it isn't a fork vector, but the same rule applies regardless
+        # of who can trigger it — see github/security-lab's guidance on script injection via
+        # untrusted `run:` interpolation.
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          PRERELEASE: ${{ github.event.release.prerelease }}
+          INPUT_SHA: ${{ github.event.inputs.sha }}
+          INPUT_ENVIRONMENT: ${{ github.event.inputs.environment }}
+        run: |
+          if [ "$EVENT_NAME" = "release" ]; then
+            SHA=$(git rev-parse HEAD)
+            if [ "$PRERELEASE" = "true" ]; then
+              echo "environment=staging" >> "$GITHUB_OUTPUT"
+            else
+              echo "environment=prod" >> "$GITHUB_OUTPUT"
+            fi
+          else
+            SHA="$INPUT_SHA"
+            echo "environment=$INPUT_ENVIRONMENT" >> "$GITHUB_OUTPUT"
+          fi
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+
+  # verify_image: true proves the SHA image built for dev still exists before rolling — the
+  # concrete check that FR-010 ("deployable again without rebuilding") actually holds, rather
+  # than trusting the tag was pushed.
+  deploy-agents-promoted:
+    needs: resolve
+    uses: ./.github/workflows/_deploy-ecs.yml
+    with:
+      environment: ${{ needs.resolve.outputs.environment }}
+      service: squoot-${{ needs.resolve.outputs.environment }}-agents
+      container: agents
+      image_ref: ${{ vars.ECR_REGISTRY }}/squoot/agents:api-${{ needs.resolve.outputs.sha }}
+      verify_image: true
+    secrets: inherit
+
+  deploy-workers-promoted:
+    needs: resolve
+    uses: ./.github/workflows/_deploy-ecs.yml
+    with:
+      environment: ${{ needs.resolve.outputs.environment }}
+      service: squoot-${{ needs.resolve.outputs.environment }}-workers
+      container: workers
+      image_ref: ${{ vars.ECR_REGISTRY }}/squoot/agents:worker-${{ needs.resolve.outputs.sha }}
+      verify_image: true
+    secrets: inherit
+
+  deploy-voice-promoted:
+    needs: resolve
+    uses: ./.github/workflows/_deploy-ecs.yml
+    with:
+      environment: ${{ needs.resolve.outputs.environment }}
+      service: squoot-${{ needs.resolve.outputs.environment }}-voice
+      container: voice
+      image_ref: ${{ vars.ECR_REGISTRY }}/squoot/voice:voice-${{ needs.resolve.outputs.sha }}
+      verify_image: true
+    secrets: inherit

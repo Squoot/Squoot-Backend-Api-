@@ -1,0 +1,23 @@
+{
+  "_untranslated": [
+    "TOOL: find_openings for Sat 18 Jul 12–17"
+  ],
+  "case_id": "SD-03",
+  "max_agent_turns": 1,
+  "tools_absent": [],
+  "tools_required": [
+    [
+      "list_categories",
+      "area_search",
+      "category_search"
+    ],
+    [
+      "search_providers",
+      "find_openings"
+    ],
+    [
+      "find_openings",
+      "get_availability"
+    ]
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "_untranslated": [
+    "tools: '(pay fails)' has no counterpart in our catalog",
+    "tools: 'release' has no counterpart in our catalog",
+    "STATE: no booking after failed payment"
+  ],
+  "case_id": "PY-07",
+  "max_agent_turns": 3,
+  "tools_absent": [],
+  "tools_in_order": [
+    "hold_create_booking",
+    "commit"
+  ]
+}

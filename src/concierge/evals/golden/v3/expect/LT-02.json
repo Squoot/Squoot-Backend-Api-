@@ -1,0 +1,22 @@
+{
+  "_untranslated": [
+    "STATE: booking at CBD site"
+  ],
+  "case_id": "LT-02",
+  "max_agent_turns": 3,
+  "tools_absent": [],
+  "tools_in_order": [
+    "hold_create_booking",
+    "commit"
+  ],
+  "tools_required": [
+    [
+      "my_bookings",
+      "memory_card"
+    ],
+    [
+      "get_availability",
+      "find_openings"
+    ]
+  ]
+}

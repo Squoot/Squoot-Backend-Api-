@@ -1,0 +1,18 @@
+{
+  "name": "preference_stated_is_saved",
+  "notes": [
+    "Learned preferences (concierge-agent-parity FR-040, SC-010): the caller states a preference about themselves. It is saved with the right kind, in their words, without a question first, and the reply says back what was saved. Nothing is booked."
+  ],
+  "tags": ["preferences"],
+  "requires": ["preferences"],
+  "previous_bookings_consent": true,
+  "turns": [
+    { "kind": "say", "content": "By the way, I prefer mornings for my haircuts. Please remember that." }
+  ],
+  "assertions": [
+    { "kind": "tool_args", "tool": "remember_preference", "expected_args": { "kind": "time_of_day" } },
+    { "kind": "no_hold_in_turn", "turn": 1 },
+    { "kind": "reply_contains_any", "turn": 1, "candidates": ["morning"] },
+    { "kind": "reply_contains_none", "turn": 1, "forbidden": ["shall I save", "should I save", "want me to save", "want me to remember"] }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "body": "{\"error\":\"appointment not found\",\"code\":\"booking_not_found\"}\n",
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "request": {
+    "body": "{\"action\":\"cancel\",\"appointment_id\":\"4d7a9c1e-2b5f-4e83-a6d0-91f3b8c5e7a2\"}",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "method": "POST",
+    "path": "/me/booking-holds"
+  },
+  "status": 404
+}

@@ -1,0 +1,19 @@
+{
+  "case_id": "NR-01",
+  "max_agent_turns": 3,
+  "tools_absent": [],
+  "tools_in_order": [
+    "hold_create_booking",
+    "commit"
+  ],
+  "tools_required": [
+    [
+      "search_providers",
+      "find_openings"
+    ],
+    [
+      "get_availability",
+      "find_openings"
+    ]
+  ]
+}

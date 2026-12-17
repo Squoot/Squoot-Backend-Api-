@@ -1,0 +1,17 @@
+{
+  "_untranslated": [
+    "STATE: series intact, Mon 20 Jul occurrence removed"
+  ],
+  "case_id": "CA-04",
+  "max_agent_turns": 2,
+  "tools_absent": [],
+  "tools_required": [
+    [
+      "find_calendar_items",
+      "my_calendar"
+    ],
+    [
+      "remove_calendar_item"
+    ]
+  ]
+}

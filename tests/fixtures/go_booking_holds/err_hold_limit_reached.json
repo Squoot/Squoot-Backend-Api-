@@ -1,0 +1,15 @@
+{
+  "status": 409,
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "body": "{\"error\":\"too many active holds\",\"code\":\"hold_limit_reached\"}\n",
+  "request": {
+    "method": "POST",
+    "path": "/me/booking-holds",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"action\":\"create\",\"business_id\":\"32f95216-d854-4f20-9589-06f21b2900a9\",\"location_id\":\"52953114-d349-4caa-8e06-c4b6a6067acf\",\"service_id\":\"63c5c69c-db0f-4920-b39b-4cc010dfe5e9\",\"start_at\":\"2026-10-16T08:00:00Z\"}"
+  }
+}

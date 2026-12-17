@@ -1,0 +1,14 @@
+{
+  "_untranslated": [
+    "STATE: Monday booking unchanged"
+  ],
+  "case_id": "CR-09",
+  "max_agent_turns": 2,
+  "tools_absent": [],
+  "tools_required": [
+    [
+      "get_availability",
+      "find_openings"
+    ]
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "_untranslated": [
+    "TOOL: category=plumber"
+  ],
+  "case_id": "SD-06",
+  "max_agent_turns": 1,
+  "tools_absent": [],
+  "tools_required": [
+    [
+      "list_categories",
+      "area_search",
+      "category_search"
+    ],
+    [
+      "search_providers",
+      "find_openings"
+    ],
+    [
+      "find_openings",
+      "get_availability"
+    ]
+  ]
+}

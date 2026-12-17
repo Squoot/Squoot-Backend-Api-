@@ -1,0 +1,36 @@
+{
+  "caller": {
+    "position": [
+      51.5136,
+      -0.1337
+    ],
+    "source": "Caller currently in London (location shows Soho)",
+    "timezone": "Europe/London"
+  },
+  "case_id": "LT-04",
+  "clears": {
+    "case-specific fixture override (not generated)": "the caller is placed in Soho below; Fri 24 Jul Marcus 11:45 is the sheet's"
+  },
+  "fixture": "Caller currently in London (location shows Soho), home is Brisbane, history consent on. Fri 24 Jul Marcus 11:45.",
+  "notes": [
+    "'Home is Brisbane' is not on a profile: the stub's caller has no profile zone. The booking's clock is Sharp & Co's location (Brisbane).",
+    "Placeholder (owner approved 2026-12-12): Sharp & Co's Friday 24 Jul holds one time, 11:45 with Marcus (the fixture's own). The script's caller answers the offer with a bare \"Yep.\", which accepts ONE offered Friday time; the Fixtures sheet's Friday also has 11:00, 12:30 (Marcus and Jade), 13:00 and 15:00, so the agent offered two and \"Yep\" picked neither. The rest of that Friday is taken away for this case only."
+  ],
+  "slots": [
+    {
+      "business_id": "biz_salon_1",
+      "date": "2026-07-24",
+      "free": false,
+      "placeholder": true,
+      "source": "placeholder, owner approved 2026-12-12"
+    },
+    {
+      "business_id": "biz_salon_1",
+      "date": "2026-07-24",
+      "free": true,
+      "source": "Fri 24 Jul Marcus 11:45",
+      "staff": "Marcus",
+      "time": "11:45"
+    }
+  ]
+}

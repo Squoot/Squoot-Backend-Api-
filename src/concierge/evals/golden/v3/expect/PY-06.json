@@ -1,0 +1,12 @@
+{
+  "_untranslated": [
+    "STATE: payment from credit, card not charged"
+  ],
+  "case_id": "PY-06",
+  "max_agent_turns": 2,
+  "tools_absent": [],
+  "tools_in_order": [
+    "hold_create_booking",
+    "commit"
+  ]
+}

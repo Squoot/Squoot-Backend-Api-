@@ -1,0 +1,15 @@
+{
+  "status": 409,
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "body": "{\"error\":\"this client is already waiting at this location on this date\",\"code\":\"already_waiting\"}\n",
+  "request": {
+    "method": "POST",
+    "path": "/me/booking-holds",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "body": "{\"action\":\"join_waitlist\",\"business_id\":\"e5e4f9cc-5ec1-4afc-858e-f293ca627810\",\"date\":\"2026-10-08\",\"location_id\":\"869ae8aa-43cd-41c8-929d-c2351829456a\",\"services\":[{\"service_id\":\"2a818783-9c80-4cdc-91d7-5114b0437d43\",\"staff_id\":\"56c1a7a4-9630-4004-a628-6d570ba717a2\"}],\"timeslots\":[{\"from\":\"10:00\",\"to\":\"12:00\"}]}"
+  }
+}

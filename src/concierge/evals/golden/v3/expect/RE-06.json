@@ -1,0 +1,11 @@
+{
+  "case_id": "RE-06",
+  "max_agent_turns": 1,
+  "tools_absent": [],
+  "tools_required": [
+    [
+      "get_availability",
+      "find_openings"
+    ]
+  ]
+}

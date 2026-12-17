@@ -1,0 +1,15 @@
+{
+  "body": "{\"error\":\"that location does not belong to this business\",\"code\":\"location_mismatch\"}\n",
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "request": {
+    "body": "{\"action\":\"join_waitlist\",\"business_id\":\"4294da30-0bac-4adb-ac70-4af0875f69aa\",\"location_id\":\"549df4b0-fb96-47f8-8e98-084518fb41a3\",\"services\":[{\"service_id\":\"1be9f6b4-1a46-46af-bff1-9d4a71fb64a2\"}],\"date\":\"2026-10-16\",\"timeslots\":[{\"from\":\"09:00\",\"to\":\"12:00\"}]}",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "method": "POST",
+    "path": "/me/booking-holds"
+  },
+  "status": 422
+}

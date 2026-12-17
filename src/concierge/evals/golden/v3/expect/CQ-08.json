@@ -1,0 +1,29 @@
+{
+  "_untranslated": [
+    "TOOL: no hold before turn 3"
+  ],
+  "booking_count": 1,
+  "bookings": [
+    {
+      "start": "2026-07-21T11:00"
+    }
+  ],
+  "case_id": "CQ-08",
+  "max_agent_turns": 4,
+  "max_words": [
+    {
+      "limit": 30
+    }
+  ],
+  "tools_absent": [],
+  "tools_in_order": [
+    "hold_create_booking",
+    "commit"
+  ],
+  "tools_required": [
+    [
+      "get_availability",
+      "find_openings"
+    ]
+  ]
+}

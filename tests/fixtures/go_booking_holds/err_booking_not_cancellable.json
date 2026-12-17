@@ -1,0 +1,15 @@
+{
+  "body": "{\"error\":\"appointment cannot be cancelled from its current status\",\"code\":\"booking_not_cancellable\"}\n",
+  "headers": {
+    "Content-Type": "application/json; charset=utf-8"
+  },
+  "request": {
+    "body": "{\"action\":\"cancel\",\"appointment_id\":\"b4c9273e-1d15-42a3-8fa2-ec4d85644055\"}",
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "method": "POST",
+    "path": "/me/booking-holds"
+  },
+  "status": 409
+}

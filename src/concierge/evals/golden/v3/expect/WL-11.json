@@ -1,0 +1,5 @@
+{
+  "case_id": "WL-11",
+  "max_agent_turns": 1,
+  "tools_absent": []
+}

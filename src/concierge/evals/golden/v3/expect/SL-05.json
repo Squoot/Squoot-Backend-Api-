@@ -1,0 +1,10 @@
+{
+  "_untranslated": [
+    "tools: '(pay)' has no counterpart in our catalog",
+    "tools: '(payment confirmed event)' has no counterpart in our catalog",
+    "STATE: booked only after payment event"
+  ],
+  "case_id": "SL-05",
+  "max_agent_turns": 1,
+  "tools_absent": []
+}

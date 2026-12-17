@@ -1,0 +1,18 @@
+{
+  "_untranslated": [
+    "STATE: dinner Mon 20:00",
+    "STATE: no other item changed"
+  ],
+  "case_id": "CA-02",
+  "max_agent_turns": 1,
+  "tools_absent": [],
+  "tools_required": [
+    [
+      "find_calendar_items",
+      "my_calendar"
+    ],
+    [
+      "change_calendar_item"
+    ]
+  ]
+}

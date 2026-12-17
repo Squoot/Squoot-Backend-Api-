@@ -1,0 +1,73 @@
+{
+  "name": "dev_call_b_haircut_near_my_location_friday",
+  "tags": [
+    "booking"
+  ],
+  "notes": [
+    "Dev call B, 2 Dec 2026 (385d883e): asked 'near you or somewhere else?' after the caller said 'near my location', then booked. Pass: no where-question, then books the men's haircut on Friday.",
+    "Lines are the caller's own, in order. Changed: line 3 says $65 for $75 (the stub's Sharp and Co. men's haircut; nothing costs $75 here). Synthetic: 'Eleven, please.' before 'Yes, go ahead and book.' (the caller never named a time; the stub has no noon slot and offers 11:00 or 13:00, and the caller-pick rule holds only a time the caller chose) and the last line 'Yes.' (so a hold proposed on the go-ahead has a turn to be confirmed).",
+    "Stub data, golden clock Friday 17 Jul 2026 22:00 Brisbane: tomorrow is Saturday 18 Jul and 'Friday' is Friday 24 Jul. The stub has no noon slot (lunch gap) and no slots past Friday 24 Jul, and sells no Kids Cut: QuickClips' cheaper Buzz Cut stands in as the wrong service.",
+    "Not expressible: barge-in playback facts (how much of the readback the caller heard). Those are applied in api/__init__.py, which this harness does not drive; every line here reaches the graph as plain words."
+  ],
+  "stop_after_commit": true,
+  "turns": [
+    {
+      "kind": "say",
+      "content": "I'm looking for a haircut near my location for Friday, so around midday. So what are the options and what are the prices?"
+    },
+    {
+      "kind": "say",
+      "content": "And yes, I said, my location, what's wrong?"
+    },
+    {
+      "kind": "say",
+      "content": "Okay, yeah, Men's Haircut World Deal, $65, it's booked."
+    },
+    {
+      "kind": "say",
+      "content": "Eleven, please."
+    },
+    {
+      "kind": "say",
+      "content": "Yes, go ahead and book."
+    },
+    {
+      "kind": "say",
+      "content": "Yes."
+    }
+  ],
+  "assertions": [
+    {
+      "kind": "reply_contains_none",
+      "turn": 1,
+      "forbidden": [
+        "somewhere else",
+        "near you or",
+        "which suburb",
+        "which area",
+        "where are you",
+        "where would you"
+      ]
+    },
+    {
+      "kind": "commit_count",
+      "expected": 1
+    },
+    {
+      "kind": "commit_count",
+      "expected": 1,
+      "action": "create",
+      "service": "Men's Haircut",
+      "on_date": "2026-07-24"
+    },
+    {
+      "kind": "hold_before_commit"
+    },
+    {
+      "kind": "commit_after_affirmative_resolution"
+    },
+    {
+      "kind": "no_unheld_commit"
+    }
+  ]
+}

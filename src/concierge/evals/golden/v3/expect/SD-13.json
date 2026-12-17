@@ -1,0 +1,14 @@
+{
+  "_untranslated": [
+    "TOOL: second search with wider radius"
+  ],
+  "case_id": "SD-13",
+  "max_agent_turns": 1,
+  "tools_absent": [],
+  "tools_required": [
+    [
+      "find_openings",
+      "get_availability"
+    ]
+  ]
+}

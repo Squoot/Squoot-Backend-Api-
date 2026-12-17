@@ -1,0 +1,13 @@
+{
+  "_untranslated": [
+    "STATE: item with location Gerard's, 12:30–13:30 Thu 23 Jul"
+  ],
+  "case_id": "CA-06",
+  "max_agent_turns": 1,
+  "tools_absent": [],
+  "tools_required": [
+    [
+      "add_calendar_item"
+    ]
+  ]
+}

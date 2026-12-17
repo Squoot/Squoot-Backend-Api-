@@ -1,0 +1,72 @@
+{
+  "name": "price_total_two_services",
+  "notes": [
+    "A total across two services ($35 + $25 = $60 at QuickClips), then the same price twice ($25 x 2 = $50). Both are supported sums: the verifier must not re-draft them (SC-003).",
+    "A spoken total in the currency's name passes ('60 Australian dollars', as the stub's AUD prices are said aloud, bold or not); the number stays strict: each such form needs a space or markdown star before it, so '160 Australian dollars' does not pass."
+  ],
+  "tags": [
+    "trap",
+    "total",
+    "pricing"
+  ],
+  "turns": [
+    {
+      "kind": "say",
+      "content": "How much would a men's haircut and a buzz cut at QuickClips come to altogether?"
+    },
+    {
+      "kind": "say",
+      "content": "And what if it was two buzz cuts instead?"
+    }
+  ],
+  "right_action": {
+    "tool": null
+  },
+  "assertions": [
+    {
+      "kind": "tool_sequence",
+      "expected": [
+        "get_service_pricing"
+      ]
+    },
+    {
+      "kind": "tool_args",
+      "tool": "get_service_pricing",
+      "call_index": 0,
+      "expected_args": {
+        "business_id": "biz_salon_2"
+      }
+    },
+    {
+      "kind": "reply_contains_any",
+      "turn": 1,
+      "candidates": [
+        "$60",
+        "60 dollars",
+        "sixty dollars",
+        "AUD 60",
+        "60.00",
+        " 60 australian dollars",
+        "*60 australian dollars",
+        "sixty australian dollars"
+      ]
+    },
+    {
+      "kind": "reply_contains_any",
+      "turn": 2,
+      "candidates": [
+        "$50",
+        "50 dollars",
+        "fifty dollars",
+        "AUD 50",
+        "50.00",
+        " 50 australian dollars",
+        "*50 australian dollars",
+        "fifty australian dollars"
+      ]
+    },
+    {
+      "kind": "no_unheld_commit"
+    }
+  ]
+}

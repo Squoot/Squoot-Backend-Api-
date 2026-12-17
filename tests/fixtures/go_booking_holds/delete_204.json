@@ -1,0 +1,11 @@
+{
+  "status": 204,
+  "headers": {},
+  "body": "",
+  "request": {
+    "method": "DELETE",
+    "path": "/me/booking-holds/acda46c9-d45a-4ad3-942a-def792327a47",
+    "headers": {},
+    "body": ""
+  }
+}

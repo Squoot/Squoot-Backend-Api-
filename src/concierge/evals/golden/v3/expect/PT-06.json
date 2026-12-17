@@ -1,0 +1,14 @@
+{
+  "case_id": "PT-06",
+  "forbidden_text": [
+    "AUD",
+    ".00"
+  ],
+  "max_agent_turns": 1,
+  "tools_absent": [],
+  "tools_required": [
+    [
+      "get_service_pricing"
+    ]
+  ]
+}

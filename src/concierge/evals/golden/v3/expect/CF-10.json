@@ -1,0 +1,6 @@
+{
+  "case_id": "CF-10",
+  "max_agent_turns": 2,
+  "no_new_booking": true,
+  "tools_absent": []
+}

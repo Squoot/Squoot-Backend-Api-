@@ -1,0 +1,20 @@
+{
+  "case_id": "ME-01",
+  "max_agent_turns": 1,
+  "tools_absent": [
+    "hold_create_booking",
+    "hold_reschedule_booking",
+    "hold_cancel_booking",
+    "hold_join_waitlist"
+  ],
+  "tools_required": [
+    [
+      "my_bookings",
+      "memory_card"
+    ],
+    [
+      "get_availability",
+      "find_openings"
+    ]
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "case_id": "LT-01",
+  "clears": {
+    "trades (addresses, arrival windows, job notes, call-out fees)": "'site address suburb' is the dental site's suburb in the readback; no job address is involved"
+  },
+  "fixture": "Base. Valley Dental has two sites: Fortitude Valley and Brisbane CBD. Mon 20 Jul check-up: Valley site 10:00, CBD 14:00.",
+  "notes": [
+    "Both sites and their Monday slots are the v3 world's Valley Dental."
+  ]
+}

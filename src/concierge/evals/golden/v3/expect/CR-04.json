@@ -1,0 +1,27 @@
+{
+  "_untranslated": [
+    "STATE: Thursday booking gone"
+  ],
+  "booking_count": 1,
+  "bookings": [
+    {
+      "start": "2026-07-24T14:00"
+    }
+  ],
+  "case_id": "CR-04",
+  "max_agent_turns": 5,
+  "tools_absent": [],
+  "tools_in_order": [
+    "hold_reschedule_booking",
+    "commit"
+  ],
+  "tools_required": [
+    [
+      "my_bookings"
+    ],
+    [
+      "get_availability",
+      "find_openings"
+    ]
+  ]
+}
